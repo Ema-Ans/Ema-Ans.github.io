@@ -1,0 +1,1972 @@
+/* =========================================================
+   Flipbook — the home page reads like a printed magazine.
+   Each [data-page] is a page; main.js turns them left/right.
+   Featured Investigations + the Archive are two-page spreads.
+   Loaded last on index.html.
+   ========================================================= */
+
+:root{
+  --fb-desk: color-mix(in srgb, var(--paper-deep) 70%, var(--line));
+  --fb-turn: .8s;
+  --fb-ease: cubic-bezier(.62, .04, .3, 1);
+}
+
+/* ---------- Two-page spreads (also used in the plain scroll layout) ---------- */
+#projects.mag-spreads{ padding: 0 !important; }
+#projects .mag-spread{ position: relative; padding: 26px 0 40px; background: var(--paper); }
+#projects .mag-spread + .mag-spread{ border-top: 0; }
+
+#projects .spread{
+  position: relative;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 0;
+  align-items: start;
+}
+/* the fold: a soft shadow down the middle, like the inside of a magazine */
+#projects .spread::before{
+  content: '';
+  position: absolute;
+  z-index: 0;
+  top: -6px; bottom: -6px; left: 50%;
+  width: 120px;
+  margin-left: -60px;
+  pointer-events: none;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(23, 19, 18, .05) 30%,
+    rgba(23, 19, 18, .16) 49.6%,
+    rgba(23, 19, 18, .22) 50%,
+    rgba(23, 19, 18, .1) 50.6%,
+    rgba(23, 19, 18, .03) 70%,
+    transparent 100%);
+}
+#projects .spread-page{
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+#projects .spread-left{ padding-right: clamp(60px, 9vw, 128px); }
+#projects .spread-right{ padding-left: clamp(60px, 9vw, 128px); }
+
+/* running folio at the foot of each page: "2 | The Eman Times" */
+#projects .spread-folio{
+  margin: auto 0 0 !important;
+  padding-top: 22px;
+  font-family: 'Special Elite', 'IBM Plex Mono', monospace;
+  font-size: .78rem;
+  letter-spacing: .06em;
+  color: var(--sb-grey, #6C625D);
+}
+#projects .spread-folio b{ color: var(--ink); font-weight: 400; }
+#projects .spread-right .spread-folio{ text-align: right; }
+
+/* Kolaj-style kicker: dotted rule + cut-out letters */
+#projects .spread-kicker{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 4px 0 10px !important;
+  font-size: 1.05rem;
+}
+#projects .spread-kicker::before{
+  content: '';
+  flex: 0 0 64px;
+  border-top: 3px dotted var(--ink);
+}
+#projects .spread-kicker .ransom-me{ white-space: nowrap; }
+
+/* fun fonts, back for the cut-out letters only */
+#projects .spread-kicker .ransom-l.t0{ font-family: 'Newsreader', Georgia, serif; }
+#projects .spread-kicker .ransom-l.t1{ font-family: 'Special Elite', monospace; }
+#projects .spread-kicker .ransom-l.t2{ font-family: 'UnifrakturMaguntia', serif; text-transform: none; }
+#projects .spread-kicker .ransom-l.t3{ font-family: 'Caveat', cursive; font-weight: 700; font-style: normal; font-size: calc(var(--s, 1em) * 1.2); }
+#projects .spread-kicker .ransom-l.t4{ font-family: 'Special Elite', monospace; }
+#projects .spread-kicker .ransom-l.t5{ font-family: 'Newsreader', Georgia, serif; font-style: italic; }
+
+/* headings inside the spreads */
+#projects .spread .issue-heading{ margin-bottom: 18px !important; padding-bottom: 12px !important; }
+#projects .spread h2#investigations-title{ font-size: clamp(2.4rem, 4.4vw, 3.7rem) !important; }
+#projects .archive-head{ margin: 0 0 14px !important; padding: 0 0 12px !important; border-bottom: 1px solid var(--ink) !important; border-top: 0 !important; }
+#projects .archive-head h3{
+  margin: 0 !important;
+  font-family: 'Newsreader', Georgia, serif !important;
+  font-weight: 600 !important;
+  font-size: clamp(2.2rem, 4vw, 3.3rem) !important;
+  line-height: 1.04 !important;
+  letter-spacing: -.015em !important;
+  color: var(--ink) !important;
+  background: none !important;
+  padding: 0 !important;
+}
+
+/* lead story: stacked inside its half of the spread */
+#projects .spread .editorial-project-lead{
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 16px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+#projects .spread .editorial-project-lead .project-photo{ order: -1; margin: 0 !important; }
+#projects .spread .editorial-project-lead .project-photo img{ aspect-ratio: 16 / 9; width: 100%; height: auto !important; object-fit: cover; }
+#projects .spread .editorial-project-lead h3{ font-size: clamp(1.9rem, 2.8vw, 2.5rem) !important; }
+
+/* right page of the cover: two stories, each copy | photo */
+#projects .spread .current-dispatches{
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+}
+#projects .spread .current-dispatches .editorial-project{
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr) !important;
+  gap: 22px !important;
+  align-items: start;
+  margin: 0 !important;
+  padding: 4px 0 22px !important;
+  border: 0 !important;
+}
+#projects .spread .current-dispatches .editorial-project + .editorial-project{
+  padding-top: 22px !important;
+  border-top: 1px solid var(--ink) !important;
+}
+#projects .spread .current-dispatches .project-photo{ margin: 0 !important; }
+#projects .spread .current-dispatches .project-photo img{ aspect-ratio: 4 / 5; width: 100%; height: auto !important; object-fit: cover; }
+
+/* archive pages: entries stacked with black rules */
+#projects .spread .earlier-grid{
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+}
+#projects .spread .earlier-grid article{
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  grid-template-areas:
+    "title  photo"
+    "facts  photo"
+    "work   photo"
+    "links  photo";
+  column-gap: 22px;
+  align-content: start;
+  margin: 0 !important;
+  padding: 0 0 20px !important;
+  border: 0 !important;
+}
+#projects .spread .earlier-grid article + article{ padding-top: 20px !important; border-top: 1px solid var(--ink) !important; }
+#projects .spread .earlier-grid article > h4{ grid-area: title; }
+#projects .spread .earlier-grid article > .fact-card{ grid-area: facts; }
+#projects .spread .earlier-grid article > .fact-work{ grid-area: work; }
+#projects .spread .earlier-grid article > .project-photo{ grid-area: photo; margin: 0 !important; align-self: start; }
+#projects .spread .earlier-grid article > .archive-actions{ grid-area: links; }
+#projects .spread-right .earlier-grid article{ grid-template-columns: 1fr; grid-template-areas: "title" "facts" "work" "photo" "links"; }
+#projects .spread-right .earlier-grid article > .project-photo{ max-width: 340px; margin: 6px 0 4px !important; }
+
+/* ---------- The collage layer: me, pasted across the fold ---------- */
+#projects .spread-collage{
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+#projects .spread-me{
+  position: absolute;
+  left: 50%;
+  bottom: 30px;
+  width: clamp(150px, 15vw, 220px);
+  margin: 0 0 0 calc(clamp(150px, 15vw, 220px) / -2);
+  transform: rotate(-2deg);
+}
+#projects .spread-me img{
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(3px 6px 6px rgba(23, 19, 18, .28)) drop-shadow(0 0 1px rgba(23, 19, 18, .4));
+}
+#projects .spread-me figcaption{
+  position: absolute;
+  top: 22%;
+  left: 88%;
+  width: 11ch;
+  font-family: 'Caveat', cursive;
+  font-weight: 700;
+  font-size: 1.45rem;
+  line-height: 1;
+  color: var(--sb-pen, #2B2523);
+  transform: rotate(-6deg);
+}
+#projects .spread-me figcaption::before{
+  content: '';
+  position: absolute;
+  right: 100%;
+  top: .55em;
+  width: 34px;
+  border-top: 1.5px solid var(--sb-pen, #2B2523);
+  transform: rotate(18deg);
+  transform-origin: right center;
+}
+
+/* taped snapshots scattered on the pages */
+#projects .spread-snap{ position: absolute; margin: 0 !important; }
+#projects .spread-snap .td-cutout-trigger{ --x: 0; }
+#projects .spread-snap .td-photo{ width: 132px; }
+#projects .spread-snap .td-photo img{ height: 104px; object-position: center 30%; }
+#projects .spread-snap .td-cutout-note{ max-width: 12ch; color: var(--sb-pen, #2B2523) !important; font-size: 1.3rem !important; }
+
+.spread-snap-3mt{ left: calc(50% - 74px); top: 8px; }
+.spread-snap-3mt .td-cutout-trigger{ --r: 4deg; flex-direction: column; align-items: center; gap: 4px; }
+.spread-snap-3mt .td-cutout-note{ text-align: center; }
+
+.spread-snap-office{ left: calc(50% - 70px); top: 46%; }
+.spread-snap-office .td-cutout-trigger{ --r: -5deg; flex-direction: column; align-items: center; gap: 4px; }
+.spread-snap-office .td-photo img{ object-position: center 40%; }
+.spread-snap-office .td-cutout-note{ text-align: center; }
+
+/* archive spread: butterfly + bamboo on the fold */
+#projects .spread-collage .td-cutout-butterfly{ position: absolute; left: calc(50% - 82px); right: auto; top: 0 !important; }
+#projects .spread-collage .td-cutout-butterfly .td-cutout-trigger{ --r: -3deg; flex-direction: column; align-items: center; gap: 4px; }
+#projects .spread-collage .td-cutout-butterfly .td-photo{ width: 150px !important; }
+#projects .spread-collage .td-cutout-butterfly .td-photo img{ height: 110px !important; }
+#projects .spread-collage .td-cutout-butterfly .td-cutout-note{ text-align: center; max-width: 13ch; }
+.spread-snap-bamboo{ left: calc(50% - 66px); top: 52%; }
+.spread-snap-bamboo .td-cutout-trigger{ --r: 5deg; flex-direction: column; align-items: center; gap: 4px; }
+.spread-snap-bamboo .td-photo img{ height: 150px; object-position: center 60%; }
+.spread-snap-bamboo .td-cutout-note{ text-align: center; }
+
+/* small screens: the spread folds back into one column */
+@media (max-width: 900px){
+  #projects .spread{ grid-template-columns: 1fr; }
+  #projects .spread::before{ display: none; }
+  #projects .spread-left,
+  #projects .spread-right{ padding: 0; }
+  #projects .spread-right{ margin-top: 26px; padding-top: 18px; border-top: 4px solid var(--ink); }
+  #projects .spread-collage{ position: static; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-top: 26px; pointer-events: auto; }
+  #projects .spread-me,
+  #projects .spread-snap,
+  #projects .spread-collage .td-cutout-butterfly{ position: relative; left: auto; top: auto !important; bottom: auto; margin: 0; }
+  #projects .spread-me{ width: 140px; }
+  #projects .spread-me figcaption{ left: 80%; }
+  #projects .spread .current-dispatches .editorial-project,
+  #projects .spread .earlier-grid article{ grid-template-columns: 1fr !important; grid-template-areas: "title" "facts" "work" "photo" "links"; }
+}
+
+/* =========================================================
+   Flipbook mode (desktop, set by main.js)
+   ========================================================= */
+html.is-flipbook,
+html.is-flipbook body{ height: 100%; overflow: hidden; }
+html.is-flipbook body{ background: var(--fb-desk); }
+html.is-flipbook .site-header{ position: relative; }
+html.is-flipbook body > .site-footer{ display: none; }
+
+html.is-flipbook main{
+  position: relative;
+  height: calc(100vh - var(--fb-top, 64px) - 46px);
+  height: calc(100dvh - var(--fb-top, 64px) - 46px);
+  margin: 0;
+  overflow: hidden;
+  perspective: 2600px;
+  perspective-origin: 50% 40%;
+  background: var(--fb-desk);
+}
+
+/* every page is a sheet of paper lying on the desk */
+html.is-flipbook [data-page]{
+  position: absolute !important;
+  inset: 12px 22px 0;
+  margin: 0 !important;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--paper) !important;
+  box-shadow:
+    inset 14px 0 18px -14px rgba(23, 19, 18, .28),
+    0 1px 2px rgba(23, 19, 18, .2),
+    0 10px 30px rgba(23, 19, 18, .18);
+  visibility: hidden;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  will-change: transform;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+html.is-flipbook .fp[data-page]{ padding-top: 18px !important; }
+/* the Investigations section is only a wrapper for its two spreads */
+html.is-flipbook #projects.mag-spreads{
+  position: absolute !important;
+  inset: 0;
+  padding: 0 !important;
+  background: none !important;
+  pointer-events: none;
+}
+html.is-flipbook #projects .mag-spread{ pointer-events: auto; padding-bottom: 30px; }
+html.is-flipbook #projects .mag-spread{
+  /* spreads: the fold shadow runs down the middle of the sheet as well */
+  background:
+    linear-gradient(90deg, transparent calc(50% - 50px), rgba(23,19,18,.07) calc(50% - 2px), rgba(23,19,18,.14) 50%, rgba(23,19,18,.06) calc(50% + 2px), transparent calc(50% + 50px)) !important;
+  background-color: var(--paper) !important;
+}
+html.is-flipbook #projects .spread::before{ display: none; }
+
+html.is-flipbook [data-page].is-current{ visibility: visible; z-index: 2; }
+html.is-flipbook [data-page].is-under{ visibility: visible; z-index: 1; }
+html.is-flipbook [data-page].is-turning{ visibility: visible; z-index: 3; }
+
+html.is-flipbook [data-page].turn-out{ animation: fb-turn-out var(--fb-turn) var(--fb-ease) forwards; }
+html.is-flipbook [data-page].turn-in{ animation: fb-turn-in var(--fb-turn) var(--fb-ease) forwards; }
+html.is-flipbook [data-page].is-under.fade-shadow{ animation: fb-under var(--fb-turn) var(--fb-ease) forwards; }
+
+@keyframes fb-turn-out{
+  0%   { transform: rotateY(0deg);    filter: brightness(1); }
+  55%  { filter: brightness(.9); }
+  100% { transform: rotateY(-100deg); filter: brightness(.7); }
+}
+@keyframes fb-turn-in{
+  0%   { transform: rotateY(-100deg); filter: brightness(.7); }
+  45%  { filter: brightness(.9); }
+  100% { transform: rotateY(0deg);    filter: brightness(1); }
+}
+@keyframes fb-under{
+  0%   { filter: brightness(.86); }
+  100% { filter: brightness(1); }
+}
+
+/* footer moves onto the last page */
+html.is-flipbook [data-page] .site-footer{ margin-top: 30px; background: none; }
+
+/* ---------- Turning controls ---------- */
+.fb-controls{ display: none; }
+html.is-flipbook .fb-controls{
+  position: fixed;
+  z-index: 60;
+  left: 0; right: 0; bottom: 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 46px;
+  padding: 0 22px;
+  background: var(--fb-desk);
+  font-family: 'Special Elite', 'IBM Plex Mono', monospace;
+  font-size: .82rem;
+  letter-spacing: .04em;
+  color: var(--ink);
+}
+.fb-btn{
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.fb-btn[data-dir="next"]{ justify-self: end; }
+.fb-btn:disabled{ opacity: .3; cursor: default; }
+.fb-btn:not(:disabled):hover span{ text-decoration: underline; text-underline-offset: 3px; }
+.fb-btn:focus-visible{ outline: 2px solid var(--ink); outline-offset: 2px; }
+.fb-folio{ display: flex; align-items: center; gap: 14px; }
+.fb-folio b{ font-weight: 400; }
+.fb-dots{ display: flex; gap: 5px; }
+.fb-dot{
+  width: 9px; height: 12px;
+  padding: 0;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  cursor: pointer;
+}
+.fb-dot[aria-current="page"]{ background: var(--ink); }
+.fb-dot:focus-visible{ outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* dog-ear corners you can click to turn */
+.fb-corner{ display: none; }
+html.is-flipbook .fb-corner{
+  position: fixed;
+  z-index: 55;
+  bottom: 46px;
+  display: block;
+  width: 58px; height: 58px;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: none;
+}
+html.is-flipbook .fb-corner[data-dir="next"]{ right: 22px; }
+html.is-flipbook .fb-corner[data-dir="prev"]{ left: 22px; }
+.fb-corner::before{
+  content: '';
+  position: absolute;
+  inset: 0;
+  transition: transform .2s ease;
+}
+.fb-corner[data-dir="next"]::before{
+  background: linear-gradient(315deg, var(--fb-desk) 0 50%, var(--paper-deep) 50% 100%);
+  box-shadow: -2px -2px 4px rgba(23,19,18,.18);
+  clip-path: polygon(100% 0, 0 100%, 100% 100%);
+  transform-origin: right bottom;
+  transform: scale(.55);
+}
+.fb-corner[data-dir="prev"]::before{
+  background: linear-gradient(45deg, var(--fb-desk) 0 50%, var(--paper-deep) 50% 100%);
+  box-shadow: 2px -2px 4px rgba(23,19,18,.18);
+  clip-path: polygon(0 0, 0 100%, 100% 100%);
+  transform-origin: left bottom;
+  transform: scale(.55);
+}
+.fb-corner:hover::before,
+.fb-corner:focus-visible::before{ transform: scale(1); }
+.fb-corner:disabled{ display: none !important; }
+.fb-corner span{
+  position: absolute;
+  bottom: 62px;
+  white-space: nowrap;
+  font-family: 'Caveat', cursive;
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--sb-pen, #2B2523);
+  opacity: 0;
+  transition: opacity .2s ease;
+  pointer-events: none;
+}
+.fb-corner[data-dir="next"] span{ right: 4px; transform: rotate(-4deg); }
+.fb-corner[data-dir="prev"] span{ left: 4px; transform: rotate(4deg); }
+.fb-corner:hover span,
+.fb-corner:focus-visible span{ opacity: 1; }
+.fb-corner:focus-visible{ outline: 2px solid var(--ink); outline-offset: -4px; }
+
+@media (prefers-reduced-motion: reduce){
+  html.is-flipbook [data-page].turn-out,
+  html.is-flipbook [data-page].turn-in,
+  html.is-flipbook [data-page].is-under.fade-shadow{ animation-duration: .01s; }
+}
+
+/* the pasted-in portrait: bigger, caption on the empty left page */
+#projects .spread-me{ width: clamp(190px, 19vw, 280px); margin-left: calc(clamp(190px, 19vw, 280px) / -2); }
+#projects .spread-me figcaption{
+  left: auto; right: 78%; top: 30%;
+  text-align: right;
+  font-family: 'Caveat', cursive !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  font-size: 1.55rem !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--sb-pen, #2B2523) !important;
+  transform: rotate(-5deg);
+}
+#projects .spread-me figcaption::before{ right: auto; left: 100%; transform: rotate(-14deg); transform-origin: left center; }
+#projects .spread-me figcaption{ width: 15ch; }
+#projects .spread .earlier-grid article > h4{ min-height: 0 !important; margin-bottom: 12px !important; }
+html.is-flipbook [data-page]:focus, html.is-flipbook [data-page]:focus-visible{ outline: none !important; }
+@media (max-width: 900px){
+  #projects .spread-me figcaption{ position: static; width: auto; margin-top: 6px; text-align: center; transform: rotate(-3deg); }
+  #projects .spread-me figcaption::before{ display: none; }
+  #projects .spread-collage{ align-items: flex-end; }
+}
+
+/* =========================================================
+   Spread: Education (left) | Research Labs (right)
+   ========================================================= */
+.edu-rooms{ padding: 26px 0 40px !important; background: var(--paper) !important; }
+.edu-rooms .spread{
+  position: relative;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+}
+.edu-rooms .spread-page{ position: relative; z-index: 1; display: flex; flex-direction: column; min-width: 0; }
+.edu-rooms .spread-left{ padding-right: clamp(32px, 4vw, 60px); }
+.edu-rooms .spread-right{ padding-left: clamp(32px, 4vw, 60px); }
+.edu-rooms .spread-folio{
+  margin: auto 0 0 !important;
+  padding-top: 18px;
+  font-family: 'Special Elite', 'IBM Plex Mono', monospace;
+  font-size: .78rem;
+  letter-spacing: .06em;
+  color: var(--sb-grey, #6C625D);
+}
+.edu-rooms .spread-folio b{ color: var(--ink); font-weight: 400; }
+.edu-rooms .spread-right .spread-folio{ text-align: right; }
+html:not(.is-flipbook) .edu-rooms .spread::before{
+  content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--ink); opacity: .5;
+}
+html.is-flipbook .edu-rooms[data-page]{
+  background:
+    linear-gradient(90deg, transparent calc(50% - 50px), rgba(23,19,18,.07) calc(50% - 2px), rgba(23,19,18,.14) 50%, rgba(23,19,18,.06) calc(50% + 2px), transparent calc(50% + 50px)) !important;
+  background-color: var(--paper) !important;
+}
+
+/* the two old sections now live inside the spread halves */
+.edu-rooms section{
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  min-height: 0 !important;
+}
+.edu-rooms section > .container,
+.edu-rooms .education-only-layout{ width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+.edu-rooms section h2[id$="-title"]{
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font-family: 'Newsreader', Georgia, serif !important;
+  font-weight: 600 !important;
+  font-size: clamp(2rem, 3.2vw, 2.8rem) !important;
+  line-height: 1.04 !important;
+  letter-spacing: -.015em !important;
+  color: var(--ink) !important;
+}
+.edu-rooms .section-label:has(+ h2[id$="-title"]){ display: none !important; }
+.edu-rooms .issue-heading,
+.edu-rooms .education-only-layout > header{
+  margin-bottom: 16px !important;
+  padding-bottom: 10px !important;
+  border-bottom: 1px solid var(--ink) !important;
+  border-top: 0 !important;
+}
+
+/* Education: one column of notes on its half page */
+.edu-rooms #academic .education-column{ display: grid !important; grid-template-columns: 1fr !important; }
+.edu-rooms #academic .education-note,
+.edu-rooms #academic .education-note:nth-child(even){
+  border-left: 0 !important;
+  border-bottom: 1px solid var(--ink) !important;
+  padding: 14px 16px !important;
+}
+.edu-rooms #academic .education-note:last-child{ border-bottom: 0 !important; }
+.edu-rooms #academic .edu-cutout{ width: 104px; }
+
+/* Research labs: tighter timeline on its half page */
+.edu-rooms #rooms .room-entry,
+.edu-rooms #rooms .room-compact,
+.edu-rooms #rooms .room-branch,
+.edu-rooms #rooms .room-current{ display: block !important; padding: 12px 0 14px !important; }
+.edu-rooms #rooms .room-side{ border-left: 0 !important; padding: 6px 0 0 !important; margin: 0 !important; }
+.edu-rooms #rooms h3{ font-size: 1.25rem !important; }
+
+/* front page: nameplate removed; forecast sits with the side column */
+.fp-lower-side .fp-ear{ display: block; position: static; width: auto; margin: 0 0 14px; }
+
+@media (max-width: 900px){
+  .edu-rooms .spread{ grid-template-columns: 1fr; }
+  .edu-rooms .spread-left, .edu-rooms .spread-right{ padding: 0; }
+  .edu-rooms .spread-right{ margin-top: 26px; padding-top: 18px; border-top: 4px solid var(--ink); }
+  html:not(.is-flipbook) .edu-rooms .spread::before{ display: none; }
+}
+
+/* sections split into several pages (Teaching | Why I Teach) */
+.mag-multi{ padding: 0 !important; }
+.mag-multi > .mag-sub{ padding: 26px 0 40px; background: var(--paper); }
+.mag-multi > .mag-sub > .container{ width: min(1360px, calc(100% - 80px)) !important; max-width: none !important; margin-inline: auto !important; }
+html.is-flipbook main > section.mag-multi{
+  position: absolute !important;
+  inset: 0;
+  padding: 0 !important;
+  background: none !important;
+  pointer-events: none;
+}
+html.is-flipbook .mag-multi > [data-page]{ pointer-events: auto; }
+
+/* =========================================================
+   FIT — in the flipbook every page should fit its sheet.
+   Wide-and-short pages, so long lists become 2-column grids.
+   ========================================================= */
+html.is-flipbook [data-page]:not(.fp),
+html.is-flipbook #projects .mag-spread{ padding-top: 18px !important; padding-bottom: 18px !important; }
+html.is-flipbook .mag-bar{ margin-bottom: 12px !important; }
+html.is-flipbook [data-page] h2[id$="-title"]{ font-size: clamp(1.9rem, 3vw, 2.6rem) !important; }
+html.is-flipbook main > section:not(.fp) .issue-heading,
+html.is-flipbook .mag-sub .issue-heading,
+html.is-flipbook main > section:not(.fp) .margins-header{ margin-bottom: 14px !important; padding-bottom: 10px !important; }
+
+/* Front page: smaller banner, shorter photo, 3-column index */
+html.is-flipbook .fp[data-page]{ padding-top: 14px !important; padding-bottom: 14px !important; }
+html.is-flipbook .fp .fp-banner{ font-size: clamp(1.8rem, 2.9vw, 2.6rem) !important; margin: 14px 0 !important; padding: 0 !important; }
+html.is-flipbook .fp .fp-photo-frame{ aspect-ratio: 5 / 4 !important; }
+html.is-flipbook .fp .fp-lower{ margin-top: 14px !important; padding-top: 14px !important; }
+
+/* Current / earlier research spreads: slimmer pictures */
+html.is-flipbook #projects .spread .editorial-project-lead .project-photo img{ aspect-ratio: 2.2 / 1; }
+html.is-flipbook #projects .spread .current-dispatches .project-photo img{ aspect-ratio: 1 / 1; }
+html.is-flipbook #projects .spread .current-dispatches .editorial-project h3,
+html.is-flipbook #projects .spread .editorial-project-lead h3{ font-size: clamp(1.6rem, 2.3vw, 2.1rem) !important; }
+html.is-flipbook #projects .spread .issue-heading h2{ font-size: clamp(2rem, 3.4vw, 2.9rem) !important; }
+html.is-flipbook #projects .spread-folio{ padding-top: 10px; }
+html.is-flipbook #projects .spread-me{ bottom: 0; }
+
+/* Side projects: two entries per row */
+html.is-flipbook #technical-detours .technical-ledger{
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 44px;
+}
+html.is-flipbook #technical-detours .technical-ledger > :not(.technical-ledger-entry){ grid-column: 1 / -1; }
+html.is-flipbook #technical-detours .technical-ledger-entry,
+html.is-flipbook #technical-detours .technical-ledger-entry:nth-child(even){
+  grid-template-columns: 110px minmax(0, 1fr) !important;
+  column-gap: 18px !important;
+  padding: 14px 0 !important;
+  border-bottom: 1px solid var(--ink) !important;
+}
+html.is-flipbook #technical-detours .technical-ledger-side,
+html.is-flipbook #technical-detours .technical-ledger-entry:nth-child(even) .technical-ledger-side{
+  grid-column: 2 !important;
+  border-left: 0 !important;
+  padding: 4px 0 0 !important;
+  margin: 0 !important;
+}
+html.is-flipbook #technical-detours .technical-ledger-entry h3{ font-size: 1.35rem !important; }
+
+/* Industry: 2 × 2 */
+html.is-flipbook #industry .detours-timeline{ display: grid !important; grid-template-columns: 1fr 1fr; column-gap: 44px; }
+html.is-flipbook #industry .detours-timeline::before{ display: none !important; }
+html.is-flipbook #industry .detour-stop{ grid-template-columns: minmax(0, 1fr) !important; padding: 12px 0 !important; }
+html.is-flipbook #industry .detour-stop > aside,
+html.is-flipbook #industry .detour-stop > :last-child:not(.detour-main){ border-left: 0 !important; padding-left: 0 !important; margin: 6px 0 0 !important; }
+
+/* Papers: the list in two columns */
+html.is-flipbook #papers .printed-list{ display: grid !important; grid-template-columns: 1fr 1fr; column-gap: 36px; }
+
+/* Teaching: 2 × 2 course cards, reading list below */
+html.is-flipbook #teaching .teaching-ledger{ display: grid !important; grid-template-columns: 1fr 1fr; column-gap: 44px; }
+html.is-flipbook #teaching .teaching-entry{ grid-template-columns: minmax(0, 1fr) !important; padding: 12px 0 !important; }
+html.is-flipbook #teaching .teaching-entry-side{ border-left: 0 !important; padding: 4px 0 0 !important; margin: 0 !important; grid-column: 1 / -1 !important; }
+html.is-flipbook #teaching .teaching-margin-wrap{ margin-top: 10px !important; padding-top: 0 !important; }
+
+/* Why I teach: the essay set in three newspaper columns */
+html.is-flipbook #why-i-teach{ margin: 0 !important; padding: 0 !important; border: 0 !important; }
+html.is-flipbook #why-i-teach .teaching-philosophy-grid{ display: block !important; }
+html.is-flipbook #why-i-teach .teaching-philosophy-copy{
+  max-width: none !important;
+  columns: 3;
+  column-gap: 36px;
+  column-rule: 1px solid var(--line);
+  font-size: .95rem;
+}
+html.is-flipbook #why-i-teach .teaching-philosophy-copy > *{ break-inside: avoid; }
+
+/* a scaled page keeps its full width: widen the content by 1/zoom */
+html.is-flipbook [data-page] > .container{
+  width: calc(100% - 80px) !important;
+  max-width: none !important;
+  margin-inline: auto !important;
+}
+
+/* Why I teach: heading | intro, then quote | number, then the essay */
+html.is-flipbook #why-i-teach{
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 48px;
+  align-items: center;
+}
+html.is-flipbook #why-i-teach > *{ margin: 0 0 14px !important; max-width: none !important; }
+html.is-flipbook #why-i-teach .teaching-philosophy-heading{ grid-column: 1 / -1; display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 48px; padding: 0 0 12px !important; border-bottom: 1px solid var(--ink); }
+html.is-flipbook #why-i-teach .teaching-thesis{ padding: 10px 0 !important; }
+html.is-flipbook #why-i-teach .education-number{ padding: 10px 0 !important; }
+html.is-flipbook #why-i-teach .teaching-philosophy-grid,
+html.is-flipbook #why-i-teach .teaching-forecast{ grid-column: 1 / -1; }
+html.is-flipbook #why-i-teach .teaching-philosophy-copy{ columns: 4; padding-top: 12px; border-top: 1px solid var(--ink); }
+html.is-flipbook #why-i-teach .teaching-philosophy-copy > *{ break-inside: auto; }
+html.is-flipbook #why-i-teach .teaching-emphasis{ break-inside: avoid; }
+
+/* Research labs, compact: one line per lab, details on the project pages */
+html.is-flipbook .edu-rooms #rooms .timeline-year,
+html.is-flipbook .edu-rooms #rooms .room-field-note,
+html.is-flipbook .edu-rooms #rooms .room-main > p:not(.room-date):not(.room-role),
+html.is-flipbook .edu-rooms #rooms .room-compact > p:not(.room-date):not(.room-role),
+html.is-flipbook .edu-rooms #rooms .room-current > p:not(.room-date):not(.room-role),
+html.is-flipbook .edu-rooms #rooms .award-clipping p,
+html.is-flipbook .edu-rooms #rooms .transition-copy p:not(:first-child),
+html.is-flipbook .edu-rooms #rooms .recognitions-label{ display: none !important; }
+html.is-flipbook .edu-rooms #rooms .rooms-timeline::before{ display: none !important; }
+html.is-flipbook .edu-rooms #rooms .rooms-timeline > *{ padding-left: 0 !important; margin-left: 0 !important; }
+html.is-flipbook .edu-rooms #rooms .rooms-timeline > *::before{ display: none !important; }
+html.is-flipbook .edu-rooms #rooms .room-entry,
+html.is-flipbook .edu-rooms #rooms .room-compact,
+html.is-flipbook .edu-rooms #rooms .room-branch,
+html.is-flipbook .edu-rooms #rooms .room-current,
+html.is-flipbook .edu-rooms #rooms .timeline-milestone,
+html.is-flipbook .edu-rooms #rooms .timeline-transition{
+  display: block !important;
+  padding: 7px 0 8px !important;
+  margin: 0 !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+html.is-flipbook .edu-rooms #rooms .room-date{ margin: 0 !important; font-size: .68rem !important; }
+html.is-flipbook .edu-rooms #rooms h3{ margin: 1px 0 !important; font-size: 1.08rem !important; line-height: 1.2 !important; }
+html.is-flipbook .edu-rooms #rooms .room-role{ margin: 0 !important; font-size: .86rem !important; }
+html.is-flipbook .edu-rooms #rooms .room-links{ display: inline-block !important; margin: 0 0 0 8px !important; font-size: .78rem !important; }
+html.is-flipbook .edu-rooms #rooms .room-main{ display: block !important; }
+html.is-flipbook .edu-rooms #rooms .room-side{ padding: 2px 0 0 !important; }
+html.is-flipbook .edu-rooms #rooms .room-awards{ display: block !important; margin: 0 !important; }
+html.is-flipbook .edu-rooms #rooms .room-awards span{ display: inline !important; font-size: .78rem !important; margin-right: 10px; }
+html.is-flipbook .edu-rooms #rooms .award-clipping strong{ font-size: 1.02rem !important; }
+html.is-flipbook .edu-rooms #rooms .issue-heading{ margin-bottom: 4px !important; }
+
+/* Education, compact: header with the aquarium clip, then 2 × 2 schools */
+html.is-flipbook .edu-rooms .education-only-layout{ display: block !important; }
+html.is-flipbook .edu-rooms .education-only-layout > header{ position: relative; display: block !important; }
+html.is-flipbook .edu-rooms .education-only-layout > header .td-cutout-edu{ position: absolute !important; right: 0; top: -8px; margin: 0 !important; }
+html.is-flipbook .edu-rooms .td-cutout-edu .td-photo{ width: 74px !important; }
+html.is-flipbook .edu-rooms .td-cutout-edu .td-photo img{ height: 80px !important; }
+html.is-flipbook .edu-rooms .td-cutout-edu .td-cutout-trigger{ flex-direction: row-reverse; }
+html.is-flipbook .edu-rooms #academic .education-column{ grid-template-columns: 1fr 1fr !important; }
+html.is-flipbook .edu-rooms #academic .education-note,
+html.is-flipbook .edu-rooms #academic .education-note:nth-child(even){ padding: 12px 14px !important; border-bottom: 1px solid var(--ink) !important; }
+html.is-flipbook .edu-rooms #academic .education-note:nth-child(even){ border-left: 1px solid var(--ink) !important; }
+html.is-flipbook .edu-rooms #academic .education-note:nth-last-child(-n+2){ border-bottom: 0 !important; }
+html.is-flipbook .edu-rooms #academic .edu-cutout{ width: 84px !important; }
+html.is-flipbook .edu-rooms #academic .edu-cutout img{ height: 64px !important; }
+
+/* pictures get fixed heights so wider pages don't grow taller */
+html.is-flipbook .fp .fp-photo-frame{ aspect-ratio: auto !important; height: 330px !important; }
+html.is-flipbook #projects .spread .editorial-project-lead .project-photo img{ aspect-ratio: auto; height: 230px !important; }
+html.is-flipbook #projects .spread .current-dispatches .project-photo img{ aspect-ratio: auto; height: 210px !important; }
+html.is-flipbook #projects .spread .earlier-grid .project-photo img{ height: 150px !important; width: 100%; object-fit: contain; }
+html.is-flipbook #projects .spread-right .earlier-grid article > .project-photo img{ height: 260px !important; }
+
+html.is-flipbook #why-i-teach,
+html.is-flipbook #why-i-teach .teaching-philosophy-grid,
+html.is-flipbook #why-i-teach .teaching-philosophy-copy{ width: 100% !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; }
+html.is-flipbook #why-i-teach .teaching-philosophy-heading h2,
+html.is-flipbook #why-i-teach .teaching-philosophy-heading h3{ font-size: clamp(1.9rem, 3vw, 2.6rem) !important; }
+html.is-flipbook #why-i-teach .teaching-philosophy-heading > *{ max-width: none !important; }
+
+/* Labs: slightly wider half, list in two columns */
+html.is-flipbook .edu-rooms .spread{ grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+html.is-flipbook .edu-rooms #rooms .rooms-spread,
+html.is-flipbook .edu-rooms #rooms .rooms-timeline{ display: block !important; width: 100% !important; max-width: none !important; }
+html.is-flipbook .edu-rooms #rooms .rooms-timeline{ columns: 2; column-gap: 28px; column-rule: 1px solid var(--line); }
+html.is-flipbook .edu-rooms #rooms .rooms-timeline > *{ break-inside: avoid; }
+html.is-flipbook .edu-rooms #rooms h3,
+html.is-flipbook .edu-rooms #rooms .room-main,
+html.is-flipbook .edu-rooms #rooms .room-role{ max-width: none !important; }
+html.is-flipbook .edu-rooms #rooms .rooms-timeline *::before{ display: none !important; }
+
+html.is-flipbook #why-i-teach{ align-items: start; }
+html.is-flipbook #why-i-teach .teaching-thesis,
+html.is-flipbook #why-i-teach .education-number{ margin: 0 0 12px !important; padding: 8px 0 !important; min-height: 0 !important; }
+html.is-flipbook #why-i-teach .teaching-thesis{ font-size: clamp(1.4rem, 2vw, 1.8rem) !important; }
+html.is-flipbook #why-i-teach .teaching-forecast{ margin: 0 !important; }
+html.is-flipbook #teaching .teaching-entry h3{ font-size: 1.4rem !important; }
+html.is-flipbook #teaching .teaching-margin-wrap,
+html.is-flipbook #teaching .teaching-margin-reading{ margin-top: 6px !important; padding-top: 10px !important; }
+html.is-flipbook #why-i-teach .teaching-philosophy-heading{ margin-bottom: 10px !important; }
+html.is-flipbook #why-i-teach .teaching-philosophy-heading h3,
+html.is-flipbook #why-i-teach .teaching-philosophy-heading h2{ margin: 0 !important; }
+html.is-flipbook #why-i-teach .teaching-thesis{ align-self: center; text-align: left !important; }
+html.is-flipbook .fp .fp-ix{ min-height: 0 !important; height: auto !important; }
+html.is-flipbook .fp .fp-ix ul{ min-height: 0 !important; }
+
+/* Side projects grid: picture | text, notes under the text */
+html.is-flipbook #technical-detours .technical-ledger-number{ display: none !important; }
+html.is-flipbook #technical-detours .technical-ledger-peek{ grid-column: 1 !important; grid-row: 1 / span 2 !important; margin: 0 !important; }
+html.is-flipbook #technical-detours .technical-ledger-main{ grid-column: 2 !important; grid-row: 1 !important; }
+html.is-flipbook #technical-detours .technical-ledger-side,
+html.is-flipbook #technical-detours .technical-ledger-entry:nth-child(even) .technical-ledger-side{ grid-column: 2 !important; grid-row: 2 !important; }
+html.is-flipbook #technical-detours .technical-ledger-side{ display: flex !important; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; }
+html.is-flipbook #technical-detours .technical-ledger-side > *{ margin: 0 !important; }
+/* breaking-news clip moves into the empty last slot of the grid */
+html.is-flipbook #technical-detours > .container:not(.mag-bar){ position: relative; }
+html.is-flipbook #technical-detours .issue-heading{ position: static !important; }
+html.is-flipbook #technical-detours .td-cutout-breaking{ top: auto !important; bottom: 10px !important; right: 16% !important; }
+
+/* Teaching: every card stacks the same way */
+html.is-flipbook #teaching .teaching-entry > *{ grid-column: 1 / -1 !important; grid-row: auto !important; margin-left: 0 !important; }
+html.is-flipbook #teaching .teaching-margin-wrap,
+html.is-flipbook #teaching .teaching-margin-reading{ width: 100% !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; }
+html.is-flipbook #teaching .teaching-entry-main{ max-width: none !important; }
+
+/* =========================================================
+   FRONT PAGE v3 — whole photo, roomier intro,
+   bottom row: editorial | index (centre) | scandal index
+   ========================================================= */
+@media (min-width: 981px){
+  .fp{ --fp-split: minmax(0, 1.9fr) minmax(0, 1fr); }
+  .fp-grid::before{ left: calc((100% - var(--fp-gap) * 2) * 1.9 / 2.9 + var(--fp-gap)) !important; }
+
+  /* the portrait is square: show all of it */
+  html .fp .fp-center{ display: flex; flex-direction: column; align-items: center; }
+  html .fp .fp-photo{ width: 100%; }
+  html .fp .fp-photo-frame,
+  html.is-flipbook .fp .fp-photo-frame{
+    aspect-ratio: 1 / 1 !important;
+    width: min(100%, 400px) !important;
+    height: auto !important;
+    margin: 0 auto;
+  }
+  html .fp .fp-photo img{ object-fit: cover; object-position: center center; }
+  html .fp .fp-photo figcaption{ width: min(100%, 400px); margin: 0 auto; }
+
+  /* three columns underneath, index in the middle */
+  .fp .fp-lower.fp-lower-3{
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr) !important;
+    column-gap: 28px !important;
+    align-items: start;
+  }
+  .fp .fp-lower.fp-lower-3::before{ display: none !important; }
+  .fp .fp-lower-3 > .fp-lower-left{ display: flex; flex-direction: column; gap: 14px; }
+  .fp .fp-lower-3 > .fp-lower-left .fp-ear{ margin: 0 !important; }
+}
+
+/* index: black names only, bigger, centred title */
+.fp .fp-ix-name em{ display: none !important; }
+.fp .fp-ix ul{
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  grid-template-rows: none !important;
+  grid-auto-flow: row !important;
+}
+.fp .fp-ix li{ border-left: 0 !important; border-bottom: 1px solid var(--line) !important; }
+.fp .fp-ix li:nth-child(even){ border-left: 1px solid var(--ink) !important; }
+.fp .fp-ix li:nth-last-child(-n+2){ border-bottom: 0 !important; }
+.fp .fp-ix .fp-ix-name{ font-size: .98rem !important; color: var(--ink) !important; }
+.fp .fp-ix .fp-ix-page{ font-size: .9rem !important; color: var(--ink) !important; }
+.fp .fp-ix a,
+.fp .fp-ix .fp-ix-static{ padding-top: 8px !important; padding-bottom: 8px !important; }
+
+/* scandal index: running lead + numbered contact sheet */
+.fp .fp-scandal{
+  display: block;
+  padding: 12px 14px 14px;
+  border: 1px solid var(--ink);
+  border-top-width: 3px;
+  background: none;
+  -webkit-mask: none !important; mask: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.fp .fp-scandal::before,
+.fp .fp-scandal::after{ display: none !important; }
+.fp .fp-scandal-head{ display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0 0 10px !important; font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.05rem; color: var(--sb-pen, #2B2523); }
+.fp .fp-scandal-head .fp-scandal-tag{ margin: 0; }
+.fp .fp-scandal button{
+  padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.fp .fp-scandal-lead{
+  display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: center; width: 100%;
+  padding-bottom: 12px !important; border-bottom: 1px solid var(--ink) !important;
+}
+.fp .fp-scandal-lead strong{ display: block; font-family: 'Newsreader', Georgia, serif; font-weight: 600; font-size: 1.15rem; line-height: 1.15; }
+.fp .fp-scandal-lead:hover strong,
+.fp .fp-scandal-lead:focus-visible strong{ text-decoration: underline; text-decoration-thickness: 1px; }
+.fp .fp-scandal-more{ display: block; margin-top: 4px; font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: .82rem; color: var(--muted); }
+.fp .fp-sc-photo{ position: relative; display: block; padding: 3px 3px 10px; background: #fbf7ef; box-shadow: 0 1px 2px rgba(23,19,18,.25), 0 4px 8px rgba(23,19,18,.12); }
+.fp .fp-sc-photo img{ display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 30%; }
+.fp .fp-scandal-lead .fp-sc-photo img{ aspect-ratio: 4 / 5; }
+.fp .fp-sc-num{
+  position: absolute; left: -5px; top: -6px;
+  min-width: 22px; padding: 1px 4px;
+  background: var(--ink); color: var(--paper);
+  font-family: 'Special Elite', 'IBM Plex Mono', monospace; font-weight: 400; font-size: .7rem; line-height: 1.3; text-align: center;
+  transform: rotate(-6deg);
+}
+.fp .fp-sc-strip{
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px;
+  margin: 12px 0 0 !important; padding: 0 !important; list-style: none;
+}
+.fp .fp-sc-strip li{ margin: 0; padding: 0; border: 0; }
+.fp .fp-sc-strip li::before{ display: none !important; }
+.fp .fp-sc-item{ display: flex; flex-direction: column; align-items: center; gap: 3px; width: 100%; }
+.fp .fp-sc-strip li:nth-child(odd) .fp-sc-photo{ transform: rotate(-2deg); }
+.fp .fp-sc-strip li:nth-child(even) .fp-sc-photo{ transform: rotate(2deg); }
+.fp .fp-sc-item:hover .fp-sc-photo,
+.fp .fp-sc-item:focus-visible .fp-sc-photo{ transform: rotate(0) scale(1.08); }
+.fp .fp-sc-cap{ font-family: 'Caveat', cursive; font-weight: 700; font-size: .92rem; line-height: 1; text-align: center; color: var(--sb-pen, #2B2523); }
+.fp .fp-scandal button:focus-visible{ outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (max-width: 980px){
+  .fp .fp-lower.fp-lower-3{ display: grid; grid-template-columns: 1fr; row-gap: 18px; }
+  .fp .fp-sc-strip{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.fp .fp-sc-strip{ grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.fp .fp-scandal-head > span:last-child,
+.fp .fp-sc-cap{ font-family: 'Caveat', cursive !important; font-weight: 700 !important; font-size: 1.05rem !important; letter-spacing: 0 !important; text-transform: none !important; }
+/* the intro gets room: bigger type */
+.fp .fp-lead .fp-body p{ font-size: 1.24rem !important; line-height: 1.5 !important; }
+.fp .fp-lead .fp-body p.fp-lede{ font-size: 1.5rem !important; line-height: 1.35 !important; }
+.fp .fp-wire{ margin-top: 16px !important; }
+
+/* front page: link icons, centred, no table */
+.fp .fp-wire.fp-icons{
+  display: flex !important;
+  justify-content: center;
+  gap: 26px;
+  margin: 22px 0 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  grid-template-columns: none !important;
+}
+.fp .fp-wire.fp-icons::before,
+.fp .fp-wire.fp-icons::after{ display: none !important; }
+.fp .fp-wire.fp-icons a{
+  display: grid !important;
+  place-items: center;
+  width: 46px; height: 46px;
+  padding: 0 !important;
+  border: 1.5px solid var(--ink) !important;
+  border-radius: 50%;
+  background: none !important;
+  color: var(--ink) !important;
+  transition: background .18s ease, color .18s ease;
+}
+.fp .fp-wire.fp-icons a + a{ border-left: 1.5px solid var(--ink) !important; }
+.fp .fp-wire.fp-icons svg{ width: 21px; height: 21px; display: block; }
+.fp .fp-wire.fp-icons a:hover,
+.fp .fp-wire.fp-icons a:focus-visible{ background: var(--ink) !important; color: var(--paper) !important; }
+.fp .fp-wire.fp-icons a:focus-visible{ outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* front page: Why I teach as a plain black quotation */
+.fp a.fp-editorial.fp-quote{
+  display: block !important;
+  padding: 6px 0 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--ink) !important;
+  background: none !important;
+  color: var(--ink) !important;
+  box-shadow: none !important;
+  text-decoration: none;
+}
+.fp a.fp-editorial.fp-quote::before,
+.fp a.fp-editorial.fp-quote::after{ display: none !important; }
+.fp .fp-quote blockquote{
+  margin: 6px 0 8px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font-family: 'Newsreader', Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 500 !important;
+  font-size: 1.75rem !important;
+  line-height: 1.2 !important;
+  color: var(--ink) !important;
+  background: none !important;
+}
+.fp .fp-quote-by{
+  display: block;
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: .82rem;
+  letter-spacing: .02em;
+  color: var(--ink);
+}
+.fp .fp-quote-by i{ font-style: italic; }
+.fp a.fp-quote:hover blockquote{ text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.fp .fp-wire.fp-icons{ align-items: center; }
+.fp .fp-wire.fp-icons a{ flex: 0 0 46px; width: 46px !important; height: 46px !important; min-height: 0 !important; line-height: 0 !important; box-sizing: border-box; }
+.fp .fp-quote blockquote{ font-size: 2.05rem !important; }
+
+/* bottom row: index | quotation (centre) | scandal index */
+@media (min-width: 981px){
+  .fp .fp-lower.fp-lower-3{ grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.1fr) !important; }
+}
+.fp .fp-lower-center{ display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; align-self: stretch; text-align: center; }
+.fp .fp-lower-center a.fp-editorial.fp-quote{ border-top: 0 !important; padding: 0 6px !important; text-align: center; }
+.fp .fp-lower-center .fp-quote blockquote{ font-size: 2.1rem !important; line-height: 1.18 !important; }
+.fp .fp-lower-center .fp-quote blockquote::before,
+.fp .fp-lower-center .fp-quote blockquote::after{ display: none !important; content: none !important; }
+.fp .fp-lower-center .fp-quote{ position: relative; }
+.fp .fp-lower-center .fp-quote::before{
+  content: '' !important; display: block !important; position: static !important;
+  width: 56px; height: 0; margin: 0 auto 14px; border-top: 3px solid var(--ink);
+}
+.fp .fp-lower-center .fp-ear{ width: 100% !important; margin: 0 !important; text-align: left; }
+.fp .fp-ix li:nth-child(even){ border-left: 1px solid var(--ink) !important; }
+.fp .fp-lower-center > *{ flex: 0 0 auto !important; margin-top: 0 !important; margin-bottom: 0 !important; }
+.fp .fp-lower-center{ justify-content: center !important; gap: 22px !important; }
+
+/* intro columns: break between thoughts, no hyphenated words */
+.fp .fp-lead .fp-body p{ hyphens: none !important; -webkit-hyphens: none !important; text-wrap: pretty; }
+.fp .fp-lead .fp-body p.fp-lede{ text-wrap: balance; }
+@media (min-width: 681px){
+  .fp .fp-lead .fp-body p.fp-col-break{ break-before: column; text-indent: 0 !important; }
+}
+
+/* =========================================================
+   Spread 2–3: Research Labs (left) | Education (right)
+   ========================================================= */
+html.is-flipbook .edu-rooms .spread{ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
+html.is-flipbook .edu-rooms .spread-left{ padding-right: clamp(36px, 4vw, 60px) !important; padding-left: 0 !important; }
+html.is-flipbook .edu-rooms .spread-right{ padding-left: clamp(36px, 4vw, 60px) !important; padding-right: 0 !important; }
+/* awards now live with Education, so the lab list stays lean */
+html.is-flipbook .edu-rooms #rooms .room-awards,
+html.is-flipbook .edu-rooms #rooms .timeline-milestone,
+html.is-flipbook .edu-rooms #rooms .transition-copy > :not(:first-child),
+html.is-flipbook .edu-rooms #rooms .room-side{ display: none !important; }
+
+/* Education: four columns, each a school */
+.edu4-section{ padding: 0 !important; background: none !important; }
+.edu4-head{ position: relative; display: flex; align-items: flex-end; justify-content: space-between; margin: 0 0 14px !important; padding: 0 0 10px !important; border-bottom: 1px solid var(--ink); }
+.edu4-head .td-cutout-edu{ position: static !important; margin: -26px 0 -6px !important; }
+.edu4-head .td-cutout-edu .td-cutout-trigger{ flex-direction: row-reverse; --x: 0; }
+.edu4-head .td-cutout-edu .td-photo{ width: 70px !important; padding: 4px 4px 12px !important; }
+.edu4-head .td-cutout-edu .td-photo img{ height: 76px !important; }
+.edu4-head .td-cutout-edu .td-cutout-note{ font-size: 1.15rem !important; max-width: 10ch; color: var(--sb-pen, #2B2523) !important; }
+
+.edu4-grid{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, .9fr) minmax(0, .8fr);
+  align-items: start;
+  border-top: 3px solid var(--ink);
+}
+.edu4-col{ min-width: 0; padding: 12px 12px 4px; }
+.edu4-col + .edu4-col{ border-left: 1px solid var(--ink); }
+.edu4-col:first-child{ padding-left: 0; }
+.edu4-col:last-child{ padding-right: 0; }
+
+.edu4-photo{ position: relative; margin: 4px 0 10px !important; padding: 4px 4px 12px; background: #fbf7ef; box-shadow: 0 1px 2px rgba(23,19,18,.25), 0 5px 10px rgba(23,19,18,.12); transform: rotate(-1.5deg); }
+.edu4-col:nth-child(even) .edu4-photo{ transform: rotate(1.5deg); }
+.edu4-photo::before{ content: ''; position: absolute; top: -8px; left: 50%; width: 54px; height: 16px; margin-left: -27px; background: var(--sb-tape); transform: rotate(-3deg); }
+.edu4-photo img{ display: block; width: 100%; height: 86px; object-fit: cover; }
+.edu4-grade{
+  display: grid; place-items: center; height: 86px;
+  font-family: 'UnifrakturMaguntia', serif; font-size: 2.6rem; color: var(--ink);
+  background: var(--paper);
+}
+
+.edu4-section p{ margin: 0 !important; text-indent: 0 !important; }
+.edu4-when{ font-family: 'Newsreader', Georgia, serif; font-size: .62rem !important; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--sb-grey, #6C625D); }
+.edu4-school{ margin-top: 3px !important; font-family: 'Newsreader', Georgia, serif; font-weight: 600; font-size: 1.25rem !important; line-height: 1.1; color: var(--ink); }
+.edu4-full{ font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: .74rem !important; line-height: 1.3; color: var(--ink); }
+.edu4-degree{ margin-top: 6px !important; font-family: 'Newsreader', Georgia, serif; font-weight: 600; font-size: .84rem !important; line-height: 1.25; color: var(--ink); }
+.edu4-note{ margin-top: 4px !important; font-family: 'Newsreader', Georgia, serif; font-size: .76rem !important; line-height: 1.35; color: var(--ink); }
+
+/* red award badges, pasted in */
+.edu4-awards{ display: flex; flex-wrap: wrap; gap: 6px 5px; margin: 10px 0 0 !important; padding: 0 !important; list-style: none; }
+.edu4-badge{
+  display: inline-flex; flex-direction: column;
+  margin: 0 !important; padding: 3px 7px 4px !important;
+  background: var(--oxblood); color: var(--paper);
+  box-shadow: 0 1px 2px rgba(23,19,18,.3);
+  transform: rotate(-1deg);
+  line-height: 1.15;
+}
+.edu4-badge:nth-child(3n+2){ transform: rotate(1.2deg); }
+.edu4-badge:nth-child(3n){ transform: rotate(-.4deg); }
+.edu4-badge b{ font-family: 'Newsreader', Georgia, serif; font-weight: 600; font-size: .72rem; letter-spacing: .01em; }
+.edu4-badge small{ font-family: 'Special Elite', 'IBM Plex Mono', monospace; font-size: .56rem; letter-spacing: .04em; opacity: .85; }
+
+@media (max-width: 980px){
+  .edu4-grid{ grid-template-columns: 1fr 1fr; }
+  .edu4-col:nth-child(3){ border-left: 0; padding-left: 0; }
+  .edu4-col:nth-child(n+3){ border-top: 1px solid var(--ink); }
+}
+@media (max-width: 560px){
+  .edu4-grid{ grid-template-columns: 1fr; }
+  .edu4-col, .edu4-col:first-child, .edu4-col:last-child{ padding: 12px 0; border-left: 0 !important; }
+  .edu4-col + .edu4-col{ border-top: 1px solid var(--ink); }
+}
+html.is-flipbook .edu-rooms #rooms .rooms-spread,
+html.is-flipbook .edu-rooms #rooms .rooms-timeline,
+html.is-flipbook .edu-rooms #rooms .rooms-timeline > *,
+html.is-flipbook .edu-rooms #rooms .room-main{ padding-left: 0 !important; margin-left: 0 !important; }
+html.is-flipbook .edu-rooms #rooms .rooms-timeline{ column-gap: 34px; }
+html.is-flipbook .edu-rooms #rooms h3{ font-size: 1.22rem !important; }
+html.is-flipbook .edu-rooms #rooms .room-role{ font-size: .92rem !important; }
+html.is-flipbook .edu-rooms #rooms .room-date{ font-size: .72rem !important; }
+html.is-flipbook .edu-rooms #rooms .room-entry,
+html.is-flipbook .edu-rooms #rooms .room-compact,
+html.is-flipbook .edu-rooms #rooms .room-branch,
+html.is-flipbook .edu-rooms #rooms .room-current,
+html.is-flipbook .edu-rooms #rooms .timeline-transition{ padding: 10px 0 12px !important; }
+
+/* degrees stand out: bold black, ruled above and below */
+.edu4-degree{
+  margin-top: 8px !important;
+  padding: 5px 0 !important;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  font-size: .98rem !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+}
+.edu4-head .td-cutout-edu{ margin-right: 18px !important; margin-top: -10px !important; }
+
+/* Education: roomier, full university names in roman */
+.edu4-col{ padding: 14px 16px 8px !important; }
+.edu4-col:first-child{ padding-left: 0 !important; }
+.edu4-col:last-child{ padding-right: 0 !important; }
+.edu4-photo{ margin: 6px 0 14px !important; }
+.edu4-when{ line-height: 1.5 !important; }
+.edu4-school{ margin-top: 4px !important; }
+.edu4-full{ margin-top: 2px !important; font-style: normal !important; font-size: .78rem !important; line-height: 1.35 !important; color: var(--sb-grey, #6C625D) !important; }
+.edu4-degree{ margin-top: 10px !important; padding: 6px 0 !important; }
+.edu4-note{ margin-top: 8px !important; line-height: 1.45 !important; }
+.edu4-awards{ margin-top: 14px !important; gap: 8px 6px !important; }
+
+/* Education: one full name per school, black, clickable without the red underline */
+.edu4-school{ font-size: 1.05rem !important; line-height: 1.2 !important; }
+.edu4-section a,
+.edu4-section a.entity-link{
+  color: var(--ink) !important;
+  text-decoration: none !important;
+  border-bottom: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+.edu4-section a::after,
+.edu4-section a.entity-link::after{ display: none !important; }
+.edu4-section a:hover,
+.edu4-section a:focus-visible{ text-decoration: underline !important; text-decoration-thickness: 1px !important; text-underline-offset: 3px; }
+
+/* Education: 3MT feature in the empty bottom-right corner */
+@media (min-width: 981px){
+  .edu4-grid{ grid-template-rows: auto 1fr; }
+  .edu4-col:nth-child(1),
+  .edu4-col:nth-child(2){ grid-row: 1 / span 2; }
+  .edu4-3mt{ grid-column: 3 / 5; grid-row: 2; align-self: end; margin: 18px 0 0 16px; }
+}
+.edu4-3mt{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 14px 0 0;
+  border-top: 3px solid var(--ink);
+  color: var(--ink) !important;
+  text-decoration: none !important;
+}
+.edu4-3mt-photo{ display: block; padding: 4px 4px 14px; background: #fbf7ef; box-shadow: 0 1px 2px rgba(23,19,18,.25), 0 6px 12px rgba(23,19,18,.14); transform: rotate(1.5deg); position: relative; }
+.edu4-3mt-photo::before{ content: ''; position: absolute; top: -8px; left: 50%; width: 60px; height: 16px; margin-left: -30px; background: var(--sb-tape); transform: rotate(-4deg); }
+.edu4-3mt-photo img{ display: block; width: 100%; height: 130px; object-fit: cover; object-position: center 30%; }
+.edu4-3mt-copy{ display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.edu4-3mt-badge{ transform: rotate(-1.5deg); }
+.edu4-3mt strong{ margin-top: 4px; font-family: 'Newsreader', Georgia, serif; font-weight: 600; font-size: 1.05rem; line-height: 1.2; }
+.edu4-3mt-note{ font-family: 'Caveat', cursive !important; font-weight: 700; font-size: 1.15rem; line-height: 1; color: var(--sb-pen, #2B2523); }
+.edu4-3mt-more{ font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: .82rem; border-bottom: 1px solid rgba(23,19,18,.35); }
+.edu4-3mt:hover strong{ text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.edu4-3mt:hover .edu4-3mt-photo{ transform: rotate(0); }
+@media (max-width: 980px){ .edu4-3mt{ grid-column: 1 / -1; margin-top: 14px; } }
+
+/* Education awards: black ink text, a little red ink-drawn rosette beside each */
+.edu4-awards{ display: flex !important; flex-direction: column; flex-wrap: nowrap; gap: 7px !important; }
+.edu4-badge,
+.edu4-badge:nth-child(3n+2),
+.edu4-badge:nth-child(3n),
+.edu4-3mt-badge{
+  position: relative;
+  display: block !important;
+  padding: 0 0 0 26px !important;
+  background: none !important;
+  color: var(--ink) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  line-height: 1.2;
+}
+.edu4-badge::before{
+  content: '';
+  position: absolute;
+  left: 0; top: -2px;
+  width: 20px; height: 24px;
+  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 48'%3E%3Cg fill='none' stroke='%2386182A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 3.5c2.2 1.9 4.6.6 6.5 2.6 1.8 1.9.4 4.4 2.2 6.4 1.9 2 4.6 1.3 5.2 4 .6 2.6-1.9 3.9-1.5 6.6.4 2.6 2.9 3.8 1.6 6.2-1.3 2.3-4 1.4-5.8 3.3-1.8 2-.7 4.6-3.1 5.8-2.4 1.1-4-1.1-6.6-1-2.6.1-4.1 2.4-6.5 1.2-2.4-1.2-1.4-3.9-3.2-5.8-1.8-1.9-4.6-1.2-5.8-3.5-1.2-2.4 1.4-3.7 1.8-6.3.4-2.7-2-4.1-1.3-6.7.7-2.6 3.4-1.9 5.3-3.9 1.9-2 .6-4.6 2.5-6.4C14.9 4.1 17.8 5.4 20 3.5z'/%3E%3Ccircle cx='20.3' cy='21.6' r='7.2'/%3E%3Cpath d='M13.2 36.5 10.6 46l4.6-2.6 3 4M27.4 36.3l2.8 9.6-4.7-2.5-2.8 4.1'/%3E%3C/g%3E%3C/svg%3E");
+  transform: rotate(-6deg);
+}
+.edu4-badge:nth-child(even)::before{ transform: rotate(5deg); }
+.edu4-badge b{ display: block; font-family: 'Newsreader', Georgia, serif !important; font-weight: 600 !important; font-size: .8rem !important; color: var(--ink) !important; }
+.edu4-badge small{ display: block; margin-top: 1px; font-family: 'Newsreader', Georgia, serif !important; font-style: italic; font-size: .7rem !important; letter-spacing: 0 !important; opacity: 1 !important; color: var(--sb-grey, #6C625D) !important; }
+
+.edu4-section .edu4-awards li.edu4-badge{ margin: 0 !important; padding-left: 26px !important; list-style: none !important; }
+.edu4-section .edu4-awards li.edu4-badge::before{ content: '' !important; display: block !important; }
+.edu4-section .edu4-badge::before{ width: 23px !important; height: 28px !important; top: -3px !important; }
+.edu4-section .edu4-awards li.edu4-badge,
+.edu4-section .edu4-3mt-badge{ padding-left: 30px !important; }
+
+/* =========================================================
+   Education, tidied: every column shares the same rows
+   (photo / dates / school / degree / note / awards)
+   ========================================================= */
+.edu4-head{ border-bottom: 0 !important; padding-bottom: 6px !important; margin-bottom: 0 !important; }
+@media (min-width: 981px){
+  .edu4-grid{
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr) minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-template-rows: repeat(6, auto) 1fr !important;
+    column-gap: 0;
+  }
+  .edu4-col{
+    display: grid !important;
+    grid-template-rows: subgrid;
+    grid-row: 1 / span 6 !important;
+    align-content: start;
+    row-gap: 0;
+  }
+  .edu4-col:nth-child(1),
+  .edu4-col:nth-child(2){ grid-row: 1 / span 7 !important; }
+  .edu4-col:nth-child(1) .edu4-awards,
+  .edu4-col:nth-child(2) .edu4-awards{ grid-row: 6 / 8; }
+  .edu4-3mt{ grid-column: 3 / 5 !important; grid-row: 7 !important; align-self: end; margin: 22px 0 0 16px !important; }
+  /* CMU's long list runs in two columns */
+  .edu4-col:nth-child(2) .edu4-awards{ display: grid !important; grid-template-columns: 1fr 1fr; column-gap: 14px; row-gap: 9px !important; align-content: start; }
+}
+.edu4-col{ padding: 14px 18px 6px !important; }
+.edu4-col:first-child{ padding-left: 0 !important; }
+.edu4-col:last-of-type{ padding-right: 0 !important; }
+.edu4-photo{ margin: 4px 0 12px !important; }
+.edu4-photo img{ height: 92px !important; }
+.edu4-when{ font-size: .6rem !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.edu4-school{ margin-top: 3px !important; font-size: 1.02rem !important; line-height: 1.2 !important; align-self: start; }
+.edu4-degree{
+  align-self: start;
+  margin-top: 10px !important;
+  padding: 8px 0 0 !important;
+  border-top: 1px solid var(--ink) !important;
+  border-bottom: 0 !important;
+  font-size: .9rem !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+}
+.edu4-note{ align-self: start; margin-top: 4px !important; font-size: .74rem !important; line-height: 1.4 !important; color: var(--sb-grey, #6C625D) !important; }
+.edu4-note a{ color: var(--sb-grey, #6C625D) !important; }
+.edu4-awards{ align-self: start; margin-top: 14px !important; padding-top: 12px !important; border-top: 1px dotted var(--line); gap: 9px !important; }
+.edu4-badge b{ font-size: .78rem !important; line-height: 1.2 !important; }
+.edu4-badge small{ font-size: .68rem !important; }
+.edu4-3mt{ border-top: 1px solid var(--ink) !important; padding-top: 14px !important; }
+.edu4-3mt-photo img{ height: 118px !important; }
+@media (min-width: 981px){
+  .edu4-grid{ grid-template-columns: minmax(0, .95fr) minmax(0, 2fr) minmax(0, .9fr) minmax(0, .85fr) !important; }
+  .edu4-col:nth-child(2) .edu4-awards{ column-gap: 16px; }
+}
+.edu4-section .edu4-awards li.edu4-badge{ padding-left: 27px !important; }
+@media (min-width: 981px){
+  .edu4-grid{ grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.75fr) minmax(0, 1fr) minmax(0, .95fr) !important; }
+}
+.edu4-when{ white-space: normal !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.4 !important; }
+.edu4-col{ padding-left: 16px !important; padding-right: 16px !important; }
+.edu4-col:first-child{ padding-left: 0 !important; }
+
+/* awards: black text, a filled red ink star beside each */
+.edu4-section .edu4-badge b{ color: var(--ink) !important; }
+.edu4-section .edu4-badge::before{
+  width: 17px !important; height: 17px !important; top: 0 !important; left: 2px !important;
+  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20.4 2.6l4.9 11.2 12.1 1-9.3 7.9 3 11.9-10.6-6.5-10.3 6.8 2.7-12L3.6 15l12.2-1.2z' fill='%2386182A' stroke='%2386182A' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+.edu4-section .edu4-awards li.edu4-badge,
+.edu4-section .edu4-3mt-badge{ padding-left: 25px !important; }
+.edu4-section .edu4-school, .edu4-section .edu4-school a{ font-weight: 700 !important; }
+
+/* =========================================================
+   Research Rooms, with the work pasted in (like Education)
+   ========================================================= */
+.rooms4-section{ padding: 0 !important; background: none !important; }
+.r4-grid{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 30px;
+  border-top: 3px solid var(--ink);
+}
+.r4-lab{
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding: 16px 0 14px;
+  border-bottom: 1px solid var(--ink);
+}
+.r4-photo{
+  position: relative;
+  display: block;
+  padding: 4px 4px 12px;
+  background: #fbf7ef;
+  box-shadow: 0 1px 2px rgba(23,19,18,.25), 0 5px 10px rgba(23,19,18,.12);
+  transform: rotate(-2deg);
+  transition: transform .2s ease;
+}
+.r4-lab:nth-child(even) .r4-photo{ transform: rotate(2deg); }
+.r4-photo::before{ content: ''; position: absolute; top: -8px; left: 50%; width: 50px; height: 15px; margin-left: -25px; background: var(--sb-tape); transform: rotate(-4deg); }
+.r4-photo img{ display: block; width: 100%; height: 82px; object-fit: cover; object-position: center 30%; }
+.r4-photo.r4-paper img{ object-fit: cover; object-position: top center; background: #fff; }
+a.r4-photo:hover{ transform: rotate(0) scale(1.04); }
+.r4-stamp{
+  display: grid; place-items: center; height: 98px;
+  font-family: 'UnifrakturMaguntia', serif; font-size: 1.9rem; color: var(--ink);
+}
+.rooms4-section p{ margin: 0 !important; text-indent: 0 !important; }
+.r4-when{ font-family: 'Newsreader', Georgia, serif; font-size: .6rem !important; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; line-height: 1.4; color: var(--sb-grey, #6C625D); }
+html .rooms4-section h3.r4-name{
+  margin: 3px 0 0 !important;
+  font-family: 'Newsreader', Georgia, serif !important;
+  font-weight: 700 !important;
+  font-size: 1.02rem !important;
+  line-height: 1.2 !important;
+  color: var(--ink) !important;
+}
+.r4-role{ margin-top: 6px !important; padding-top: 6px !important; border-top: 1px solid var(--ink); font-family: 'Newsreader', Georgia, serif; font-weight: 700; font-size: .84rem !important; line-height: 1.25; color: var(--ink); }
+.r4-adv{ margin-top: 3px !important; font-family: 'Newsreader', Georgia, serif; font-size: .74rem !important; line-height: 1.4; color: var(--sb-grey, #6C625D); }
+.r4-links{ margin-top: 6px !important; font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: .76rem !important; line-height: 1.45; }
+.r4-links a::after{ content: ' ↗'; font-style: normal; }
+/* black, clickable, no red underline */
+.rooms4-section a,
+.rooms4-section a.entity-link{ color: inherit !important; text-decoration: none !important; border-bottom: 0 !important; background: none !important; box-shadow: none !important; }
+.rooms4-section .r4-links a{ color: var(--ink) !important; border-bottom: 1px solid rgba(23,19,18,.3) !important; }
+.rooms4-section a:hover{ text-decoration: underline !important; text-decoration-thickness: 1px !important; text-underline-offset: 3px; }
+.rooms4-section .r4-adv a{ color: var(--sb-grey, #6C625D) !important; }
+@media (max-width: 560px){ .r4-grid{ grid-template-columns: 1fr; } }
+
+/* DataVisards: each project on its own line */
+.r4-projects{ margin: 8px 0 0 !important; padding: 0 !important; list-style: none; }
+.r4-projects li{ display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 0 !important; padding: 4px 0 !important; border-top: 1px dotted var(--line); }
+.r4-projects li::before{ display: none !important; content: none !important; }
+.r4-projects a{ font-family: 'Newsreader', Georgia, serif; font-weight: 600; font-size: .82rem; color: var(--ink) !important; border-bottom: 1px solid rgba(23,19,18,.3) !important; }
+.r4-projects a::after{ content: ' ↗'; font-weight: 400; }
+.r4-projects span{ font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: .72rem; color: var(--sb-grey, #6C625D); }
+.rooms4-section .r4-links a::after, .rooms4-section .r4-projects a::after{ content: none !important; display: none !important; }
+.r4-projects{ counter-reset: r4p; }
+.r4-projects li{ counter-increment: r4p; }
+.rooms4-section .r4-projects li::before{
+  content: counter(r4p) ". " !important;
+  display: inline !important;
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 600;
+  font-size: .82rem;
+  color: var(--ink);
+}
+.r4-projects li{ gap: 2px 5px !important; }
+.rooms4-section .r4-links, .rooms4-section .r4-links a{ font-style: normal !important; font-family: 'Newsreader', Georgia, serif !important; font-size: .78rem !important; }
+.r4-place img{ object-position: center 80% !important; }
+.r4-credit{ position: absolute; left: 5px; right: 4px; bottom: 1px; font-family: 'Newsreader', Georgia, serif; font-size: .45rem; line-height: 1.2; color: var(--sb-grey, #6C625D); white-space: nowrap; overflow: hidden; }
+
+/* Internships | Projects spread */
+.work4 .edu4-head{ align-items: flex-end; }
+html .work4 .edu4-head .td-cutout-breaking{
+  position: relative !important; top: auto !important; right: auto !important; bottom: auto !important;
+  margin: -34px 0 -8px !important; z-index: 6;
+}
+.work4 .td-cutout-breaking .td-cutout-trigger{ --x: 0; --r: 2deg; flex-direction: row-reverse; gap: 10px; }
+.work4 .td-cutout-breaking .td-news{ width: 150px !important; padding: 4px !important; }
+.work4 .td-cutout-breaking .td-news-bar{ font-size: .5rem !important; padding: 2px 5px !important; }
+.work4 .td-cutout-breaking .td-news-chyron{ font-size: .52rem !important; padding: 3px 5px !important; }
+.work4 .td-cutout-breaking .td-cutout-note{ font-size: 1.05rem !important; max-width: 11ch; color: var(--sb-pen, #2B2523) !important; }
+.work4 .r4-stamp{ font-family: 'Newsreader', Georgia, serif; font-weight: 600; font-size: 1.15rem; letter-spacing: -.01em; }
+.work4 .edu4-awards{ margin-top: 8px !important; padding-top: 0 !important; border-top: 0 !important; }
+.work4 .r4-adv{ color: var(--ink) !important; }
+.work4 .edu4-head{ position: relative; }
+.work4 .edu4-head h2{ white-space: nowrap; }
+html .work4 .edu4-head .td-cutout-breaking{ position: absolute !important; right: 0 !important; top: -30px !important; margin: 0 !important; }
+.work4 .td-cutout-breaking .td-news{ width: 132px !important; }
+.work4 .td-cutout-breaking .td-cutout-note{ display: none !important; }
+html .work4 .edu4-head .td-cutout-breaking{ top: -6px !important; }
+.work4 .td-cutout-breaking .td-news{ width: 116px !important; }
+.work4 .edu4-head h2{ padding-right: 130px !important; }
+html .work4 .edu4-head .td-cutout-breaking{ position: static !important; margin: -18px 0 -10px 12px !important; flex: 0 0 auto; }
+.work4 .edu4-head h2{ padding-right: 0 !important; white-space: nowrap; font-size: clamp(1.8rem, 2.6vw, 2.35rem) !important; }
+html .work4 .edu4-head .td-cutout-breaking{ position: absolute !important; right: 0 !important; top: -16px !important; margin: 0 !important; }
+html .edu-rooms .work4 .edu4-head h2[id]{ white-space: nowrap; padding-right: 136px !important; }
+/* the running clip lives in the empty corner under the internships */
+html .edu-rooms .work4 .edu4-head h2[id]{ padding-right: 0 !important; }
+html #technical-detours.work4,
+html #technical-detours.work4 > .container,
+html #technical-detours.work4 .edu4-head{ position: static !important; }
+html .work-spread .spread{ position: relative !important; }
+html .work4 .edu4-head .td-cutout-breaking{
+  position: absolute !important;
+  top: auto !important; bottom: 70px !important;
+  right: calc(50% + 70px) !important; left: auto !important;
+}
+html .work4 .td-cutout-breaking .td-news{ width: 150px !important; }
+html .work4 .td-cutout-breaking .td-cutout-note{ display: block !important; font-size: 1.1rem !important; }
+html .work4 .td-cutout-breaking .td-cutout-trigger{ flex-direction: row-reverse !important; --r: -3deg; }
+html .work-spread .spread-page.spread-right{ position: static !important; }
+html .work4 .r4-grid .td-cutout-breaking.r4-clip{
+  position: static !important; grid-column: 2; justify-self: center; align-self: start;
+  margin: 18px 0 0 !important; top: auto !important; right: auto !important; bottom: auto !important;
+}
+html .work4 .r4-clip .td-cutout-trigger{ flex-direction: row-reverse !important; gap: 12px; --x: 0; --r: -3deg; }
+html .work4 .r4-clip .td-news{ width: 150px !important; }
+html .work4 .r4-clip .td-cutout-note{ display: block !important; font-size: 1.15rem !important; max-width: 10ch; }
+html body .edu-rooms .work4 .edu4-head h2[id]{ font-size: clamp(2rem, 3.2vw, 2.8rem) !important; margin: 0 !important; }
+html body #technical-detours h2#technical-detours-title, html body #industry h2#detours-title{ font-size: clamp(2rem, 3.2vw, 2.8rem) !important; line-height: 1.04 !important; margin: 0 !important; }
+
+/* =========================================================
+   Page 4: Internships (top row) + Technical Projects (bottom row)
+   ========================================================= */
+.work-page{ background: var(--paper) !important; }
+.work-page section{ padding: 0 !important; margin: 0 !important; border: 0 !important; background: none !important; min-height: 0 !important; }
+.work-page section > .container{ width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+.work-page .work-stack > section + section{ margin-top: 18px !important; }
+html body .work-page h2#detours-title,
+html body .work-page h2#technical-detours-title{
+  margin: 0 !important; padding: 0 !important; border: 0 !important;
+  font-family: 'Newsreader', Georgia, serif !important; font-weight: 600 !important;
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem) !important; line-height: 1.04 !important;
+  letter-spacing: -.015em !important; color: var(--ink) !important; white-space: nowrap;
+}
+.work-page .edu4-head{ position: relative; display: flex; align-items: flex-end; justify-content: space-between; margin: 0 !important; padding: 0 0 8px !important; border: 0 !important; }
+.work-page .r4-grid{ grid-template-columns: repeat(4, minmax(0, 1fr)) !important; column-gap: 24px !important; }
+.work-page .r4-lab{
+  grid-template-columns: 1fr !important;
+  gap: 10px !important;
+  padding: 14px 0 12px !important;
+  border-bottom: 0 !important;
+}
+.work-page .r4-photo img{ height: 96px !important; }
+.work-page .r4-stamp{ height: 108px !important; }
+.work-page .r4-co-microsoft img{ object-position: 85% 60% !important; }
+.work-page .r4-co-snoonu-westbay img,
+.work-page .r4-place img{ object-position: center 55% !important; }
+.work-page .r4-lab:nth-child(odd) .r4-photo{ transform: rotate(-1.5deg); }
+.work-page .r4-lab:nth-child(even) .r4-photo{ transform: rotate(1.5deg); }
+/* running clip beside the Internships heading */
+html .work-page .edu4-head .td-cutout-breaking.r4-clip-head{
+  position: absolute !important; right: 0 !important; top: -22px !important; bottom: auto !important; left: auto !important; margin: 0 !important; z-index: 6;
+}
+html .work-page .r4-clip-head .td-cutout-trigger{ flex-direction: row-reverse !important; gap: 10px; --x: 0; --r: 2deg; }
+html .work-page .r4-clip-head .td-news{ width: 112px !important; padding: 3px !important; }
+html .work-page .r4-clip-head .td-news-bar{ font-size: .48rem !important; padding: 2px 4px !important; }
+html .work-page .r4-clip-head .td-news-chyron{ font-size: .5rem !important; padding: 2px 4px !important; }
+html .work-page .r4-clip-head .td-cutout-note{ display: block !important; font-size: 1.05rem !important; max-width: 14ch; color: var(--sb-pen, #2B2523) !important; }
+@media (max-width: 980px){ .work-page .r4-grid{ grid-template-columns: 1fr 1fr !important; } }
+@media (max-width: 560px){ .work-page .r4-grid{ grid-template-columns: 1fr !important; } }
+.work-page .r4-photo{ box-sizing: border-box; height: 112px !important; overflow: hidden; }
+.work-page .r4-photo img{ height: 94px !important; }
+.work-page .r4-stamp{ height: 112px !important; display: grid !important; place-items: center; }
+html .work-page .edu4-head .td-cutout-breaking.r4-clip-head{ right: auto !important; left: 300px !important; top: -34px !important; }
+html .work-page .r4-clip-head .td-cutout-trigger{ flex-direction: row !important; }
+.work-page .r4-grid{ grid-auto-rows: auto; }
+.work-page .r4-lab{ display: grid !important; grid-template-rows: subgrid !important; grid-row: span 2 !important; align-items: start; }
+.work-page .r4-lab > *{ margin-top: 0 !important; }
+html .work-page .edu4-head .td-cutout-breaking.r4-clip-head{ left: 310px !important; top: -26px !important; }
+html .work-page .r4-clip-head .td-news{ width: 176px !important; }
+html .work-page .r4-clip-head .td-news video{ height: 50px !important; width: 100% !important; object-fit: cover; object-position: center 40%; display: block; }
+html .work-page .r4-clip-head .td-cutout-note{ max-width: 18ch !important; }
+.work4 .r4-co-microsoft img{ object-position: 85% 60% !important; }
+
+/* =========================================================
+   Pages 4–5: Internships + Projects (left) | Teaching (right)
+   ========================================================= */
+.work-spread .spread-left > section + section{ margin-top: 16px !important; }
+.work-spread .spread-left .r4-lab{ grid-template-columns: 96px minmax(0, 1fr) !important; gap: 13px !important; padding: 11px 0 10px !important; }
+.work-spread .spread-left .r4-photo img{ height: 70px !important; }
+.work-spread .spread-left .r4-stamp{ height: 84px !important; }
+.work-spread .spread-left .r4-adv{ font-size: .7rem !important; line-height: 1.35 !important; }
+.work-spread .spread-left .edu4-awards{ margin-top: 5px !important; }
+.work-spread .spread-left .r4-links{ margin-top: 4px !important; }
+html body .work-spread h2#detours-title,
+html body .work-spread h2#technical-detours-title,
+html body .work-spread h2#teaching-rooms-title{ font-size: clamp(1.7rem, 2.5vw, 2.2rem) !important; line-height: 1.04 !important; margin: 0 !important; padding: 0 !important; }
+
+/* Teaching Rooms */
+.teach4 .t4-list{ border-top: 3px solid var(--ink); }
+.teach4 .r4-lab.t4-entry{ grid-template-columns: 46px minmax(0, 1fr) !important; gap: 14px !important; padding: 13px 0 12px !important; }
+.teach4 .t4-num{ font-family: 'Newsreader', Georgia, serif; font-weight: 600; font-size: 2rem; line-height: .9; color: var(--ink); }
+.teach4 .r4-adv{ font-size: .76rem !important; }
+.teach4 .t4-foot{ display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 26px; align-items: start; padding-top: 14px; }
+.teach4 .t4-books ul{ margin: 6px 0 0 !important; padding: 0 !important; list-style: none; }
+.teach4 .t4-books li{ margin: 0 !important; padding: 4px 0 !important; border-top: 1px dotted var(--line); }
+.teach4 .t4-books li::before{ display: none !important; content: none !important; }
+.teach4 .t4-books a{ display: block; font-family: 'Newsreader', Georgia, serif; line-height: 1.3; }
+.teach4 .t4-books strong{ display: block; font-weight: 700; font-size: .8rem; color: var(--ink); }
+.teach4 .t4-books span{ display: block; font-size: .68rem; color: var(--sb-grey, #6C625D); }
+html .teach4 .t4-foot .td-cutout-breaking{
+  position: static !important; top: auto !important; right: auto !important; bottom: auto !important; left: auto !important;
+  margin: 18px 6px 0 0 !important; z-index: 2;
+}
+html .teach4 .td-cutout-breaking .td-cutout-trigger{ flex-direction: column !important; align-items: center; gap: 8px; --x: 0; --r: 2deg; }
+html .teach4 .td-cutout-breaking .td-news{ width: 190px !important; padding: 4px !important; }
+html .teach4 .td-cutout-breaking .td-cutout-note{ display: block !important; font-size: 1.2rem !important; max-width: 16ch; text-align: center; }
+@media (max-width: 700px){ .teach4 .t4-foot{ grid-template-columns: 1fr; } }
+html body #teaching h2#teaching-rooms-title{ font-size: clamp(2rem, 3.2vw, 2.8rem) !important; line-height: 1.04 !important; margin: 0 !important; }
+/* bigger pictures on pages 4–5 */
+.work-spread .spread-left .r4-lab{ grid-template-columns: 124px minmax(0, 1fr) !important; }
+.work-spread .spread-left .r4-photo img{ height: 92px !important; }
+.work-spread .spread-left .r4-stamp{ height: 106px !important; }
+html .teach4 .td-cutout-breaking .td-news{ width: 270px !important; }
+html .teach4 .t4-foot{ gap: 22px; }
+
+/* =========================================================
+   Pages 6–7: Why I Teach, as a two-page essay spread
+   ========================================================= */
+.why-spread .w4{ font-family: 'Newsreader', Georgia, serif; color: var(--ink); }
+.why-spread .w4 p{ margin: 0; text-indent: 0; }
+.why-spread .w4 a{ color: var(--ink) !important; text-decoration: none !important; border-bottom: 1px solid rgba(23,19,18,.3) !important; background: none !important; }
+.why-spread .w4 a:hover{ border-bottom-color: var(--ink) !important; }
+.w4-head{ padding-bottom: 12px; border-bottom: 3px solid var(--ink); }
+.w4-kicker{ font-size: .62rem !important; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--sb-grey, #6C625D); }
+html body .why-spread h2#why-title{
+  margin: 4px 0 8px !important; padding: 0 !important; border: 0 !important;
+  font-family: 'Newsreader', Georgia, serif !important; font-weight: 600 !important;
+  font-size: clamp(2rem, 3.2vw, 2.8rem) !important; line-height: 1.04 !important; letter-spacing: -.015em !important; color: var(--ink) !important;
+}
+.w4-deck{ font-size: 1.02rem !important; line-height: 1.42; font-style: italic; color: var(--ink); }
+
+.w4-lead{ display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 24px; padding: 18px 0 16px; border-bottom: 1px solid var(--ink); align-items: start; }
+.w4-photo{ position: relative; margin: 6px 0 0; padding: 6px 6px 8px; background: #fbf7ef; box-shadow: 0 1px 2px rgba(23,19,18,.25), 0 6px 14px rgba(23,19,18,.14); transform: rotate(-1.5deg); }
+.w4-photo::before{ content: ''; position: absolute; top: -9px; left: 50%; width: 64px; height: 17px; margin-left: -32px; background: var(--sb-tape); transform: rotate(-3deg); }
+.w4-photo img{ display: block; width: 100%; height: 210px; object-fit: cover; object-position: center 35%; }
+.w4-photo figcaption, .w4-snap figcaption{ margin-top: 6px; font-family: 'Caveat', cursive; font-size: 1rem; line-height: 1.1; color: var(--sb-pen, #2B2523); }
+.w4-lead-side{ display: flex; flex-direction: column; gap: 14px; }
+.w4-pull{ margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; font-family: 'Newsreader', Georgia, serif !important; font-weight: 500; font-size: 1.42rem !important; line-height: 1.22 !important; color: var(--ink) !important; }
+.w4-pull::before, .w4-pull::after{ content: none !important; }
+
+.w4-number{ border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 10px 0; }
+.w4-number summary{ list-style: none; cursor: pointer; display: grid; gap: 2px; }
+.w4-number summary::-webkit-details-marker{ display: none; }
+.w4-number-q{ font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--sb-grey, #6C625D); }
+.w4-number strong{ font-size: 2.3rem; font-weight: 600; line-height: 1; letter-spacing: -.02em; color: var(--oxblood, #9E1B1B); }
+.w4-number summary b{ font-size: .74rem; font-weight: 600; }
+.w4-number[open] summary b{ display: none; }
+.w4-number-a{ display: grid; gap: 5px; margin-top: 6px; font-size: .78rem; line-height: 1.4; }
+.w4-number-a a{ font-size: .7rem; color: var(--sb-grey, #6C625D) !important; justify-self: start; }
+
+.w4-body{ columns: 2; column-gap: 26px; column-rule: 1px solid var(--line, rgba(23,19,18,.18)); padding-top: 14px; font-size: .84rem; line-height: 1.5; }
+.w4-body p + p{ margin-top: .6em !important; }
+.w4-body p{ break-inside: avoid-column; }
+.w4-drop::first-letter{ float: left; font-size: 3.1rem; line-height: .82; font-weight: 600; padding: 4px 6px 0 0; }
+.w4-em{ font-weight: 600; font-style: italic; font-size: .96rem; line-height: 1.35; padding: 6px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.w4-body-right{ padding-top: 0; }
+
+.w4-chart{ margin: 8px 0 10px !important; padding: 8px 0; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); break-inside: avoid; color: var(--ink); }
+.w4-chart svg{ display: block; width: 100%; height: auto; font-family: 'Newsreader', Georgia, serif; }
+.w4-chart figcaption{ font-size: .7rem; line-height: 1.38; color: var(--sb-grey, #6C625D); }
+.w4-chart figcaption b{ color: var(--ink); }
+
+.w4-right{ display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 0 24px; }
+.w4-refs{ padding-left: 20px; border-left: 1px solid var(--ink); }
+.w4-refs ol{ margin: 6px 0 0 !important; padding: 0 !important; list-style: none; counter-reset: w4r; }
+.w4-refs li{ counter-increment: w4r; margin: 0 !important; padding: 6px 0 6px 18px !important; border-top: 1px dotted var(--line); position: relative; font-size: .7rem; line-height: 1.3; }
+.w4-refs li::before{ content: counter(w4r) !important; display: block !important; position: absolute; left: 0; top: 6px; font-weight: 600; font-size: .72rem; color: var(--oxblood, #9E1B1B); background: none !important; width: auto !important; height: auto !important; }
+.w4-refs strong{ font-weight: 700; font-size: .76rem; }
+.w4-refs span{ display: block; margin-top: 2px; color: var(--sb-grey, #6C625D); }
+.why-spread .w4-refs a{ border-bottom: 0 !important; }
+.w4-snap{ position: relative; margin: 16px 4px 0 !important; padding: 5px 5px 7px; background: #fbf7ef; box-shadow: 0 1px 2px rgba(23,19,18,.25), 0 5px 10px rgba(23,19,18,.12); transform: rotate(2deg); }
+.w4-snap::before{ content: ''; position: absolute; top: -8px; left: 50%; width: 50px; height: 15px; margin-left: -25px; background: var(--sb-tape); transform: rotate(4deg); }
+.w4-snap img{ display: block; width: 100%; height: 120px; object-fit: cover; }
+.w4-forecast{ grid-column: 1 / -1; margin-top: 12px !important; padding-top: 8px; border-top: 1px solid var(--ink); font-family: 'Special Elite', monospace; font-size: .74rem; text-align: center; color: var(--sb-grey, #6C625D); }
+
+@media (max-width: 900px){
+  .w4-lead, .w4-right{ grid-template-columns: 1fr; }
+  .w4-body{ columns: 1; }
+  .w4-refs{ padding-left: 0; border-left: 0; margin-top: 16px; }
+}
+.w4-anchor{ display: block; height: 0; }
+.why-spread .w4{ display: block; }
+.why-spread .w4.w4-right{ display: grid; }
+.w4-photo img{ height: 250px; }
+.w4-body{ font-size: .88rem; }
+.w4-bamboo img{ height: 170px !important; object-position: center 30%; }
+.w4-story{ margin-top: 10px !important; font-size: .74rem !important; line-height: 1.42; font-style: italic; color: var(--ink); }
+.w4-bamboo-wrap{ break-inside: avoid; display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; align-items: start; margin: .7em 0 !important; padding: 10px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.w4-bamboo-wrap .w4-snap{ margin: 4px 0 0 !important; }
+.w4-bamboo-wrap .w4-bamboo img{ height: 120px !important; }
+.w4-bamboo-wrap .w4-snap figcaption{ font-size: .82rem; }
+.w4-bamboo-wrap .w4-story{ margin: 0 !important; font-size: .8rem !important; }
+.w4-bamboo-btn{ all: unset; display: block; cursor: pointer; }
+.w4-bamboo-btn:hover .w4-snap{ transform: rotate(0) scale(1.04); }
+.w4-bamboo-btn:focus-visible{ outline: 2px solid var(--oxblood, #9E1B1B); outline-offset: 4px; }
+.w4-bamboo-btn .w4-snap{ transition: transform .2s ease; }
+.w4-bamboo-btn figcaption{ color: var(--oxblood, #9E1B1B) !important; }
+/* the number fills its column */
+.w4-lead{ align-items: stretch; }
+.w4-lead-side{ justify-content: space-between; }
+.w4-number{ flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.w4-number strong{ font-size: clamp(2.8rem, 5.4vw, 5.2rem) !important; line-height: .95; }
+.w4-number-q{ font-size: clamp(.66rem, .8vw, .8rem) !important; }
+.w4-number summary b{ font-size: clamp(.74rem, .9vw, .9rem) !important; margin-top: 4px; }
+.why-spread h2#why-title{ margin-bottom: 0 !important; }
+.w4-lead-side{ container-type: inline-size; }
+.w4-number strong{ font-size: clamp(2.4rem, 16.5cqi, 6rem) !important; }
+
+/* =========================================================
+   Pages 8–9: Talks (left) | Papers + Writing (right)
+   ========================================================= */
+.talks-spread .spread-right > section + section{ margin-top: 18px !important; }
+html body .talks-spread .x4 h2[id]{
+  margin: 0 !important; padding: 0 !important; border: 0 !important;
+  font-family: 'Newsreader', Georgia, serif !important; font-weight: 600 !important;
+  font-size: clamp(2rem, 3.2vw, 2.8rem) !important; line-height: 1.04 !important; letter-spacing: -.015em !important; color: var(--ink) !important;
+}
+.talks-spread .x4 .r4-photo img{ height: 92px !important; }
+.talks-spread .x4 .r4-stamp{ height: 106px !important; font-size: 1.5rem !important; }
+.talks-spread .x4 .r4-lab{ grid-template-columns: 124px minmax(0, 1fr) !important; }
+
+/* scandal clips (debugging crabs, butterfly) */
+.x4-clip{
+  all: unset; box-sizing: border-box; cursor: pointer;
+  display: flex; flex-direction: column; gap: 6px; align-self: center; justify-self: center;
+  width: min(220px, 100%); margin: 14px 0; padding: 5px 5px 8px; background: #fbf7ef;
+  box-shadow: 0 1px 2px rgba(23,19,18,.25), 0 6px 12px rgba(23,19,18,.14);
+  transform: rotate(-2.5deg); transition: transform .2s ease; position: relative;
+}
+.x4-clip::before{ content: ''; position: absolute; top: -8px; left: 50%; width: 54px; height: 15px; margin-left: -27px; background: var(--sb-tape); transform: rotate(3deg); }
+.x4-clip:hover{ transform: rotate(0) scale(1.04); }
+.x4-clip:focus-visible{ outline: 2px solid var(--oxblood, #9E1B1B); outline-offset: 4px; }
+.x4-clip-bar{ align-self: flex-start; padding: 2px 6px; background: var(--oxblood, #9E1B1B); color: #fff; font-family: 'Newsreader', Georgia, serif; font-size: .58rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.x4-clip img{ display: block; width: 100%; height: 120px; object-fit: cover; }
+.x4-clip-note{ font-family: 'Caveat', cursive; font-size: 1.15rem; line-height: 1.05; color: var(--sb-pen, #2B2523); text-align: center; }
+.x4-clip-fly{ transform: rotate(2.5deg); margin: 0; }
+
+/* papers */
+.x4-papers{ margin: 0 !important; padding: 0 !important; list-style: none; counter-reset: x4p; border-top: 3px solid var(--ink); }
+.x4-papers li{ counter-increment: x4p; position: relative; margin: 0 !important; padding: 8px 0 8px 34px !important; border-bottom: 1px solid var(--ink); }
+.rooms4-section .x4-papers li::before{ content: counter(x4p, decimal-leading-zero) !important; display: block !important; position: absolute; left: 0; top: 7px; font-family: 'Newsreader', Georgia, serif; font-weight: 600; font-size: 1.05rem; color: var(--ink); background: none !important; width: auto !important; height: auto !important; }
+html .x4-papers h3{ margin: 0 !important; font-family: 'Newsreader', Georgia, serif !important; font-weight: 700 !important; font-size: .9rem !important; line-height: 1.25 !important; color: var(--ink) !important; }
+.x4-papers p{ margin-top: 2px !important; font-family: 'Newsreader', Georgia, serif; font-size: .74rem !important; line-height: 1.35; color: var(--sb-grey, #6C625D); }
+.rooms4-section .x4-papers a{ color: var(--ink) !important; border-bottom: 1px solid rgba(23,19,18,.3) !important; }
+
+/* writing desks */
+.x4-desks{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 30px; border-top: 3px solid var(--ink); }
+.x4-desks article{ padding: 12px 0 12px; border-bottom: 1px solid var(--ink); }
+.x4-desks .r4-adv{ color: var(--ink) !important; }
+.x4-desks .x4-clip{ margin: 14px auto 6px; }
+@media (max-width: 560px){ .x4-desks{ grid-template-columns: 1fr; } }
+.x4-desks{ grid-template-columns: minmax(0, 1fr) 210px; column-gap: 28px; }
+.x4-desks article{ grid-column: 1; padding: 9px 0 !important; }
+.x4-desks .x4-clip{ grid-column: 2; grid-row: 1 / span 3; margin: 16px 0 0 !important; align-self: start; }
+.x4-desks article .r4-links{ display: inline; margin-left: 6px !important; }
+.x4-desks article .r4-adv{ display: inline; }
+@media (max-width: 560px){ .x4-desks .x4-clip{ grid-column: 1; grid-row: auto; } }
+
+/* =========================================================
+   Page turn: a two-sided leaf that lifts at the spine
+   ========================================================= */
+:root{ --leaf-ms: 1.25s; --leaf-ease: cubic-bezier(.5, .08, .28, 1); }
+html.is-flipbook [data-page].fb-face{ visibility: visible !important; z-index: 6; transform-origin: 50% 50%; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden !important; pointer-events: none; animation-duration: var(--leaf-ms); animation-timing-function: var(--leaf-ease); animation-fill-mode: forwards; }
+html.is-flipbook [data-page].fb-keep-left{ visibility: visible; z-index: 4; clip-path: inset(0 50% 0 0); }
+html.is-flipbook [data-page].fb-keep-right{ visibility: visible; z-index: 4; clip-path: inset(0 0 0 50%); }
+.fb-front-r, .fb-back-r{ clip-path: inset(0 0 0 50%); }
+.fb-front-l, .fb-back-l{ clip-path: inset(0 50% 0 0); }
+html.is-flipbook .fb-front-r.fb-fwd{ animation-name: leaf-front-fwd; }
+html.is-flipbook .fb-back-l.fb-fwd{ animation-name: leaf-back-fwd; }
+html.is-flipbook .fb-front-l.fb-back{ animation-name: leaf-front-back; }
+html.is-flipbook .fb-back-r.fb-back{ animation-name: leaf-back-back; }
+@keyframes leaf-front-fwd{ from{ transform: rotateY(0deg); } to{ transform: rotateY(-180deg); } }
+@keyframes leaf-back-fwd{ from{ transform: rotateY(180deg); } to{ transform: rotateY(0deg); } }
+@keyframes leaf-front-back{ from{ transform: rotateY(0deg); } to{ transform: rotateY(180deg); } }
+@keyframes leaf-back-back{ from{ transform: rotateY(-180deg); } to{ transform: rotateY(0deg); } }
+
+/* shading that rides on the leaf: the lifting page darkens, the landing page brightens */
+.fb-shade, .fb-cast{ position: absolute; inset: 12px 22px 0; z-index: 7; pointer-events: none; transform-origin: 50% 50%; backface-visibility: hidden; -webkit-backface-visibility: hidden; animation: var(--leaf-ms) var(--leaf-ease) forwards; }
+.fb-shade.fb-front-r{ background: linear-gradient(90deg, transparent 50%, rgba(23,19,18,.32) 50%, rgba(23,19,18,.08) 62%, rgba(255,255,255,.06) 100%); }
+.fb-shade.fb-front-l{ background: linear-gradient(270deg, transparent 50%, rgba(23,19,18,.32) 50%, rgba(23,19,18,.08) 62%, rgba(255,255,255,.06) 100%); }
+.fb-shade.fb-back-l{ background: linear-gradient(270deg, transparent 50%, rgba(23,19,18,.38) 50%, rgba(23,19,18,.1) 64%, transparent 100%); }
+.fb-shade.fb-back-r{ background: linear-gradient(90deg, transparent 50%, rgba(23,19,18,.38) 50%, rgba(23,19,18,.1) 64%, transparent 100%); }
+.fb-shade.fb-front-r.fb-fwd{ animation-name: leaf-front-fwd, shade-in; }
+.fb-shade.fb-back-l.fb-fwd{ animation-name: leaf-back-fwd, shade-out; }
+.fb-shade.fb-front-l.fb-back{ animation-name: leaf-front-back, shade-in; }
+.fb-shade.fb-back-r.fb-back{ animation-name: leaf-back-back, shade-out; }
+@keyframes shade-in{ from{ opacity: 0; } to{ opacity: 1; } }
+@keyframes shade-out{ from{ opacity: 1; } to{ opacity: 0; } }
+/* the shadow the lifting leaf casts onto the page being revealed */
+.fb-cast{ z-index: 5; animation-name: cast; }
+.fb-cast-r{ clip-path: inset(0 0 0 50%); background: linear-gradient(90deg, rgba(23,19,18,.45), rgba(23,19,18,.12) 70%, transparent); }
+.fb-cast-l{ clip-path: inset(0 50% 0 0); background: linear-gradient(270deg, rgba(23,19,18,.45), rgba(23,19,18,.12) 70%, transparent); }
+@keyframes cast{ 0%{ opacity: .9; } 60%{ opacity: .35; } 100%{ opacity: 0; } }
+html.is-flipbook .fb-shade.fb-front-r.fb-fwd{ animation-name: leaf-front-fwd, shade-in; }
+html.is-flipbook .fb-shade.fb-back-l.fb-fwd{ animation-name: leaf-back-fwd, shade-out; }
+html.is-flipbook .fb-shade.fb-front-l.fb-back{ animation-name: leaf-front-back, shade-in; }
+html.is-flipbook .fb-shade.fb-back-r.fb-back{ animation-name: leaf-back-back, shade-out; }
+html.is-flipbook .fb-shade, html.is-flipbook .fb-cast{ animation-duration: var(--leaf-ms); animation-timing-function: var(--leaf-ease); animation-fill-mode: forwards; }
+/* running clip: a tall frame so the whole runner shows */
+html .teach4 .t4-foot{ grid-template-columns: minmax(0, 1fr) 230px; align-items: center; }
+html .teach4 .td-cutout-breaking{ margin: 4px 0 0 !important; }
+html .teach4 .td-cutout-breaking .td-news{ width: 230px !important; }
+html body .teach4 .td-cutout-breaking .td-news video{ display: block; width: 100% !important; height: auto !important; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 62%; }
+html .teach4 .td-cutout-breaking .td-cutout-note{ font-size: 1.25rem !important; }
+html .teach4 .t4-foot{ grid-template-columns: minmax(0, 1fr) 300px; align-items: end; padding-top: 10px; }
+html .teach4 .td-cutout-breaking .td-cutout-trigger{ flex-direction: row-reverse !important; align-items: center; gap: 10px; }
+html .teach4 .td-cutout-breaking .td-news{ width: 196px !important; }
+html .teach4 .td-cutout-breaking .td-cutout-note{ max-width: 7ch; font-size: 1.2rem !important; text-align: right; }
+
+/* =========================================================
+   Front page as a spread: cover + index (left) | the intro (right)
+   ========================================================= */
+html.is-flipbook .fp.fp-spread[data-page]{
+  background:
+    linear-gradient(90deg, transparent calc(50% - 50px), rgba(23,19,18,.07) calc(50% - 2px), rgba(23,19,18,.14) 50%, rgba(23,19,18,.06) calc(50% + 2px), transparent calc(50% + 50px)) !important;
+  background-color: var(--paper) !important;
+}
+.fp-spread .fp-book{ display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
+.fp-spread .fp-pg{ display: flex; flex-direction: column; min-width: 0; }
+.fp-spread .fp-cover{ padding-right: clamp(32px, 4vw, 60px); }
+.fp-spread .fp-inside{ padding-left: clamp(32px, 4vw, 60px); }
+.fp-spread .spread-folio{ margin: auto 0 0 !important; padding-top: 16px; font-family: 'Special Elite', 'IBM Plex Mono', monospace; font-size: .78rem; letter-spacing: .06em; color: var(--sb-grey, #6C625D); }
+.fp-spread .spread-folio b{ color: var(--ink); font-weight: 400; }
+.fp-spread .fp-inside .spread-folio{ text-align: right; }
+
+/* cover */
+.fp-spread .fp-dateline{ margin: 0 !important; }
+html body .fp-spread .fp-banner{ margin: 14px 0 16px !important; padding: 0 0 14px !important; border-bottom: 3px solid var(--ink) !important; font-size: clamp(2.2rem, 3.4vw, 3.1rem) !important; line-height: 1.06 !important; text-align: left !important; }
+.fp-spread .fp-cover-grid{ display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+html body .fp-spread .fp-photo{ margin: 10px 0 0 !important; width: 100% !important; max-width: none !important; }
+html body .fp-spread .fp-photo-frame{ width: 100% !important; height: auto !important; aspect-ratio: 1 / 1 !important; max-width: none !important; }
+html body .fp-spread .fp-photo-frame img{ width: 100% !important; height: 100% !important; object-fit: cover !important; }
+html body .fp-spread .fp-ix{ margin: 0 !important; width: 100% !important; }
+html body .fp-spread .fp-ix ul{ display: block !important; columns: 1 !important; }
+html body .fp-spread .fp-ix li{ width: auto !important; border-left: 0 !important; border-right: 0 !important; }
+
+/* inside page */
+html body .fp-spread .fp-lead{ border: 0 !important; padding: 0 !important; margin: 0 !important; }
+html body .fp-spread .fp-body{ columns: 2; column-gap: 26px; }
+html body .fp-spread .fp-icons{ margin: 16px 0 0 !important; justify-content: flex-start !important; }
+.fp-spread .fp-inside-low{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--ink); }
+html body .fp-spread .fp-lower-center{ display: grid !important; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; align-items: center; text-align: left !important; }
+html body .fp-spread .fp-lower-center .fp-quote{ text-align: left !important; padding: 0 !important; }
+html body .fp-spread .fp-lower-center .fp-quote blockquote{ font-size: 1.65rem !important; text-align: left !important; }
+html body .fp-spread .fp-scandal{ margin: 0 !important; }
+.fp-spread .fp-cover-left{ display: flex; flex-direction: column; gap: 18px; }
+html body .fp-spread .fp-cover .fp-quote{ display: block; padding: 14px 0 0 !important; border-top: 1px solid var(--ink) !important; text-decoration: none; color: var(--ink); }
+html body .fp-spread .fp-cover .fp-quote::before{ display: none !important; }
+html body .fp-spread .fp-cover .fp-quote blockquote{ margin: 0 !important; font-family: 'Newsreader', Georgia, serif !important; font-style: italic; font-size: 1.55rem !important; line-height: 1.2 !important; }
+html body .fp-spread .fp-cover .fp-quote blockquote::before, html body .fp-spread .fp-cover .fp-quote blockquote::after{ content: none !important; }
+html body .fp-spread .fp-cover .fp-quote-by{ display: block; margin-top: 6px; font-size: .78rem; }
+html body .fp-spread .fp-lower-center{ display: block !important; }
+html body .fp-spread .fp-lower-center .fp-ear{ margin: 0 !important; }
+
+/* =========================================================
+   No white photo borders: show the whole picture
+   ========================================================= */
+html body .edu4-photo, html body .edu4-3mt-photo, html body .r4-photo:not(.r4-stamp),
+html body .w4-photo, html body .w4-snap, html body .fp .fp-sc-photo{
+  padding: 0 !important; background: none !important; box-shadow: none !important;
+}
+html body .edu4-photo::before, html body .edu4-3mt-photo::before, html body .r4-photo:not(.r4-stamp)::before,
+html body .w4-photo::before, html body .w4-snap::before,
+html body .fp-photo-frame::before, html body .fp-photo-frame::after{ display: none !important; content: none !important; }
+html body .edu4-photo img, html body .edu4-3mt-photo img, html body .r4-photo:not(.r4-stamp) img,
+html body .w4-photo img, html body .w4-snap img, html body .fp .fp-sc-photo img, html body .x4-clip img{
+  box-shadow: 0 1px 2px rgba(23,19,18,.22), 0 4px 10px rgba(23,19,18,.14);
+}
+html body .fp-photo-frame img{ outline: 0 !important; }
+/* photo credits sit under the picture instead of on a white border */
+html body .r4-place .r4-credit{ position: static !important; display: block; margin-top: 3px; padding: 0 1px; }
+/* scandal clips: the picture is the clip */
+html body .x4-clip{ padding: 0 !important; background: none !important; box-shadow: none !important; }
+html body .x4-clip::before{ display: none !important; }
+html body .x4-clip img{ height: auto !important; aspect-ratio: 4 / 3; }
+html body .w4-photo figcaption, html body .w4-snap figcaption{ padding: 0 2px; }
+/* Correspondence on the podium page */
+.x4-mail{ grid-column: 1 / -1; display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 18px; align-items: center; margin-top: 4px; padding: 14px 0 12px; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.x4-mail .pigeon-stick{ width: 120px; height: auto; color: var(--ink); transform: rotate(-4deg); }
+.x4-mail .r4-adv b{ font-weight: 700; color: var(--oxblood, #9E1B1B); }
+html body .x4-mail .contact-reveal{ position: relative; display: inline-grid; }
+html body .x4-mail .contact-reveal > span{ grid-area: 1 / 1; }
+html.is-flipbook [data-page] .site-footer{ display: none !important; }
+.talks-spread #podium .r4-grid > .r4-lab:nth-of-type(5){ grid-column: 1 / -1; }
+.x4-bottom{ grid-column: 1 / -1; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 26px; align-items: center; padding-top: 6px; }
+.x4-bottom .x4-clip{ margin: 10px 0 !important; width: 200px; }
+.x4-bottom .x4-mail{ margin: 0; border-top: 3px solid var(--ink); grid-template-columns: 96px minmax(0, 1fr); gap: 14px; }
+.x4-bottom .x4-mail .pigeon-stick{ width: 96px; }
+html body .x4-mail .contact-reveal-prompt, html body .x4-mail .contact-reveal-email{ font-family: 'Newsreader', Georgia, serif !important; font-size: .82rem !important; font-style: normal !important; letter-spacing: 0 !important; line-height: 1.4 !important; text-transform: none !important; color: var(--ink) !important; }
+html body .x4-mail .contact-reveal{ border-bottom: 1px solid rgba(23,19,18,.3) !important; padding: 0 !important; }
+.talks-spread #podium .r4-grid > .r4-lab:nth-of-type(5){ grid-column: auto; }
+.talks-spread #podium .x4-mail{ grid-template-columns: 90px minmax(0, 1fr); padding: 10px 0; }
+.talks-spread #podium .x4-mail .pigeon-stick{ width: 90px; }
+.fp-spread .fp-inside-row{ display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 22px; align-items: center; margin-top: 16px; }
+html body .fp-spread .fp-inside-row .fp-icons{ margin: 0 !important; }
+html body .fp-spread .fp-inside-row .fp-lower-center{ margin: 0 !important; }
+.fp-spread .fp-inside-low{ margin-top: 14px; padding-top: 14px; }
+
+/* =========================================================
+   Larger type across the spreads
+   ========================================================= */
+html body .r4-when, html body .edu4-when, html body .w4-kicker, html body .w4-refs .r4-when{ font-size: .68rem !important; }
+html body .rooms4-section h3.r4-name{ font-size: 1.12rem !important; }
+html body .r4-role{ font-size: .92rem !important; }
+html body .r4-adv, html body .work-spread .spread-left .r4-adv, html body .teach4 .r4-adv{ font-size: .84rem !important; line-height: 1.4 !important; }
+html body .rooms4-section .r4-links, html body .rooms4-section .r4-links a{ font-size: .84rem !important; }
+html body .r4-projects a{ font-size: .9rem !important; }
+html body .edu4-badge b{ font-size: .8rem !important; }
+html body .edu4-badge small{ font-size: .62rem !important; }
+html body .edu4-degree{ font-size: .92rem !important; }
+html body .edu4-note{ font-size: .82rem !important; }
+html body .x4-papers h3{ font-size: 1rem !important; }
+html body .x4-papers p{ font-size: .82rem !important; }
+html body .t4-books strong{ font-size: .88rem !important; }
+html body .t4-books span{ font-size: .76rem !important; }
+html body .w4-body{ font-size: .95rem !important; }
+html body .w4-refs li{ font-size: .78rem !important; }
+html body .w4-refs strong{ font-size: .84rem !important; }
+html body .w4-chart figcaption{ font-size: .78rem !important; }
+html body .w4-bamboo-wrap .w4-story{ font-size: .88rem !important; }
+html body .fp-spread .fp-ix-name{ font-size: .86rem !important; }
+/* slimmer masthead in flipbook mode: more room for the pages */
+html.is-flipbook .home-page .header-inner{ min-height: 0 !important; padding-top: 7px !important; padding-bottom: 7px !important; }
+html.is-flipbook .masthead-lockup{ flex-direction: row !important; align-items: baseline !important; gap: 14px !important; }
+html.is-flipbook .site-header .logo{ font-size: 1.55rem !important; line-height: 1 !important; }
+
+/* gentler tilt on every photo */
+html body .r4-photo, html body .r4-lab:nth-child(odd) .r4-photo, html body .work-page .r4-lab:nth-child(odd) .r4-photo,
+html body .edu4-photo, html body .w4-photo, html body .x4-clip,
+html body .fp .fp-sc-strip li:nth-child(odd) .fp-sc-photo{ transform: rotate(-.6deg) !important; }
+html body .r4-lab:nth-child(even) .r4-photo, html body .work-page .r4-lab:nth-child(even) .r4-photo,
+html body .edu4-col:nth-child(even) .edu4-photo, html body .edu4-3mt-photo, html body .w4-snap, html body .x4-clip-fly,
+html body .fp .fp-sc-strip li:nth-child(even) .fp-sc-photo{ transform: rotate(.6deg) !important; }
+html body .fp .fp-scandal-lead .fp-sc-photo{ transform: rotate(-.5deg) !important; }
+html body .td-cutout-breaking .td-cutout-trigger{ --r: .6deg !important; }
+html body .td-cutout-breaking .td-news{ transform: rotate(.6deg) !important; }
+html body a.r4-photo:hover, html body .x4-clip:hover, html body .w4-bamboo-btn:hover .w4-snap,
+html body .fp .fp-sc-item:hover .fp-sc-photo{ transform: rotate(0) scale(1.03) !important; }
+/* Letters to the Editor card, with the crab evidence as its photo */
+html body .x4-crab{ all: unset; box-sizing: border-box; display: block; cursor: pointer; transform: rotate(.6deg); }
+html body .x4-crab img{ display: block; width: 100%; height: 120px !important; object-fit: cover; object-position: center 25%; box-shadow: 0 1px 2px rgba(23,19,18,.22), 0 4px 10px rgba(23,19,18,.14); }
+html body .x4-crab:hover{ transform: rotate(0) scale(1.03); }
+html body .x4-crab:focus-visible{ outline: 2px solid var(--oxblood, #9E1B1B); outline-offset: 3px; }
+.x4-crab-note{ display: block; margin-top: 5px; font-family: 'Caveat', cursive; font-size: 1rem; line-height: 1.05; color: var(--oxblood, #9E1B1B); text-align: center; }
+.x4-letters .r4-adv b{ font-weight: 700; color: var(--oxblood, #9E1B1B); }
+html body .x4-letters .contact-reveal{ display: inline-grid; position: relative; border-bottom: 1px solid rgba(23,19,18,.3) !important; }
+html body .x4-letters .contact-reveal > span{ grid-area: 1 / 1; }
+html body .x4-letters .contact-reveal-prompt, html body .x4-letters .contact-reveal-email{ font-family: 'Newsreader', Georgia, serif !important; font-size: .84rem !important; font-style: normal !important; letter-spacing: 0 !important; line-height: 1.4 !important; text-transform: none !important; color: var(--ink) !important; }
+/* Letters to the Editor: a full-width strip on the last row */
+html body .talks-spread .x4-letters{
+  grid-column: 1 / -1 !important;
+  grid-template-columns: 170px minmax(0, 1fr) !important;
+  gap: 20px !important; align-items: center;
+  margin-top: 6px; padding: 12px 0 !important;
+  border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink) !important;
+}
+html body .x4-letters .r4-copy{ display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); column-gap: 22px; align-items: start; }
+html body .x4-letters .r4-copy > .r4-when, html body .x4-letters .r4-copy > .r4-name, html body .x4-letters .r4-copy > .r4-role{ grid-column: 1; }
+html body .x4-letters .r4-copy > .r4-adv{ grid-column: 2; grid-row: 1 / span 3; margin-top: 0 !important; }
+html body .x4-letters .r4-copy > .r4-links{ grid-column: 2; }
+html body .x4-crab img{ height: 104px !important; }
+html body .talks-spread .x4 .r4-lab.x4-letters{ grid-template-columns: 170px minmax(0, 1fr) !important; }
+/* letters photo: taller, portrait crop so the whole reaction shows */
+html body .talks-spread .x4 .r4-lab.x4-letters{ grid-template-columns: 132px minmax(0, 1fr) !important; }
+html body .x4-crab img{ height: 176px !important; object-position: center 40% !important; }
+html body .talks-spread .x4 .r4-lab.x4-letters .x4-crab img{ height: 180px !important; object-position: center 40% !important; }
+html body .talks-spread .x4 .r4-lab.x4-letters{ grid-template-columns: 150px minmax(0, 1fr) !important; padding: 10px 0 !important; }
+html body .talks-spread .x4 .r4-lab.x4-letters .x4-crab img{ height: 168px !important; }
+html body .x4-crab .x4-crab-note{ font-size: .95rem; margin-top: 3px; }
+
+/* Meeting of the Minds: the poster gets the empty half of the row */
+html body .talks-spread .x4 .r4-lab.x4-motm{ grid-column: 1 / -1; grid-template-columns: 270px minmax(0, 1fr) !important; gap: 22px !important; align-items: center; }
+html body .talks-spread .x4 .r4-lab.x4-motm .r4-photo img{ height: auto !important; aspect-ratio: 1400 / 990; object-fit: contain !important; background: #fff; }
+html body .x4-motm-poster{ cursor: zoom-in; }
+
+/* zoom dialog */
+.zoom-dialog{ max-width: 94vw; max-height: 94vh; padding: 10px; border: 0; background: var(--paper, #f3ecdf); box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+.zoom-dialog::backdrop{ background: rgba(23,19,18,.72); }
+.zoom-dialog img{ display: block; max-width: calc(94vw - 20px); max-height: calc(94vh - 56px); width: auto; height: auto; }
+.zoom-close{ display: block; margin: 0 0 8px auto; padding: 3px 9px; border: 0; background: var(--oxblood, #9E1B1B); color: #fff; font: 600 .72rem 'Newsreader', Georgia, serif; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+html body .talks-spread .x4 .x4-slide img{ object-fit: contain !important; background: #fff; }
+html body .talks-spread #podium .r4-grid > .r4-lab.x4-motm{ grid-column: 1 / -1 !important; }
+/* Substack feature */
+.x4-substack .x4-sub{ grid-row: 1 / span 3; padding: 12px 0 !important; border-bottom: 1px solid var(--ink); }
+.x4-substack .x4-sub .r4-adv + .r4-adv{ margin-top: 6px !important; }
+.x4-substack .x4-sub .r4-adv{ display: block !important; }
+.x4-substack .x4-sub .r4-links{ display: block !important; margin: 8px 0 0 !important; }
+.x4-sub-quote{ margin: 6px 0 6px !important; font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 1.15rem !important; line-height: 1.3; color: var(--oxblood, #9E1B1B); }
+html body .x4-substack h3.r4-name{ font-size: 1.35rem !important; }
+/* cover caption: an invitation to read on */
+html body .fp-spread .fp-cover-cap{ display: block !important; margin-top: 8px; }
+html body .fp-spread .fp-cover-cap a{ font-family: 'Newsreader', Georgia, serif; font-size: .86rem; line-height: 1.4; color: var(--sb-grey, #6C625D) !important; text-decoration: none !important; border: 0 !important; }
+html body .fp-spread .fp-cover-cap b{ display: block; margin-top: 2px; font-weight: 600; color: var(--oxblood, #9E1B1B); }
+html body .fp-spread .fp-cover-cap a:hover b{ text-decoration: underline; text-underline-offset: 3px; }
+/* Books in the margins: a tidy two-column numbered list; running clip with its note underneath */
+html body .teach4 .t4-foot{ grid-template-columns: minmax(0, 1fr) 200px !important; gap: 28px !important; align-items: start !important; padding-top: 14px; }
+html body .teach4 .t4-books ul{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 22px; counter-reset: t4b; border-top: 1px solid var(--ink); }
+html body .teach4 .t4-books li{ counter-increment: t4b; position: relative; padding: 8px 0 8px 22px !important; border-top: 0 !important; border-bottom: 1px dotted var(--line); }
+html body .teach4 .t4-books li::before{ content: counter(t4b) !important; display: block !important; position: absolute; left: 0; top: 8px; font-family: 'Newsreader', Georgia, serif; font-weight: 600; font-size: .9rem; color: var(--oxblood, #9E1B1B); background: none !important; width: auto !important; height: auto !important; }
+html body .teach4 .t4-books strong{ font-size: .9rem !important; line-height: 1.25; text-wrap: balance; }
+html body .teach4 .t4-books span{ margin-top: 2px; font-size: .76rem !important; line-height: 1.3; }
+html body .teach4 .td-cutout-breaking .td-cutout-trigger{ flex-direction: column !important; gap: 6px !important; }
+html body .teach4 .td-cutout-breaking .td-news{ width: 200px !important; }
+html body .teach4 .td-cutout-breaking .td-cutout-note{ max-width: none !important; text-align: center !important; font-size: 1.15rem !important; }
+
+/* =========================================================
+   Cover page v2: fills the sheet like a magazine cover
+   ========================================================= */
+.fp-spread .fp-cover{ display: flex; flex-direction: column; }
+.fp-spread .fp-cover-grid{ flex: 1; display: grid !important; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) !important; gap: 26px !important; align-items: stretch !important; min-height: 0; }
+.fp-spread .fp-cover-left{ display: flex; flex-direction: column; gap: 0 !important; min-height: 0; }
+html body .fp-spread .fp-cover .fp-photo{ flex: 1; display: flex; margin: 0 !important; min-height: 0; }
+html body .fp-spread .fp-cover .fp-photo-frame{ position: relative; flex: 1; width: 100% !important; height: auto !important; aspect-ratio: auto !important; min-height: 340px !important; }
+html body .fp-spread .fp-cover .fp-photo-frame img{ position: absolute; inset: 0; width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center 30% !important; box-shadow: 0 2px 4px rgba(23,19,18,.2), 0 10px 24px rgba(23,19,18,.18); }
+
+/* the index as cover lines */
+html body .fp-spread .fp-cover .fp-ix{ display: flex !important; flex-direction: column; border: 0 !important; background: none !important; box-shadow: none !important; padding: 0 !important; }
+html body .fp-spread .fp-cover .fp-ix-title{ margin: 0 !important; padding: 0 0 6px !important; background: none !important; border: 0 !important; border-bottom: 3px solid var(--ink) !important; text-align: left !important; }
+html body .fp-spread .fp-cover .fp-ix-title span{ color: var(--oxblood, #9E1B1B) !important; background: none !important; padding: 0 !important; font-family: 'Newsreader', Georgia, serif !important; font-weight: 700 !important; font-size: .78rem !important; letter-spacing: .16em !important; }
+html body .fp-spread .fp-cover .fp-ix ul{ flex: 1; display: flex !important; flex-direction: column; justify-content: space-between; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+html body .fp-spread .fp-cover .fp-ix li{ flex: 1; display: flex; border: 0 !important; border-bottom: 1px solid rgba(23,19,18,.22) !important; padding: 0 !important; margin: 0 !important; background: none !important; }
+html body .fp-spread .fp-cover .fp-ix li a{ flex: 1; display: flex !important; align-items: center !important; gap: 8px; padding: 3px 0 !important; background: none !important; }
+html body .fp-spread .fp-cover .fp-ix-name{ font-family: 'Newsreader', Georgia, serif !important; font-size: 1.05rem !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--ink) !important; }
+html body .fp-spread .fp-cover .fp-ix-page{ order: -1; min-width: 1.6em; font-family: 'Newsreader', Georgia, serif !important; font-weight: 700 !important; font-size: 1.05rem !important; color: var(--oxblood, #9E1B1B) !important; }
+html body .fp-spread .fp-cover .fp-ix-dots{ display: none !important; }
+
+/* cover foot: quote + call to read on, pinned to the bottom */
+.fp-spread .fp-cover-foot{ display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 26px; align-items: end; margin-top: 16px; padding-top: 14px; border-top: 3px solid var(--ink); }
+html body .fp-spread .fp-cover-foot .fp-quote{ padding: 0 !important; border: 0 !important; }
+html body .fp-spread .fp-cover-foot .fp-quote blockquote{ font-size: 1.45rem !important; }
+.fp-cover-cta{ display: block; text-decoration: none !important; border: 0 !important; color: var(--ink) !important; }
+.fp-cover-cta span{ display: block; font-family: 'Newsreader', Georgia, serif; font-size: .8rem; line-height: 1.35; color: var(--sb-grey, #6C625D); }
+.fp-cover-cta b{ display: block; margin-top: 4px; font-family: 'Newsreader', Georgia, serif; font-weight: 700; font-size: 1.05rem; color: var(--oxblood, #9E1B1B); }
+.fp-cover-cta:hover b{ text-decoration: underline; text-underline-offset: 3px; }
+html body .fp-spread .fp-cover .fp-banner{ max-width: none !important; width: 100% !important; text-wrap: balance; font-size: clamp(2.3rem, 3.5vw, 3.2rem) !important; }
+.x4-substack .x4-sub{ grid-row: auto !important; }
+.x4-substack .x4-clip{ grid-row: 1 / span 2 !important; }
+.x4-substack .x4-poems{ padding: 10px 0 !important; border-bottom: 1px solid var(--ink); }
+.x4-substack .x4-poems .r4-adv, .x4-substack .x4-poems .r4-links{ display: inline !important; }
+.x4-substack .x4-poems .r4-links{ margin-left: 6px !important; }
+html body .x4-sub-quote{ font-style: normal !important; }
+a[data-zoom]{ cursor: zoom-in; }
+/* poems, notebook and published poems under Substack */
+.x4-substack .x4-lit{ grid-column: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; }
+.x4-substack .x4-lit-col{ padding: 10px 0 10px; border-bottom: 1px solid var(--ink); }
+.x4-lit-list{ margin: 4px 0 0 !important; padding: 0 !important; list-style: none; counter-reset: lit; }
+.x4-lit-list li{ counter-increment: lit; position: relative; margin: 0 !important; padding: 3px 0 3px 18px !important; border-top: 1px dotted var(--line); font-family: 'Newsreader', Georgia, serif; font-size: .84rem; line-height: 1.3; }
+.rooms4-section .x4-lit-list li::before{ content: counter(lit) "." !important; display: block !important; position: absolute; left: 0; top: 3px; font-weight: 600; color: var(--oxblood, #9E1B1B); background: none !important; width: auto !important; height: auto !important; }
+.rooms4-section .x4-lit-list a{ color: var(--ink) !important; font-style: italic; }
+.x4-substack .x4-lit .r4-links{ margin-top: 6px !important; }
+.x4-substack .x4-print{ grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 18px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--ink); }
+.x4-substack .x4-print .edu4-awards{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; margin: 0 !important; }
+.rooms4-section .x4-print .edu4-badge a{ color: var(--ink) !important; }
+.x4-substack .x4-clip{ grid-row: 1 / span 2 !important; }
+.x4-substack .x4-desks{ grid-template-columns: minmax(0, 1fr) 170px !important; }
+.x4-substack .x4-sub{ grid-column: 1 !important; grid-row: 1 !important; }
+html body .x4-substack .x4-desks .x4-clip{ grid-column: 2 !important; grid-row: 1 !important; width: 170px !important; margin: 8px 0 0 !important; }
+html body .x4-substack .x4-clip img{ aspect-ratio: 4 / 3 !important; }
+html body .x4-substack .x4-clip-note{ font-size: 1rem !important; }
+.x4-substack .x4-lit{ grid-column: 1 / -1 !important; grid-row: 2 !important; }
+.x4-substack .x4-desks .x4-lit .x4-lit-col:nth-child(1){ grid-column: 1 !important; }
+.x4-substack .x4-desks .x4-lit .x4-lit-col:nth-child(2){ grid-column: 2 !important; grid-row: 1 !important; }
+.talks-spread .x4-papers li{ padding: 5px 0 5px 34px !important; }
+.rooms4-section .talks-spread .x4-papers li::before, .talks-spread .rooms4-section .x4-papers li::before{ top: 4px !important; }
+.talks-spread .spread-right > section + section{ margin-top: 10px !important; }
+html body .x4-substack .x4-desks .x4-clip{ width: 140px !important; margin-top: 4px !important; }
+.x4-substack .x4-sub{ padding: 8px 0 !important; }
+.x4-substack .x4-lit-col{ padding: 8px 0 !important; }
+.x4-substack .x4-print{ padding: 8px 0 !important; }
+.x4-substack .x4-print{ grid-template-columns: 150px minmax(0, 1fr) !important; column-gap: 18px; align-items: center; }
+html body .x4-substack .x4-print-img img{ height: auto !important; aspect-ratio: 1760 / 1260; object-fit: cover; }
+.x4-substack .x4-print-copy .edu4-awards{ margin-top: 4px !important; }
+html body .fp-spread .fp-cover .fp-banner{ margin: 12px 0 4px !important; padding: 0 !important; border-bottom: 0 !important; font-size: clamp(3rem, 5vw, 4.4rem) !important; line-height: 1 !important; letter-spacing: -.02em !important; }
+.fp-spread .fp-cover-deck{ margin: 0 0 14px !important; padding-bottom: 12px; border-bottom: 3px solid var(--ink); font-family: 'Newsreader', Georgia, serif; font-size: 1.12rem; line-height: 1.38; color: var(--ink); text-indent: 0 !important; }
+.fp-spread .fp-cover-deck i{ color: var(--oxblood, #9E1B1B); }
+html body .fp-spread .fp-cover .fp-banner{ font-size: clamp(2.3rem, 3.5vw, 3.2rem) !important; line-height: 1.06 !important; letter-spacing: -.01em !important; margin: 12px 0 8px !important; }
+
+/* =========================================================
+   Bigger reading text: trim non-text height so pages shrink less
+   ========================================================= */
+html.is-flipbook .edu-rooms[data-page]{ padding-top: 14px !important; padding-bottom: 18px !important; }
+html.is-flipbook .edu-rooms .mag-bar{ margin-bottom: 10px !important; padding: 5px 0 4px !important; }
+html body .edu-rooms .edu4-head h2[id], html body .talks-spread .x4 h2[id], html body .why-spread h2#why-title,
+html body .edu-rooms .work4 .edu4-head h2[id], html body #teaching h2#teaching-rooms-title,
+html body #technical-detours h2#technical-detours-title, html body #industry h2#detours-title{ font-size: clamp(1.8rem, 2.5vw, 2.3rem) !important; }
+html body .edu-rooms .spread-folio{ padding-top: 8px !important; }
+/* reading text up a notch */
+html body .r4-adv, html body .work-spread .spread-left .r4-adv, html body .teach4 .r4-adv{ font-size: .9rem !important; }
+html body .r4-role{ font-size: .96rem !important; }
+html body .rooms4-section h3.r4-name{ font-size: 1.16rem !important; }
+html body .r4-when, html body .edu4-when{ font-size: .7rem !important; }
+html body .rooms4-section .r4-links, html body .rooms4-section .r4-links a{ font-size: .88rem !important; }
+html body .edu4-badge b{ font-size: .84rem !important; }
+html body .x4-papers h3{ font-size: 1.04rem !important; }
+html body .x4-papers p{ font-size: .86rem !important; }
+html body .w4-body{ font-size: 1rem !important; }
+html body .t4-books strong{ font-size: .94rem !important; }
+html body .x4-lit-list li{ font-size: .9rem !important; }
+html body #academic h2[id], html body #rooms h2[id]{ font-size: clamp(1.8rem, 2.5vw, 2.3rem) !important; }
+.fp-spread .fp-cover-deck{ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* "Inside" line: bolder */
+html body .fp-cover-cta span{ font-family: 'Newsreader', Georgia, serif !important; font-weight: 700 !important; font-size: .95rem !important; line-height: 1.3 !important; color: var(--ink) !important; }
+html body .fp-cover-cta b{ font-size: 1.12rem !important; }
+html body .fp-spread .fp-cover-deck{ font-size: 1.22rem !important; }
+/* Education: bigger 3MT photo */
+html body .edu4-3mt-photo img{ height: 210px !important; object-position: center 25% !important; }

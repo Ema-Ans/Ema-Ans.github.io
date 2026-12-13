@@ -1,0 +1,1867 @@
+/* =========================================================
+   Scrapbook layer — magazine cut-outs / junk-journal touches
+   Used on the Investigations section of the front page and on
+   every project page. Colors stay inside the site palette.
+   ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=UnifrakturMaguntia&display=swap');
+
+:root{
+  --sb-paper: var(--paper, #F3EBDD);
+  --sb-paper-deep: var(--paper-deep, #E8DDCC);
+  --sb-white: #FBF8F2;
+  --sb-ink: var(--ink, #171312);
+  --sb-ox: var(--oxblood, #86182A);
+  --sb-rose: var(--red-soft, #A45763);
+  --sb-line: var(--line, #C7B8A6);
+  --sb-shadow: drop-shadow(0 2px 2px rgba(23, 19, 18, .14)) drop-shadow(0 8px 14px rgba(23, 19, 18, .12));
+  --sb-torn-1: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 14' preserveAspectRatio='none'%3E%3Cpath d='M0.0%2C0.0 L4.1%2C11.3 L13.2%2C4.8 L20.1%2C6.9 L28.4%2C10.7 L32.1%2C2.3 L41.8%2C6.8 L50.9%2C2.0 L57.5%2C9.9 L62.3%2C12.4 L72.5%2C2.3 L75.7%2C8.0 L86.2%2C6.2 L91.0%2C6.6 L94.2%2C4.4 L100.7%2C7.5 L105.6%2C4.5 L110.3%2C7.1 L115.6%2C2.2 L125.3%2C8.1 L133.5%2C4.0 L144.4%2C11.5 L148.4%2C5.7 L157.1%2C9.8 L167.6%2C6.6 L177.3%2C9.4 L182.7%2C8.5 L192.8%2C11.3 L199.8%2C8.5 L203.1%2C4.7 L212.5%2C6.6 L216.8%2C8.0 L225.5%2C9.4 L231.5%2C6.8 L238.5%2C10.6 L245.7%2C6.3 L252.6%2C2.3 L256.0%2C9.7 L266.8%2C8.5 L273.0%2C3.9 L280.0%2C12.8 L289.2%2C7.9 L299.0%2C4.6 L306.1%2C12.5 L313.8%2C7.1 L318.9%2C8.0 L329.6%2C2.1 L338.9%2C11.0 L348.9%2C10.1 L358.4%2C7.7 L365.9%2C6.7 L369.4%2C11.6 L376.9%2C4.2 L384.0%2C7.3 L389.8%2C5.8 L397.1%2C8.9 L400.0%2C7.0 L400.0%2C0.0 Z' fill='black'/%3E%3C/svg%3E");
+  --sb-torn-2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 14' preserveAspectRatio='none'%3E%3Cpath d='M0.0%2C0.0 L10.6%2C12.4 L14.1%2C2.9 L23.8%2C10.1 L32.1%2C5.4 L40.0%2C8.7 L47.6%2C3.7 L54.1%2C6.3 L62.9%2C12.9 L73.5%2C8.0 L80.0%2C5.0 L83.3%2C2.3 L90.0%2C5.5 L96.1%2C11.8 L103.3%2C8.2 L108.2%2C2.3 L113.8%2C3.5 L120.8%2C13.0 L129.2%2C4.0 L139.4%2C10.8 L148.3%2C12.0 L157.4%2C10.7 L163.2%2C12.8 L173.9%2C3.8 L182.9%2C9.9 L189.6%2C7.8 L196.5%2C12.2 L203.5%2C11.1 L209.4%2C11.7 L219.6%2C7.1 L227.1%2C12.1 L235.9%2C7.4 L240.7%2C5.6 L249.3%2C3.8 L259.5%2C4.9 L269.8%2C5.4 L280.5%2C9.8 L287.5%2C7.7 L295.7%2C8.5 L301.2%2C4.3 L308.3%2C12.3 L316.3%2C2.8 L325.9%2C10.0 L336.1%2C4.1 L345.1%2C2.6 L353.3%2C5.0 L358.1%2C11.6 L362.0%2C7.7 L371.8%2C4.7 L376.5%2C11.7 L382.9%2C9.9 L386.1%2C6.0 L390.5%2C9.4 L394.2%2C12.5 L397.4%2C10.0 L400.0%2C4.8 L400.0%2C0.0 Z' fill='black'/%3E%3C/svg%3E");
+  --sb-torn-3: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 14' preserveAspectRatio='none'%3E%3Cpath d='M0.0%2C0.0 L4.9%2C8.0 L10.9%2C8.6 L18.9%2C2.7 L22.0%2C11.2 L27.0%2C4.6 L38.0%2C7.2 L47.7%2C7.2 L55.8%2C3.7 L63.9%2C11.5 L71.1%2C10.2 L79.5%2C2.7 L88.5%2C8.5 L93.9%2C2.3 L103.9%2C7.2 L112.6%2C11.7 L121.3%2C12.1 L127.5%2C10.8 L134.0%2C12.3 L144.1%2C3.1 L148.2%2C4.4 L158.9%2C6.8 L166.9%2C5.3 L173.9%2C6.2 L179.8%2C8.4 L187.4%2C11.9 L195.9%2C12.2 L205.7%2C12.9 L214.1%2C3.8 L224.0%2C12.6 L234.2%2C8.3 L242.9%2C4.3 L252.6%2C8.3 L257.9%2C2.7 L267.7%2C12.9 L271.4%2C10.8 L277.7%2C3.7 L283.0%2C10.5 L293.0%2C2.5 L300.9%2C2.5 L309.7%2C5.6 L319.7%2C12.8 L326.8%2C13.0 L332.3%2C2.8 L340.1%2C2.3 L344.6%2C6.5 L352.5%2C3.7 L355.9%2C11.5 L361.4%2C12.5 L371.5%2C6.2 L378.2%2C7.7 L386.4%2C8.6 L393.9%2C8.8 L400.0%2C7.6 L400.0%2C0.0 Z' fill='black'/%3E%3C/svg%3E");
+  --sb-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.09  0 0 0 0 0.07  0 0 0 0 0.07  0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
+  /* washi tape: translucent rose with fine stripes */
+  --sb-tape: linear-gradient(rgba(232, 221, 204, .88), rgba(232, 221, 204, .88));
+  --sb-tape-cream: var(--sb-tape);
+  --sb-tape-ink: var(--sb-tape);
+}
+
+/* ---------- Building blocks ---------- */
+
+/* a piece of paper with a torn bottom edge */
+.sb-scrap{
+  position: relative;
+  background: var(--sb-scrap-bg, var(--sb-white));
+  filter: var(--sb-shadow);
+}
+.sb-scrap::after{
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -12px;
+  height: 13px;
+  background: var(--sb-scrap-bg, var(--sb-white));
+  -webkit-mask: var(--sb-torn, var(--sb-torn-1)) center / 100% 100% no-repeat;
+          mask: var(--sb-torn, var(--sb-torn-1)) center / 100% 100% no-repeat;
+}
+
+/* washi tape strip, positioned by the element that uses it */
+.sb-tape{
+  position: absolute;
+  z-index: 3;
+  width: 92px;
+  height: 24px;
+  background: var(--sb-tape);
+  -webkit-mask: linear-gradient(90deg, transparent 0 2px, #000 2px calc(100% - 2px), transparent 0);
+  pointer-events: none;
+}
+
+/* ---------- Ransom-note letters (built by main.js) ---------- */
+.ransom{ display: inline; }
+.ransom-word{ display: inline-block; white-space: nowrap; margin-right: .28em; }
+.ransom-word:last-child{ margin-right: 0; }
+.ransom-l{
+  display: inline-block;
+  margin: 0 .02em;
+  padding: .02em .1em .06em;
+  line-height: 1;
+  transform: rotate(var(--r, 0deg)) translateY(var(--y, 0));
+  box-shadow: 0 1px 2px rgba(23, 19, 18, .22);
+  font-size: var(--s, 1em);
+}
+.ransom-l.t0{ background: var(--sb-white); color: var(--sb-ink); font-family: 'Newsreader', Georgia, serif; font-weight: 600; }
+.ransom-l.t1{ background: var(--sb-ink); color: var(--sb-paper); font-family: 'Newsreader', Georgia, serif; font-weight: 600; text-transform: uppercase; font-size: calc(var(--s, 1em) * .84); }
+.ransom-l.t2{ background: var(--sb-ox); color: var(--sb-paper); font-family: 'Newsreader', Georgia, serif; font-weight: 600; }
+.ransom-l.t3{ background: var(--sb-paper-deep); color: var(--sb-ox); font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 600; }
+.ransom-l.t4{ background: var(--sb-paper); color: var(--sb-ink); font-family: 'Newsreader', Georgia, serif; font-weight: 600; text-transform: uppercase; font-size: calc(var(--s, 1em) * .84); }
+.ransom-l.t5{ background: var(--sb-paper-deep); color: var(--sb-ink); font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 500; }
+
+/* label-maker tag (Dymo strip) */
+.sb-label{
+  display: inline-block;
+  padding: 3px 9px 4px;
+  background: var(--sb-ink);
+  color: var(--sb-paper) !important;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: .62rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  transform: rotate(-1.2deg);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 2px 3px rgba(23, 19, 18, .2);
+}
+
+/* =========================================================
+   FRONT PAGE — a light touch on the masthead area
+   ========================================================= */
+.fp-photo-frame::before,
+.fp-photo-frame::after{
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: -10px;
+  width: 96px;
+  height: 24px;
+  background: var(--sb-tape);
+  opacity: .9;
+}
+.fp-photo-frame::before{ left: -22px; transform: rotate(-32deg); }
+.fp-photo-frame::after{ right: -22px; transform: rotate(32deg); }
+.fp-photo-frame img{ outline: 6px solid var(--sb-white); outline-offset: -6px; }
+
+.fp .fp-scandal{
+  --sb-scrap-bg: var(--sb-white);
+  position: relative;
+  border: 0;
+  border-top: 0;
+  transform: rotate(-.8deg);
+  filter: var(--sb-shadow);
+  background: var(--sb-white);
+}
+.fp .fp-scandal::before{
+  content: '';
+  position: absolute;
+  top: -11px; left: 50%;
+  width: 90px; height: 22px;
+  margin-left: -45px;
+  background: var(--sb-tape-cream);
+  transform: rotate(2deg);
+}
+.fp .fp-scandal::after{
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -12px;
+  height: 13px;
+  background: var(--sb-white);
+  -webkit-mask: var(--sb-torn-2) center / 100% 100% no-repeat;
+          mask: var(--sb-torn-2) center / 100% 100% no-repeat;
+}
+.fp .fp-scandal:hover{ background: var(--sb-white); transform: rotate(0deg) translateY(-2px); }
+
+/* =========================================================
+   FRONT PAGE — Investigations as pasted cut-outs
+   ========================================================= */
+#projects{
+  background-image: var(--sb-noise);
+}
+#projects .ransom{ font-size: .92em; }
+
+/* every article: a scrap that straightens when you reach for it */
+#projects .editorial-project,
+#projects .earlier-grid article{
+  --sb-scrap-bg: var(--sb-white);
+  position: relative;
+  padding: 26px 26px 22px !important;
+  background: var(--sb-scrap-bg);
+  border: 0 !important;
+  filter: var(--sb-shadow);
+  transform: rotate(var(--tilt, -.6deg));
+  transition: transform .25s ease, filter .25s ease;
+}
+#projects .editorial-project::after,
+#projects .earlier-grid article::after{
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -12px;
+  height: 13px;
+  background: var(--sb-scrap-bg);
+  -webkit-mask: var(--sb-torn, var(--sb-torn-1)) center / 100% 100% no-repeat;
+          mask: var(--sb-torn, var(--sb-torn-1)) center / 100% 100% no-repeat;
+}
+#projects .editorial-project:hover,
+#projects .earlier-grid article:hover{
+  transform: rotate(0deg) translateY(-4px);
+  filter: drop-shadow(0 4px 3px rgba(23, 19, 18, .16)) drop-shadow(0 16px 22px rgba(23, 19, 18, .16));
+}
+
+/* paper stocks */
+#projects .editorial-project-lead{ --tilt: -.4deg; --sb-scrap-bg: var(--sb-white); }
+#projects .current-dispatches .editorial-project:nth-child(1){
+  --tilt: .9deg; --sb-torn: var(--sb-torn-2);
+  --sb-scrap-bg: var(--sb-paper-deep);
+}
+#projects .current-dispatches .editorial-project:nth-child(2){
+  --tilt: -1.1deg; --sb-torn: var(--sb-torn-3);
+  background-image:
+    linear-gradient(rgba(199, 184, 166, .45) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(199, 184, 166, .45) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+#projects .current-dispatches{ gap: 40px !important; border: 0 !important; }
+#projects .current-dispatches .editorial-project + .editorial-project{ border-left: 0 !important; }
+
+/* index-card archive: ruled lines + red margin */
+#projects .earlier-grid{ gap: 34px !important; border: 0 !important; }
+#projects .earlier-grid article{
+  padding-left: 40px !important;
+  background-image:
+    linear-gradient(90deg, transparent 26px, rgba(134, 24, 42, .5) 26px 27px, transparent 27px),
+    repeating-linear-gradient(transparent 0 27px, rgba(199, 184, 166, .55) 27px 28px);
+  background-position: 0 0, 0 62px;
+}
+#projects .earlier-grid article + article{ border-left: 0 !important; }
+#projects .earlier-grid article:nth-child(1){ --tilt: -1.2deg; }
+#projects .earlier-grid article:nth-child(2){ --tilt: .8deg; --sb-torn: var(--sb-torn-2); }
+#projects .earlier-grid article:nth-child(3){ --tilt: -.5deg; --sb-torn: var(--sb-torn-3); }
+
+/* photos: white cut border, tape on top */
+#projects .project-photo{ position: relative; }
+#projects .project-photo img{
+  background: var(--sb-white);
+  padding: 8px;
+  border: 0 !important;
+  box-shadow: 0 1px 2px rgba(23, 19, 18, .2), 0 6px 12px rgba(23, 19, 18, .1);
+  transform: rotate(var(--ptilt, 1.2deg));
+}
+#projects .project-photo::before{
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: -9px; left: 50%;
+  width: 96px; height: 24px;
+  margin-left: -48px;
+  background: var(--sb-tape);
+  transform: rotate(var(--ttilt, -3deg));
+}
+#projects .current-dispatches .editorial-project:nth-child(2) .project-photo{ --ptilt: -1.4deg; }
+#projects .current-dispatches .editorial-project:nth-child(2) .project-photo::before{ background: var(--sb-tape-cream); --ttilt: 4deg; }
+#projects .earlier-grid article:nth-child(2) .project-photo::before{ background: var(--sb-tape-ink); --ttilt: 2deg; }
+#projects .earlier-grid article:nth-child(3) .project-photo::before{ background: var(--sb-tape-cream); }
+#projects .project-photo figcaption{
+  margin-top: 10px;
+  font-family: 'Caveat', cursive !important;
+  font-size: 1.15rem !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--sb-ox) !important;
+}
+
+/* kickers as label-maker tape */
+#projects .project-kicker,
+#projects .lead-project-meta span:first-child{
+  display: inline-block;
+  padding: 3px 9px 4px;
+  background: var(--sb-ink);
+  color: var(--sb-paper) !important;
+  letter-spacing: .14em;
+  transform: rotate(-1.2deg);
+}
+#projects .investigation-status,
+#projects .lead-project-meta span + span{
+  font-family: 'Caveat', cursive !important;
+  font-size: 1.1rem !important;
+  letter-spacing: 0 !important;
+  text-transform: lowercase;
+  color: var(--sb-ox) !important;
+}
+
+/* article titles pasted on as cut strips */
+#projects .editorial-project h3,
+#projects .earlier-grid h4{
+  display: inline;
+  padding: .02em .2em;
+  background: var(--sb-paper);
+  box-shadow: 0 1px 2px rgba(23, 19, 18, .18);
+  -webkit-box-decoration-break: clone;
+          box-decoration-break: clone;
+  line-height: 1.35 !important;
+}
+#projects .current-dispatches .editorial-project:nth-child(1) h3{ background: var(--sb-white); }
+
+/* links as torn ticket stubs */
+#projects .project-actions a,
+#projects .archive-actions a{
+  display: inline-block;
+  padding: 5px 10px;
+  border: 1px dashed var(--sb-ox) !important;
+  background: rgba(134, 24, 42, .06);
+  color: var(--sb-ox) !important;
+  text-decoration: none !important;
+  transform: rotate(-.6deg);
+  transition: background .2s ease, color .2s ease;
+}
+#projects .project-actions a:hover,
+#projects .archive-actions a:hover{ background: var(--sb-ox); color: var(--sb-paper) !important; }
+
+/* =========================================================
+   PROJECT PAGES — the article, clipped and pasted
+   ========================================================= */
+body.project-page{ background-image: var(--sb-noise); }
+
+.project-page .project-hero h1{ line-height: 1.25 !important; }
+.project-page .project-hero h1 .ransom{ font-size: .86em; }
+
+.project-page .project-status{ font-family: 'Caveat', cursive !important; font-size: 1.2rem !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--sb-ox) !important; }
+.project-page .project-status a{ font-family: inherit !important; }
+
+.project-page .project-subtitle{
+  display: inline;
+  padding: .1em .3em;
+  background: var(--sb-white);
+  box-shadow: 0 1px 2px rgba(23, 19, 18, .18);
+  -webkit-box-decoration-break: clone;
+          box-decoration-break: clone;
+  line-height: 1.6 !important;
+}
+
+/* section eyebrows as label tape */
+.project-page .brief-heading > p,
+.project-page .project-topline > p{
+  display: inline-block;
+  padding: 3px 9px 4px;
+  background: var(--sb-ink);
+  color: var(--sb-paper) !important;
+  font-family: 'IBM Plex Mono', monospace !important;
+  font-size: .62rem !important;
+  letter-spacing: .16em !important;
+  text-transform: uppercase;
+  transform: rotate(-1.2deg);
+}
+
+/* figures: white border, tape, gentle tilt */
+.project-page .project-hero-photo,
+.project-page .research-figure{
+  position: relative;
+  padding: 12px !important;
+  background: var(--sb-white) !important;
+  border: 0 !important;
+  filter: var(--sb-shadow);
+  transform: rotate(var(--tilt, -.5deg));
+}
+.project-page .research-figure:nth-of-type(2n){ --tilt: .6deg; }
+.project-page .project-hero-photo::before,
+.project-page .research-figure::before{
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: -11px; left: 50%;
+  width: 110px; height: 26px;
+  margin-left: -55px;
+  background: var(--sb-tape);
+  transform: rotate(-2deg);
+}
+.project-page .research-figure:nth-of-type(2n)::before{ background: var(--sb-tape-cream); transform: rotate(3deg); }
+.project-page .project-hero-photo img,
+.project-page .research-figure img{ border: 0 !important; }
+.project-page .project-hero-photo figcaption,
+.project-page .research-figure figcaption{
+  font-family: 'Caveat', cursive !important;
+  font-size: 1.15rem !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--sb-ox) !important;
+}
+
+/* At a Glance: an index card */
+.project-page .glance-table{
+  --sb-scrap-bg: var(--sb-white);
+  position: relative;
+  padding: 20px 26px 18px 52px !important;
+  background:
+    linear-gradient(90deg, transparent 34px, rgba(134, 24, 42, .5) 34px 35px, transparent 35px),
+    repeating-linear-gradient(transparent 0 31px, rgba(199, 184, 166, .5) 31px 32px),
+    var(--sb-white) !important;
+  border: 0 !important;
+  filter: var(--sb-shadow);
+  transform: rotate(-.4deg);
+}
+.project-page .glance-table::before{
+  content: '';
+  position: absolute;
+  top: -11px; left: 50%;
+  width: 120px; height: 26px; margin-left: -60px;
+  background: var(--sb-tape-cream);
+  transform: rotate(1.5deg);
+}
+.project-page .glance-table::after{
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -12px;
+  height: 13px;
+  background: var(--sb-white);
+  -webkit-mask: var(--sb-torn-3) center / 100% 100% no-repeat;
+          mask: var(--sb-torn-3) center / 100% 100% no-repeat;
+}
+.project-page .glance-table > div{ border-color: transparent !important; }
+
+/* two approaches: two different paper stocks */
+.project-page .chapter-split{ gap: 34px !important; border: 0 !important; }
+.project-page .chapter-split article{
+  position: relative;
+  padding: 22px 24px !important;
+  background: var(--sb-paper-deep);
+  border: 0 !important;
+  filter: var(--sb-shadow);
+  transform: rotate(-.9deg);
+}
+.project-page .chapter-split article + article{
+  transform: rotate(.8deg);
+  background-color: var(--sb-white);
+  background-image:
+    linear-gradient(rgba(199, 184, 166, .45) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(199, 184, 166, .45) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.project-page .chapter-split header span{
+  display: inline-grid; place-items: center;
+  width: 34px; height: 34px;
+  border: 2px solid var(--sb-ox); border-radius: 50%;
+  color: var(--sb-ox);
+  font-family: 'IBM Plex Mono', monospace;
+  transform: rotate(-8deg);
+}
+
+/* contribution ledger: torn notes */
+.project-page .contribution-list{ display: grid; gap: 22px; }
+.project-page .contribution-list article{
+  position: relative;
+  padding: 16px 20px !important;
+  background: var(--sb-white);
+  border: 0 !important;
+  filter: drop-shadow(0 2px 2px rgba(23, 19, 18, .12)) drop-shadow(0 6px 10px rgba(23, 19, 18, .08));
+  transform: rotate(var(--tilt, -.4deg));
+}
+.project-page .contribution-list article:nth-child(2n){ --tilt: .5deg; background: var(--sb-paper-deep); }
+.project-page .contribution-list article::after{
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -11px;
+  height: 12px;
+  background: inherit;
+  -webkit-mask: var(--sb-torn-1) center / 100% 100% no-repeat;
+          mask: var(--sb-torn-1) center / 100% 100% no-repeat;
+}
+.project-page .contribution-list article:nth-child(2n)::after{ -webkit-mask-image: var(--sb-torn-2); mask-image: var(--sb-torn-2); }
+.project-page .contribution-list article > span{
+  color: var(--sb-ox) !important;
+  font-family: 'Caveat', cursive !important;
+  font-size: 1.6rem !important;
+}
+
+/* handwritten margin notes */
+.project-page .review-receipts,
+.project-page .chapter-takeaway{
+  position: relative;
+  display: inline-block;
+  max-width: 46ch;
+  padding: 14px 18px 12px !important;
+  background: var(--sb-paper-deep);
+  border: 0 !important;
+  font-family: 'Caveat', cursive !important;
+  font-size: 1.4rem !important;
+  font-style: normal !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--sb-ink) !important;
+  filter: var(--sb-shadow);
+  transform: rotate(-1.5deg);
+}
+.project-page .review-receipts::before,
+.project-page .chapter-takeaway::before{
+  content: '';
+  position: absolute;
+  top: -8px; left: 18px;
+  width: 64px; height: 20px;
+  background: var(--sb-tape);
+  transform: rotate(-6deg);
+}
+
+/* methods line as a strip of label tape */
+.project-page .method-line{
+  display: inline;
+  padding: .3em .5em;
+  background: var(--sb-ink);
+  color: var(--sb-paper) !important;
+  line-height: 2.1 !important;
+  -webkit-box-decoration-break: clone;
+          box-decoration-break: clone;
+}
+
+/* ---------- Respect reduced motion / small screens ---------- */
+@media (prefers-reduced-motion: reduce){
+  #projects .editorial-project,
+  #projects .earlier-grid article{ transition: none; }
+}
+@media (max-width: 680px){
+  #projects .editorial-project,
+  #projects .earlier-grid article,
+  .project-page .chapter-split article,
+  .project-page .glance-table{ transform: none; }
+  .fp-photo-frame::before, .fp-photo-frame::after{ width: 70px; }
+}
+
+/* fit tags and title strips to their text, even inside grid/flex parents */
+#projects .project-kicker,
+#projects .lead-project-meta span:first-child,
+#projects .editorial-project h3,
+#projects .earlier-grid h4,
+.project-page .brief-heading > p,
+.project-page .project-topline > p{
+  width: fit-content;
+  max-width: 100%;
+  justify-self: start;
+  align-self: flex-start;
+}
+#projects .editorial-project h3,
+#projects .earlier-grid h4{ display: block; }
+#projects .editorial-project-lead{ margin-bottom: 44px; }
+.project-page .chapter-split article{ background-color: var(--sb-paper-deep) !important; }
+.project-page .chapter-split article + article{
+  background-color: var(--sb-white) !important;
+  background-image:
+    linear-gradient(rgba(199, 184, 166, .45) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(199, 184, 166, .45) 1px, transparent 1px) !important;
+  background-size: 22px 22px !important;
+}
+
+/* 3MT video still: a taped photo print */
+.project-page .three-minute-feature{
+  position: relative;
+  outline: 10px solid var(--sb-white);
+  filter: var(--sb-shadow);
+  transform: rotate(-.8deg);
+  transition: transform .25s ease;
+}
+.project-page .three-minute-feature::before{
+  content: '';
+  position: absolute;
+  z-index: 3;
+  top: -20px; left: 50%;
+  width: 120px; height: 26px; margin-left: -60px;
+  background: var(--sb-tape);
+  transform: rotate(-2deg);
+}
+.project-page .three-minute-feature:hover{ transform: rotate(0deg) translateY(-3px); }
+.project-page .three-minute-copy p{
+  font-family: 'Caveat', cursive !important;
+  font-size: 1.5rem !important;
+  line-height: 1.2 !important;
+  color: var(--sb-ink);
+}
+
+/* keep the front-page tape inside the page edge */
+.fp-photo-frame::after{ right: -12px; }
+
+/* =========================================================
+   PROJECT HERO — one type system for title, venue, subtitle
+   Title: ransom letters (site fonts only)
+   Venue: Newsreader small caps, oxblood, on a pasted strip
+   Subtitle: Newsreader italic, ink, on a pasted strip
+   ========================================================= */
+.project-page .project-hero .project-status{
+  display: inline-block;
+  margin: 0 0 14px !important;
+  padding: 6px 12px 5px !important;
+  background: var(--sb-white);
+  box-shadow: 0 1px 2px rgba(23, 19, 18, .18), 0 4px 10px rgba(23, 19, 18, .06);
+  transform: rotate(-.6deg);
+  font-family: 'Newsreader', Georgia, serif !important;
+  font-style: normal !important;
+  font-weight: 600 !important;
+  font-size: .82rem !important;
+  letter-spacing: .1em !important;
+  text-transform: uppercase !important;
+  color: var(--sb-ox) !important;
+}
+.project-page .project-hero .project-status a,
+.project-page .project-hero .project-status .drive-link,
+.project-page .project-hero .project-status .entity-link{
+  font: inherit !important;
+  letter-spacing: inherit !important;
+  color: var(--sb-ox) !important;
+  text-decoration: underline !important;
+  text-decoration-color: rgba(134, 24, 42, .4) !important;
+  text-underline-offset: 3px;
+  border: 0 !important;
+  background: none !important;
+}
+.project-page .project-hero .project-status a:hover{ text-decoration-color: var(--sb-ox) !important; }
+
+.project-page .project-hero .project-subtitle{
+  display: inline;
+  padding: .12em .35em;
+  background: var(--sb-white);
+  box-shadow: 0 1px 2px rgba(23, 19, 18, .18);
+  -webkit-box-decoration-break: clone;
+          box-decoration-break: clone;
+  font-family: 'Newsreader', Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 500 !important;
+  font-size: clamp(1.3rem, 2.1vw, 1.65rem) !important;
+  line-height: 1.75 !important;
+  color: var(--sb-ink) !important;
+}
+.project-page .project-hero h1{ margin: 4px 0 10px !important; }
+.project-page .project-hero .project-subtitle + *{ margin-top: 22px !important; }
+
+/* archive cards: one line about the work, handwritten in red ink */
+#projects .earlier-grid .archive-description{
+  margin: 16px auto 18px !important;
+  max-width: 30ch;
+  font-family: 'Caveat', cursive !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  font-size: 1.5rem !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0 !important;
+  text-align: center !important;
+  color: var(--sb-ox) !important;
+  opacity: 1 !important;
+}
+
+/* =========================================================
+   Paper stocks: no white sheets — only the site's paper tones
+   ========================================================= */
+#projects{
+  --sb-kraft: color-mix(in srgb, var(--sb-paper-deep) 72%, var(--sb-line));
+}
+#projects .editorial-project-lead{ --sb-scrap-bg: var(--sb-paper-deep); }
+#projects .current-dispatches .editorial-project:nth-child(1){ --sb-scrap-bg: var(--sb-kraft); }
+#projects .current-dispatches .editorial-project:nth-child(2){ --sb-scrap-bg: var(--sb-paper-deep); }
+#projects .earlier-grid article{ --sb-scrap-bg: var(--sb-paper-deep); }
+#projects .earlier-grid article:nth-child(2){ --sb-scrap-bg: var(--sb-kraft); }
+#projects .editorial-project h3,
+#projects .earlier-grid h4,
+#projects .current-dispatches .editorial-project:nth-child(1) h3{ background: var(--sb-paper); }
+
+/* merged topic · venue label */
+#projects .archive-meta{ display: block !important; }
+#projects .archive-meta .project-kicker{ line-height: 1.5; }
+#projects .archive-meta .project-kicker a{
+  color: var(--sb-paper) !important;
+  text-decoration: underline;
+  text-decoration-color: rgba(243, 235, 221, .45);
+  border: 0 !important;
+  font: inherit !important;
+  letter-spacing: inherit !important;
+}
+
+/* archive labels: one quiet line, no tape — matches project-page venue lines */
+#projects .archive-meta .project-kicker{
+  display: block !important;
+  width: auto !important;
+  margin: 0 0 12px !important;
+  padding: 0 !important;
+  background: none !important;
+  transform: none !important;
+  box-shadow: none !important;
+  font-family: 'Newsreader', Georgia, serif !important;
+  font-weight: 600 !important;
+  font-size: .86rem !important;
+  letter-spacing: .1em !important;
+  line-height: 1.4 !important;
+  text-transform: uppercase !important;
+  color: var(--sb-ox) !important;
+}
+#projects .archive-meta .project-kicker a{
+  color: inherit !important;
+  text-decoration: none !important;
+}
+#projects .archive-meta .project-kicker a:hover{ text-decoration: underline !important; }
+#projects .archive-meta .project-kicker{ font-size: .82rem !important; letter-spacing: .07em !important; }
+#projects .archive-meta .project-kicker a,
+#projects .archive-meta .project-kicker .entity-link{
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  font-variant: normal !important;
+  letter-spacing: inherit !important;
+  text-transform: uppercase !important;
+  border: 0 !important;
+  background: none !important;
+  padding: 0 !important;
+}
+
+/* =========================================================
+   Uniform research cards: title → Where/When/Role → the work
+   ========================================================= */
+#projects .fact-card{
+  display: grid;
+  gap: 0;
+  margin: 16px 0 6px;
+  padding: 0;
+  border-top: 2px solid var(--sb-ink);
+  border-bottom: 1px solid var(--sb-ink);
+}
+#projects .fact-card > div{
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  padding: 7px 0;
+}
+#projects .fact-card > div + div{ border-top: 1px dotted rgba(23, 19, 18, .35); }
+#projects .fact-card dt{
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 600;
+  font-size: .7rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--sb-ox);
+}
+#projects .fact-card dd{
+  margin: 0;
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--sb-ink);
+}
+#projects .fact-card dd em{
+  font-family: 'Caveat', cursive;
+  font-style: normal;
+  font-size: 1.15rem;
+  color: var(--sb-ox);
+}
+#projects .fact-card a,
+#projects .fact-card .entity-link{
+  font: inherit !important;
+  color: inherit !important;
+  letter-spacing: inherit !important;
+  text-transform: none !important;
+  text-decoration: underline !important;
+  text-decoration-color: rgba(134, 24, 42, .4) !important;
+  text-underline-offset: 2px;
+  border: 0 !important;
+  background: none !important;
+  padding: 0 !important;
+}
+#projects .fact-card a:hover{ text-decoration-color: var(--sb-ox) !important; }
+
+#projects .fact-work{
+  margin: 14px auto 16px !important;
+  max-width: 32ch;
+  font-family: 'Caveat', cursive !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  font-size: 1.45rem !important;
+  line-height: 1.2 !important;
+  text-align: center;
+  color: var(--sb-ox) !important;
+}
+#projects .editorial-project-copy{ display: block !important; }
+#projects .editorial-project-copy > h3{ margin-bottom: 0 !important; }
+
+/* =========================================================
+   SELECTED TECHNICAL DETOURS — journal strips (one per project)
+   Each row is its own strip of paper: taped photo, star label,
+   brads in the corners, a sticker for the award.
+   ========================================================= */
+#technical-detours{
+  --sb-kraft: color-mix(in srgb, var(--sb-paper-deep) 72%, var(--sb-line));
+  background-image: var(--sb-noise);
+}
+#technical-detours .ransom{ font-size: .92em; }
+#technical-detours .technical-ledger{
+  display: grid;
+  gap: 26px;
+  width: 100%;
+  margin: 28px 0 0;
+}
+
+#technical-detours .technical-ledger-entry{
+  position: relative;
+  grid-template-columns: 210px minmax(0, 1fr) 230px !important;
+  grid-template-areas: "peek main side";
+  gap: 28px !important;
+  align-items: center !important;
+  padding: 30px 34px 28px !important;
+  border: 0 !important;
+  background-color: var(--sb-paper-deep);
+  filter: var(--sb-shadow);
+  transform: rotate(var(--tilt, -.35deg));
+  transition: transform .25s ease;
+}
+#technical-detours .technical-ledger-entry:hover{ transform: rotate(0deg) translateY(-3px); }
+#technical-detours .technical-ledger-entry:nth-child(even){
+  grid-template-columns: 230px minmax(0, 1fr) 210px !important;
+  grid-template-areas: "side main peek";
+}
+#technical-detours .technical-ledger-peek{ grid-area: peek; }
+#technical-detours .technical-ledger-main{ grid-area: main; }
+#technical-detours .technical-ledger-side{ grid-area: side; }
+
+/* five paper stocks, all from the palette */
+#technical-detours .technical-ledger-entry:nth-child(1){ --tilt: -.4deg; background-color: var(--sb-kraft); }
+#technical-detours .technical-ledger-entry:nth-child(2){
+  --tilt: .35deg;
+  background-image: radial-gradient(rgba(134, 24, 42, .2) 1.4px, transparent 1.8px);
+  background-size: 16px 16px;
+}
+#technical-detours .technical-ledger-entry:nth-child(3){
+  --tilt: -.25deg;
+  background-color: var(--sb-paper);
+  background-image:
+    linear-gradient(rgba(199, 184, 166, .55) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(199, 184, 166, .55) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+#technical-detours .technical-ledger-entry:nth-child(4){
+  --tilt: .45deg;
+  background-image: repeating-linear-gradient(90deg,
+    transparent 0 18px, rgba(134, 24, 42, .16) 18px 20px, transparent 20px 24px, rgba(134, 24, 42, .08) 24px 25px);
+}
+#technical-detours .technical-ledger-entry:nth-child(5){
+  --tilt: -.3deg;
+  background-color: var(--sb-kraft);
+  background-image: repeating-linear-gradient(transparent 0 27px, rgba(23, 19, 18, .12) 27px 28px);
+}
+
+/* brads in the top corners */
+#technical-detours .technical-ledger-entry::before{
+  content: '';
+  position: absolute;
+  inset: 10px 12px auto;
+  height: 14px;
+  background:
+    radial-gradient(circle at 7px 7px, #c05a69 0 2px, var(--sb-ox) 2.5px 5.5px, transparent 6px),
+    radial-gradient(circle at calc(100% - 7px) 7px, #6b6360 0 2px, var(--sb-ink) 2.5px 5.5px, transparent 6px);
+  pointer-events: none;
+}
+
+/* the number: a cut-out tile */
+#technical-detours .technical-ledger-number{
+  position: absolute;
+  z-index: 4;
+  top: -12px;
+  left: 28px;
+  padding: 3px 8px 4px !important;
+  background: var(--sb-ink);
+  color: var(--sb-paper) !important;
+  font-family: 'IBM Plex Mono', monospace !important;
+  font-size: .8rem !important;
+  letter-spacing: .08em;
+  box-shadow: 0 2px 3px rgba(23, 19, 18, .25);
+  transform: rotate(-6deg);
+}
+#technical-detours .technical-ledger-entry:nth-child(even) .technical-ledger-number{
+  left: auto; right: 28px;
+  background: var(--sb-ox);
+  transform: rotate(5deg);
+}
+
+/* the photo: a taped print */
+#technical-detours .technical-ledger-peek{
+  position: relative;
+  margin: 0;
+  padding: 8px 8px 22px;
+  border: 0 !important;
+  background: var(--sb-paper) !important;
+  box-shadow: 0 1px 2px rgba(23, 19, 18, .2), 0 6px 12px rgba(23, 19, 18, .12);
+  transform: rotate(var(--ptilt, -2.5deg));
+}
+#technical-detours .technical-ledger-entry:nth-child(even) .technical-ledger-peek{ --ptilt: 2.5deg; }
+#technical-detours .technical-ledger-peek img{
+  height: 150px !important;
+  padding: 0 !important;
+  background: var(--sb-paper);
+}
+#technical-detours .technical-ledger-peek-contain img{ object-fit: contain !important; }
+#technical-detours .technical-ledger-peek::before{
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: -10px; left: 50%;
+  width: 84px; height: 22px; margin-left: -42px;
+  background: var(--sb-tape);
+  transform: rotate(-4deg);
+}
+#technical-detours .technical-ledger-entry:nth-child(3n+2) .technical-ledger-peek::before{ background: var(--sb-tape-cream); transform: rotate(3deg); }
+#technical-detours .technical-ledger-entry:nth-child(3n) .technical-ledger-peek::before{ background: var(--sb-tape-ink); }
+
+/* star label strip */
+#technical-detours .technical-meta{
+  display: inline-block;
+  margin: 0 0 12px !important;
+  padding: 4px 10px 5px;
+  background: var(--sb-paper);
+  color: var(--sb-ink) !important;
+  font-family: 'IBM Plex Mono', monospace !important;
+  font-size: .66rem !important;
+  letter-spacing: .1em !important;
+  text-transform: uppercase;
+  box-shadow: 0 1px 2px rgba(23, 19, 18, .2);
+  transform: rotate(-.8deg);
+}
+#technical-detours .technical-meta i{ font-style: normal; color: var(--sb-ox); margin: 0 1px; }
+#technical-detours .technical-ledger-entry:nth-child(3) .technical-meta{ background: var(--sb-paper-deep); }
+
+/* title pasted on as a strip */
+#technical-detours .technical-ledger-main h3{
+  width: fit-content;
+  max-width: 100% !important;
+  margin: 0 0 12px !important;
+  padding: .06em .28em .1em;
+  background: var(--sb-paper);
+  box-shadow: 0 1px 2px rgba(23, 19, 18, .18);
+  font-size: clamp(1.45rem, 2.2vw, 1.95rem) !important;
+  line-height: 1.12 !important;
+}
+#technical-detours .technical-ledger-entry:nth-child(3) .technical-ledger-main h3{ background: var(--sb-paper-deep); }
+#technical-detours .technical-ledger-main > p:not(.technical-meta){
+  color: var(--sb-ink) !important;
+  font-size: 1rem !important;
+}
+
+/* links as ticket stubs */
+#technical-detours .technical-links a{
+  display: inline-block;
+  margin: 4px 8px 0 0;
+  padding: 5px 10px;
+  border: 1px dashed var(--sb-ox) !important;
+  background: rgba(134, 24, 42, .06);
+  color: var(--sb-ox) !important;
+  text-decoration: none !important;
+  transform: rotate(-.6deg);
+}
+#technical-detours .technical-links a:hover{ background: var(--sb-ox); color: var(--sb-paper) !important; }
+
+/* side note: a handwritten scrap, award as a round sticker */
+#technical-detours .technical-ledger-side{
+  position: relative;
+  padding: 14px 16px 16px !important;
+  border: 0 !important;
+  background: var(--sb-paper);
+  box-shadow: 0 1px 2px rgba(23, 19, 18, .18), 0 5px 10px rgba(23, 19, 18, .08);
+  transform: rotate(var(--stilt, 1.4deg));
+}
+#technical-detours .technical-ledger-entry:nth-child(even) .technical-ledger-side{ --stilt: -1.6deg; }
+#technical-detours .technical-ledger-entry:nth-child(3) .technical-ledger-side{ background: var(--sb-paper-deep); }
+#technical-detours .technical-ledger-side > span{
+  font-family: 'Caveat', cursive !important;
+  font-size: 1.2rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--sb-ox) !important;
+  margin-bottom: 4px !important;
+}
+#technical-detours .technical-ledger-side p,
+#technical-detours .technical-ledger-side em{
+  font-family: 'Caveat', cursive !important;
+  font-style: normal !important;
+  font-size: 1.2rem !important;
+  line-height: 1.2 !important;
+  color: var(--sb-ink) !important;
+}
+#technical-detours .technical-ledger-side strong{
+  display: inline-block !important;
+  margin: 10px 0 6px !important;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--sb-ox);
+  color: var(--sb-paper) !important;
+  font-family: 'Newsreader', Georgia, serif !important;
+  font-size: .82rem !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  letter-spacing: .02em;
+  box-shadow: inset 0 0 0 2px var(--sb-ox), inset 0 0 0 3px rgba(243, 235, 221, .7), 0 2px 4px rgba(23, 19, 18, .25);
+  transform: rotate(-3deg);
+}
+
+@media (max-width: 900px){
+  #technical-detours .technical-ledger-entry,
+  #technical-detours .technical-ledger-entry:nth-child(even){
+    grid-template-columns: 1fr !important;
+    grid-template-areas: "peek" "main" "side";
+    transform: none;
+  }
+  #technical-detours .technical-ledger-peek{ max-width: 280px; }
+  #technical-detours .technical-ledger-side{ max-width: 340px; }
+}
+
+/* =========================================================
+   Scandal cut-outs sprinkled between the strips
+   (buttons open the existing scandal dialog)
+   ========================================================= */
+.td-cutout{
+  position: relative;
+  z-index: 5;
+  display: flex;
+  pointer-events: none;
+}
+#technical-detours .td-cutout{ margin: -42px 0; }
+.td-cutout-trigger{
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: var(--x, 30%);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: rotate(var(--r, -2deg));
+  transition: transform .25s ease;
+}
+.td-cutout-trigger:hover,
+.td-cutout-trigger:focus-visible{ transform: rotate(0deg) scale(1.04); }
+.td-cutout-trigger:focus-visible{ outline: 2px solid var(--sb-ox); outline-offset: 6px; }
+
+.td-cutout-tag{
+  position: absolute;
+  z-index: 3;
+  top: -12px;
+  left: -10px;
+  padding: 3px 8px 4px;
+  background: var(--sb-ox);
+  color: var(--sb-paper);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: .58rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 3px rgba(23, 19, 18, .25);
+  transform: rotate(-8deg);
+}
+.td-cutout-note{
+  max-width: 15ch;
+  font-family: 'Caveat', cursive;
+  font-weight: 700;
+  font-size: 1.4rem;
+  line-height: 1.1;
+  color: var(--sb-ox);
+  transform: rotate(-3deg);
+}
+
+/* taped photo print */
+.td-photo{
+  position: relative;
+  display: block;
+  width: 124px;
+  padding: 6px 6px 20px;
+  background: var(--sb-paper);
+  box-shadow: 0 1px 2px rgba(23, 19, 18, .22), 0 8px 14px rgba(23, 19, 18, .16);
+}
+.td-photo img{
+  display: block;
+  width: 100%;
+  height: 156px;
+  object-fit: cover;
+  object-position: center 25%;
+}
+.td-photo::before{
+  content: '';
+  position: absolute;
+  top: -9px; left: 50%;
+  width: 66px; height: 20px; margin-left: -33px;
+  background: var(--sb-tape-cream);
+  transform: rotate(4deg);
+}
+
+/* breaking-news clip */
+.td-news{
+  display: block;
+  width: 236px;
+  padding: 5px;
+  background: var(--sb-ink);
+  box-shadow: 0 2px 3px rgba(23, 19, 18, .25), 0 10px 18px rgba(23, 19, 18, .18);
+}
+.td-news-bar{
+  display: block;
+  padding: 4px 8px 3px;
+  background: var(--sb-ox);
+  color: var(--sb-paper);
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 700;
+  font-size: .72rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.td-news-bar b{ color: #ffd9de; animation: td-blink 1.2s steps(2, start) infinite; }
+@keyframes td-blink{ to{ visibility: hidden; } }
+.td-news video{
+  display: block;
+  width: 100%;
+  height: 128px;
+  object-fit: cover;
+  object-position: center 40%;
+}
+.td-news-chyron{
+  display: block;
+  padding: 5px 8px 6px;
+  background: var(--sb-paper);
+  color: var(--sb-ink);
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 600;
+  font-size: .8rem;
+  line-height: 1.2;
+}
+
+/* placements */
+.td-cutout-breaking .td-cutout-trigger{ --x: 36%; --r: -2.5deg; }
+.td-cutout-crabs .td-cutout-trigger{ --x: 28%; --r: 3deg; }
+.td-cutout-crabs .td-photo::before{ background: var(--sb-tape); transform: rotate(-5deg); }
+
+/* peeking: tucked behind the next strip so only the top shows */
+#technical-detours .td-cutout-peek{
+  z-index: 3;
+  margin: -30px 0 -118px;
+}
+#technical-detours .td-cutout-peek + .technical-ledger-entry{ z-index: 4; }
+.td-cutout-peek .td-cutout-trigger{ --x: 56%; --r: 4deg; align-items: flex-start; }
+.td-cutout-peek .td-cutout-note{ margin-top: 6px; }
+.td-cutout-peek .td-photo::before{ display: none; }
+
+/* butterfly beside the archive heading */
+#projects .earlier-investigations > header{ position: relative; }
+.td-cutout-butterfly{
+  position: absolute;
+  right: 4%;
+  top: -18px;
+}
+.td-cutout-butterfly .td-cutout-trigger{ --x: 0; --r: 3deg; flex-direction: row-reverse; }
+.td-cutout-butterfly .td-photo{ width: 170px; }
+.td-cutout-butterfly .td-photo img{ height: 120px; object-position: center 45%; }
+.td-cutout-butterfly .td-cutout-tag{ left: auto; right: -10px; transform: rotate(8deg); }
+.td-cutout-butterfly .td-cutout-note{ text-align: right; }
+
+@media (prefers-reduced-motion: reduce){
+  .td-news-bar b{ animation: none; }
+  .td-cutout-trigger{ transition: none; }
+}
+@media (max-width: 900px){
+  #technical-detours .td-cutout,
+  #technical-detours .td-cutout-peek{ margin: 0; z-index: 5; }
+  .td-cutout-trigger{ --x: 6% !important; }
+  .td-cutout-butterfly{ position: relative; right: auto; top: auto; margin-top: 14px; }
+  .td-cutout-butterfly .td-cutout-trigger{ flex-direction: row; }
+}
+.td-cutout-trigger .td-cutout-note{
+  font-family: 'Caveat', cursive !important;
+  font-weight: 700 !important;
+  font-size: 1.5rem !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+.td-cutout-trigger .td-cutout-tag{ font-family: 'IBM Plex Mono', monospace !important; }
+.td-cutout-trigger .td-news-bar,
+.td-cutout-trigger .td-news-chyron{ font-family: 'Newsreader', Georgia, serif !important; }
+#technical-detours .td-cutout-peek{ margin: -40px 0 -78px; }
+.td-cutout-crabs .td-cutout-trigger{ --x: 52%; }
+
+/* =========================================================
+   RESTRAINT PASS — two fonts (Newsreader + Caveat),
+   four colors (ink, paper, kraft, oxblood), fewer props.
+   ========================================================= */
+
+/* small labels: serif small caps in oxblood, no tape strip */
+.project-page .brief-heading > p,
+.project-page .project-topline > p,
+#projects .project-kicker,
+#technical-detours .technical-meta{
+  display: block !important;
+  width: auto !important;
+  margin: 0 0 10px !important;
+  padding: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  font-family: 'Newsreader', Georgia, serif !important;
+  font-weight: 600 !important;
+  font-size: .78rem !important;
+  letter-spacing: .1em !important;
+  text-transform: uppercase !important;
+  color: var(--sb-ox) !important;
+}
+#technical-detours .technical-meta i{ display: none; }
+#technical-detours .technical-meta{ word-spacing: .2em; }
+
+/* links: plain underlined serif italic, no ticket stubs */
+#projects .project-actions a,
+#projects .archive-actions a,
+#technical-detours .technical-links a{
+  display: inline-block;
+  margin: 4px 14px 0 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(134, 24, 42, .45) !important;
+  background: none !important;
+  transform: none !important;
+  font-family: 'Newsreader', Georgia, serif !important;
+  font-style: italic !important;
+  font-size: .98rem !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--sb-ox) !important;
+}
+#projects .project-actions a:hover,
+#projects .archive-actions a:hover,
+#technical-detours .technical-links a:hover{ background: none !important; color: var(--sb-ink) !important; border-color: var(--sb-ink) !important; }
+
+/* paper: plain stocks only, no grid / polka / stripes / ruled lines */
+#projects .current-dispatches .editorial-project:nth-child(2),
+#projects .earlier-grid article{
+  background-image: none !important;
+}
+#projects .earlier-grid article{ padding-left: 26px !important; }
+#technical-detours .technical-ledger-entry{ background-image: none !important; }
+#technical-detours .technical-ledger-entry:nth-child(odd){ background-color: var(--sb-paper-deep) !important; }
+#technical-detours .technical-ledger-entry:nth-child(even){ background-color: var(--sb-kraft) !important; }
+.project-page .chapter-split article + article{ background-image: none !important; background-color: var(--sb-paper) !important; }
+.project-page .glance-table{
+  background:
+    repeating-linear-gradient(transparent 0 31px, rgba(199, 184, 166, .45) 31px 32px),
+    var(--sb-paper) !important;
+  padding-left: 26px !important;
+}
+
+/* fewer props: no brads, no number tiles */
+#technical-detours .technical-ledger-entry::before{ display: none; }
+#technical-detours .technical-ledger-number{ display: none !important; }
+
+/* awards: handwritten in oxblood instead of a pill sticker */
+#technical-detours .technical-ledger-side strong{
+  display: block !important;
+  margin: 6px 0 4px !important;
+  padding: 0 !important;
+  border-radius: 0;
+  background: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  font-family: 'Caveat', cursive !important;
+  font-size: 1.35rem !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+  color: var(--sb-ox) !important;
+}
+#technical-detours .technical-ledger-side{ background: var(--sb-paper) !important; }
+
+/* title strips and side notes on one paper */
+#technical-detours .technical-ledger-main h3,
+#technical-detours .technical-ledger-entry:nth-child(3) .technical-ledger-main h3{ background: var(--sb-paper) !important; }
+
+/* project pages: methods line as plain italic */
+.project-page .method-line{
+  display: block;
+  padding: 0;
+  background: none;
+  color: var(--sb-ink) !important;
+  font-style: italic;
+  line-height: 1.6 !important;
+}
+.project-page .chapter-split header span{
+  border: 0; width: auto; height: auto;
+  font-family: 'Caveat', cursive; font-size: 1.6rem; transform: none;
+}
+
+/* breaking-news clip: ink + oxblood only */
+.td-news-bar b{ color: var(--sb-paper); }
+
+/* breaking-news clip now sits beside the section heading */
+#technical-detours .technical-detours-heading{ position: relative; }
+#technical-detours .td-cutout-breaking{
+  position: absolute;
+  right: 3%;
+  top: -86px;
+  margin: 0;
+}
+.td-cutout-breaking .td-cutout-trigger{ --x: 0; --r: 2.5deg; flex-direction: row-reverse; }
+.td-cutout-breaking .td-cutout-note{ text-align: right; }
+.td-cutout-breaking .td-news{ width: 210px; }
+.td-cutout-breaking .td-news video{ height: 112px; }
+@media (max-width: 900px){
+  #technical-detours .td-cutout-breaking{ position: relative; right: auto; top: auto; margin-top: 16px; }
+  .td-cutout-breaking .td-cutout-trigger{ flex-direction: row; }
+  .td-cutout-breaking .td-cutout-note{ text-align: left; }
+}
+#technical-detours .td-cutout-breaking{ top: -34px; }
+#technical-detours .technical-ledger{ margin-top: 64px; }
+
+/* =========================================================
+   EDUCATION — same paper language, kept simple
+   ========================================================= */
+#academic{ background-image: var(--sb-noise); }
+#academic .ransom{ font-size: .92em; }
+
+/* the "finally compiles" photo under the heading */
+#academic .td-cutout-edu{ margin-top: 34px; }
+#academic .td-cutout-edu .td-cutout-trigger{ --x: 6px; --r: -3deg; align-items: center; }
+#academic .td-cutout-edu .td-photo{ width: 150px; }
+#academic .td-cutout-edu .td-photo img{ height: 190px; }
+
+/* entries: plain paper cards in a 2×2 grid */
+#academic .education-column{
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px 28px;
+  border: 0 !important;
+}
+#academic .education-note{
+  position: relative;
+  margin: 0 !important;
+  padding: 22px 22px 20px !important;
+  border: 0 !important;
+  background: var(--sb-paper-deep);
+  filter: var(--sb-shadow);
+  transform: rotate(var(--tilt, -.5deg));
+}
+#academic .education-note:nth-child(2){ --tilt: .6deg; background: var(--sb-kraft, color-mix(in srgb, var(--sb-paper-deep) 72%, var(--sb-line))); }
+#academic .education-note:nth-child(3){ --tilt: .4deg; background: color-mix(in srgb, var(--sb-paper-deep) 72%, var(--sb-line)); }
+#academic .education-note:nth-child(4){ --tilt: -.6deg; }
+#academic .education-note::after{
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -12px;
+  height: 13px;
+  background: inherit;
+  -webkit-mask: var(--sb-torn-2) center / 100% 100% no-repeat;
+          mask: var(--sb-torn-2) center / 100% 100% no-repeat;
+}
+
+#academic .education-institution{
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 12px !important;
+  padding: .06em .3em .1em;
+  background: var(--sb-paper);
+  box-shadow: 0 1px 2px rgba(23, 19, 18, .18);
+  font-family: 'Newsreader', Georgia, serif !important;
+  font-size: 1.25rem !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+}
+#academic .education-institution a{
+  color: var(--sb-ink) !important;
+  text-decoration: none !important;
+  border: 0 !important;
+}
+#academic .education-institution a:hover{ text-decoration: underline !important; }
+#academic .degree{
+  margin: 0 0 6px !important;
+  font-family: 'Newsreader', Georgia, serif !important;
+  font-weight: 600 !important;
+  font-size: 1.02rem !important;
+  color: var(--sb-ink) !important;
+}
+#academic .school-line{
+  margin: 0 0 10px !important;
+  font-family: 'Newsreader', Georgia, serif !important;
+  font-weight: 600 !important;
+  font-size: .76rem !important;
+  letter-spacing: .1em !important;
+  text-transform: uppercase !important;
+  color: var(--sb-ox) !important;
+}
+#academic .school-line a{ color: inherit !important; }
+#academic .education-note > p:last-child{
+  margin: 0 !important;
+  font-family: 'Newsreader', Georgia, serif !important;
+  font-size: .98rem !important;
+  line-height: 1.5 !important;
+  color: var(--sb-ink) !important;
+}
+#academic .education-note a.entity-link{ text-decoration-color: rgba(134, 24, 42, .4); }
+
+@media (max-width: 900px){
+  #academic .education-column{ grid-template-columns: 1fr; }
+}
+
+/* campus photos pasted onto the education cards
+   (CC0 photos from Wikimedia Commons; credits in each img title) */
+#academic .education-note{ padding-right: 22px !important; }
+#academic .edu-cutout{
+  position: absolute;
+  z-index: 2;
+  top: -16px;
+  right: -12px;
+  width: 128px;
+  margin: 0;
+  padding: 5px 5px 14px;
+  background: var(--sb-paper);
+  box-shadow: 0 1px 2px rgba(23, 19, 18, .22), 0 6px 12px rgba(23, 19, 18, .14);
+  transform: rotate(var(--ctilt, 5deg));
+}
+#academic .edu-cutout img{
+  display: block;
+  width: 100%;
+  height: 92px;
+  object-fit: cover;
+  filter: saturate(.7) sepia(.18) contrast(1.02);
+}
+#academic .edu-cutout::before{
+  content: '';
+  position: absolute;
+  top: -8px; left: 50%;
+  width: 58px; height: 18px; margin-left: -29px;
+  background: var(--sb-tape);
+  transform: rotate(-6deg);
+}
+#academic .education-note:nth-child(2) .edu-cutout{ --ctilt: -4deg; }
+#academic .education-note:nth-child(3) .edu-cutout{ --ctilt: 3deg; width: 104px; }
+#academic .education-note:nth-child(3) .edu-cutout img{ height: 120px; object-position: center 35%; }
+#academic .education-note .education-institution,
+#academic .education-note .degree{ max-width: calc(100% - 118px) !important; }
+
+/* =========================================================
+   RESEARCH ROOMS — paper cards on the timeline, kept quiet
+   ========================================================= */
+#rooms{ background-image: var(--sb-noise); }
+#rooms .ransom{ font-size: .92em; }
+
+/* years: handwritten */
+#rooms .timeline-year span{
+  font-family: 'Caveat', cursive !important;
+  font-size: 1.7rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  color: var(--sb-ox) !important;
+}
+
+/* each room: a paper card with a torn edge */
+#rooms .room-entry{
+  position: relative;
+  margin: 6px 0 30px !important;
+  padding: 22px 24px 20px !important;
+  border: 0 !important;
+  background: var(--sb-paper-deep);
+  filter: var(--sb-shadow);
+  transform: rotate(var(--tilt, -.35deg));
+}
+#rooms .room-entry::after{
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -12px;
+  height: 13px;
+  background: inherit;
+  -webkit-mask: var(--sb-torn-1) center / 100% 100% no-repeat;
+          mask: var(--sb-torn-1) center / 100% 100% no-repeat;
+}
+#rooms .room-entry:nth-of-type(even){ --tilt: .35deg; }
+#rooms .room-compact,
+#rooms .room-branch{
+  background: color-mix(in srgb, var(--sb-paper-deep) 72%, var(--sb-line));
+}
+#rooms .room-current{ background: var(--sb-paper); }
+#rooms .room-current::before{
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: -11px; left: 50%;
+  width: 96px; height: 22px; margin-left: -48px;
+  background: var(--sb-tape);
+  transform: rotate(-2deg);
+}
+
+#rooms .room-date{
+  font-family: 'Newsreader', Georgia, serif !important;
+  font-weight: 600 !important;
+  font-size: .74rem !important;
+  letter-spacing: .1em !important;
+  text-transform: uppercase !important;
+  color: var(--sb-ox) !important;
+}
+#rooms .room-entry h3 a{ color: var(--sb-ink) !important; }
+#rooms .room-entry > p:not(.room-date):not(.room-role),
+#rooms .room-main > p:not(.room-date):not(.room-role){ color: var(--sb-ink) !important; }
+#rooms .room-side{ border-left-color: rgba(23, 19, 18, .25) !important; }
+
+/* field notes: small taped handwritten scraps */
+#rooms .room-field-note{
+  position: relative;
+  margin-top: 16px !important;
+  padding: 12px 14px 10px !important;
+  border: 0 !important;
+  background: var(--sb-paper);
+  box-shadow: 0 1px 2px rgba(23, 19, 18, .18), 0 4px 8px rgba(23, 19, 18, .08);
+  transform: rotate(1.6deg);
+}
+#rooms .room-field-note::before{
+  content: '';
+  position: absolute;
+  top: -8px; left: 18px;
+  width: 54px; height: 16px;
+  background: var(--sb-tape);
+  transform: rotate(-5deg);
+}
+#rooms .room-field-note span{
+  font-family: 'Caveat', cursive !important;
+  font-size: 1.1rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--sb-ox) !important;
+}
+#rooms .room-field-note p{
+  font-family: 'Caveat', cursive !important;
+  font-style: normal !important;
+  font-size: 1.25rem !important;
+  line-height: 1.15 !important;
+  color: var(--sb-ink) !important;
+}
+
+/* 2022 award: a little pasted clipping */
+#rooms .award-clipping{
+  position: relative;
+  display: inline-block;
+  padding: 14px 18px 12px !important;
+  border: 0 !important;
+  background: var(--sb-paper);
+  box-shadow: 0 1px 2px rgba(23, 19, 18, .18), 0 6px 12px rgba(23, 19, 18, .1);
+  transform: rotate(-1.2deg);
+}
+#rooms .award-clipping::before{
+  content: '';
+  position: absolute;
+  top: -9px; left: 50%;
+  width: 70px; height: 18px; margin-left: -35px;
+  background: var(--sb-tape);
+  transform: rotate(3deg);
+}
+#rooms .award-clipping p{
+  border: 0 !important;
+  padding-left: 0 !important;
+  font-family: 'Caveat', cursive !important;
+  font-style: normal !important;
+  font-size: 1.25rem !important;
+  color: var(--sb-ox) !important;
+}
+
+/* Doha / Pittsburgh → Hong Kong: a luggage-tag strip */
+#rooms .timeline-transition{
+  margin: 4px 0 30px !important;
+  border: 0 !important;
+}
+#rooms .transition-copy{
+  display: inline-block;
+  padding: 12px 18px !important;
+  border: 1px dashed rgba(134, 24, 42, .5) !important;
+  background: var(--sb-paper);
+  transform: rotate(-.8deg);
+}
+#rooms .transition-copy p{
+  font-family: 'Caveat', cursive !important;
+  font-style: normal !important;
+  font-size: 1.2rem !important;
+  color: var(--sb-ox) !important;
+}
+
+/* scandal column: photos taped on, slight tilt */
+#rooms .scandal-desk{ border-left-color: rgba(134, 24, 42, .35) !important; }
+#rooms .scandal-poster figure{
+  position: relative;
+  transform: rotate(var(--ptilt, -1.5deg));
+}
+#rooms .scandal-poster:nth-child(even) figure{ --ptilt: 1.5deg; }
+#rooms .scandal-poster figure::before{
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: -9px; left: 50%;
+  width: 70px; height: 18px; margin-left: -35px;
+  background: var(--sb-tape);
+  transform: rotate(-4deg);
+}
+#rooms .timeline-year span{
+  position: relative;
+  z-index: 2;
+  padding: 0 6px;
+  background: var(--sb-paper);
+  transform: rotate(-4deg);
+  display: inline-block;
+}
+
+/* =========================================================
+   Front-page section headings: newspaper style (matches the
+   front page banner) instead of ransom letters
+   ========================================================= */
+body #projects .investigations-heading h2,
+body #projects .earlier-investigations > header h3,
+body #technical-detours-title,
+body #training-title,
+body #rooms-title{
+  margin: 0 !important;
+  padding: 10px 0 8px !important;
+  border-top: 3px double var(--sb-ink);
+  font-family: 'Newsreader', Georgia, serif !important;
+  font-weight: 600 !important;
+  font-size: clamp(2.1rem, 4vw, 3.2rem) !important;
+  line-height: 1.04 !important;
+  letter-spacing: -.015em !important;
+  color: var(--sb-ink) !important;
+}
+body #projects .earlier-investigations > header h3{ font-size: clamp(1.7rem, 3vw, 2.5rem) !important; }
+
+/* =========================================================
+   INVESTIGATIONS — straight newspaper grid, no paper cards.
+   Personality stays in the tape, handwriting and fact tables.
+   ========================================================= */
+#projects{ background-image: none; }
+#projects .editorial-project,
+#projects .earlier-grid article{
+  background: none !important;
+  background-image: none !important;
+  filter: none !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+#projects .editorial-project::after,
+#projects .earlier-grid article::after{ display: none !important; }
+#projects .editorial-project:hover,
+#projects .earlier-grid article:hover{ transform: none !important; filter: none !important; }
+
+/* lead story: full width, rule underneath */
+#projects .editorial-project-lead{
+  padding: 28px 0 36px !important;
+  margin-bottom: 0 !important;
+  border-bottom: 1px solid var(--sb-ink) !important;
+}
+
+/* two dispatches: columns with a hairline rule between */
+#projects .current-dispatches{ gap: 0 !important; }
+#projects .current-dispatches .editorial-project{ padding: 30px 32px 34px 0 !important; }
+#projects .current-dispatches .editorial-project + .editorial-project{
+  padding: 30px 0 34px 32px !important;
+  border-left: 1px solid var(--sb-line) !important;
+}
+
+/* archive: three columns with hairline rules */
+#projects .earlier-grid{ gap: 0 !important; border-top: 1px solid var(--sb-ink) !important; }
+#projects .earlier-grid article{ padding: 26px 26px 30px !important; }
+#projects .earlier-grid article:first-child{ padding-left: 0 !important; }
+#projects .earlier-grid article:last-child{ padding-right: 0 !important; }
+#projects .earlier-grid article + article{ border-left: 1px solid var(--sb-line) !important; }
+
+/* titles: plain serif, no pasted strip */
+#projects .editorial-project h3,
+#projects .earlier-grid h4{
+  display: block !important;
+  padding: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* photos: straight, thin white border, tape stays */
+#projects .project-photo img{
+  transform: none !important;
+  padding: 6px !important;
+  box-shadow: 0 1px 3px rgba(23, 19, 18, .16) !important;
+}
+#projects .project-photo::before{ transform: rotate(-2deg) !important; }
+body #projects .earlier-investigations > header h3{ border-top: 0 !important; padding-top: 0 !important; }
+.td-cutout-butterfly .td-cutout-note{ background: var(--sb-paper); padding: 2px 6px; }
+
+/* =========================================================
+   FLATTEN — Technical Detours, Education, Research Rooms:
+   straight newspaper grid, hairline rules, white space.
+   Kept: tape on photos, handwriting, Breaking News clip.
+   ========================================================= */
+#technical-detours,
+#academic,
+#rooms{ background-image: none; }
+
+/* ---- Technical Detours ---- */
+#technical-detours .technical-ledger{ gap: 0; border-top: 1px solid var(--sb-ink); }
+#technical-detours .technical-ledger-entry,
+#technical-detours .technical-ledger-entry:nth-child(even){
+  grid-template-columns: 190px minmax(0, 1fr) 230px !important;
+  grid-template-areas: "peek main side";
+  align-items: start !important;
+  padding: 30px 0 32px !important;
+  background: none !important;
+  background-color: transparent !important;
+  filter: none !important;
+  transform: none !important;
+  border-bottom: 1px solid var(--sb-line) !important;
+}
+#technical-detours .technical-ledger-entry:hover{ transform: none !important; }
+#technical-detours .technical-ledger-peek,
+#technical-detours .technical-ledger-entry:nth-child(even) .technical-ledger-peek{
+  transform: none !important;
+  padding: 6px !important;
+  box-shadow: 0 1px 3px rgba(23, 19, 18, .16) !important;
+}
+#technical-detours .technical-ledger-peek img{ height: 130px !important; }
+#technical-detours .technical-ledger-peek::before{ transform: rotate(-2deg) !important; }
+#technical-detours .technical-ledger-main h3{
+  padding: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+#technical-detours .technical-ledger-side,
+#technical-detours .technical-ledger-entry:nth-child(even) .technical-ledger-side{
+  padding: 2px 0 2px 22px !important;
+  background: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  border-left: 1px solid var(--sb-line) !important;
+}
+
+/* ---- Education ---- */
+#academic .education-column{ gap: 0 !important; border-top: 1px solid var(--sb-ink) !important; }
+#academic .education-note{
+  padding: 24px 26px 26px 0 !important;
+  background: none !important;
+  filter: none !important;
+  transform: none !important;
+  border-bottom: 1px solid var(--sb-line) !important;
+}
+#academic .education-note:nth-child(even){
+  padding: 24px 0 26px 26px !important;
+  border-left: 1px solid var(--sb-line) !important;
+}
+#academic .education-note::after{ display: none !important; }
+#academic .education-institution{
+  padding: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+#academic .edu-cutout{
+  top: 22px;
+  right: 0;
+  transform: none !important;
+  box-shadow: 0 1px 3px rgba(23, 19, 18, .16);
+  padding: 4px;
+}
+#academic .education-note:nth-child(odd) .edu-cutout{ right: 26px; }
+#academic .edu-cutout::before{ transform: rotate(-2deg); }
+#academic .education-note .education-institution,
+#academic .education-note .degree{ max-width: calc(100% - 150px) !important; }
+#academic .td-cutout-edu .td-cutout-trigger{ --r: 0deg; }
+
+/* ---- Research Rooms (scandal column removed) ---- */
+#rooms .rooms-spread{ grid-template-columns: minmax(0, 1fr) !important; }
+#rooms .room-entry,
+#rooms .room-compact,
+#rooms .room-branch,
+#rooms .room-current{
+  margin: 0 !important;
+  padding: 24px 0 26px !important;
+  background: none !important;
+  filter: none !important;
+  transform: none !important;
+  border-bottom: 1px solid var(--sb-line) !important;
+}
+#rooms .room-entry::after,
+#rooms .room-current::before{ display: none !important; }
+#rooms .room-field-note{
+  padding: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+#rooms .room-field-note::before{ display: none !important; }
+#rooms .award-clipping,
+#rooms .transition-copy{
+  padding: 4px 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  transform: none !important;
+}
+#rooms .award-clipping::before{ display: none !important; }
+#rooms .timeline-transition{ margin: 10px 0 !important; padding-bottom: 14px; border-bottom: 1px solid var(--sb-line) !important; }
+#rooms .timeline-year span{ transform: none; }
+
+@media (max-width: 900px){
+  #technical-detours .technical-ledger-entry,
+  #technical-detours .technical-ledger-entry:nth-child(even){
+    grid-template-columns: 1fr !important;
+    grid-template-areas: "peek" "main" "side";
+  }
+  #technical-detours .technical-ledger-side{ border-left: 0 !important; padding-left: 0 !important; }
+  #academic .education-note,
+  #academic .education-note:nth-child(even){ padding: 24px 0 !important; border-left: 0 !important; }
+  #academic .education-note:nth-child(odd) .edu-cutout{ right: 0; }
+}
+#technical-detours .technical-ledger-entry:nth-child(odd),
+#technical-detours .technical-ledger-entry:nth-child(even){ background-color: transparent !important; }
+#technical-detours .technical-ledger-entry:nth-child(3) .technical-ledger-main h3{ background: none !important; }
+#rooms .timeline-year span{ background: var(--bg-soft, var(--sb-paper-deep)); }
+#rooms .timeline-year span{ background: color-mix(in srgb, var(--paper-deep) 48%, var(--paper)); }
+
+/* =========================================================
+   COLOR DIET — ink, paper, one soft grey.
+   Oxblood is reserved for page numbers + the Breaking News bar.
+   Handwriting reads like a black pen note.
+   ========================================================= */
+:root{ --sb-pen: #2B2523; --sb-grey: #6C625D; }
+
+/* handwriting: black pen, slightly calmer */
+#projects .fact-work,
+#projects .fact-card dd em,
+#projects .project-photo figcaption,
+.td-cutout-trigger .td-cutout-note,
+#technical-detours .technical-ledger-side > span,
+#technical-detours .technical-ledger-side p,
+#technical-detours .technical-ledger-side em,
+#technical-detours .technical-ledger-side strong,
+#rooms .timeline-year span,
+#rooms .room-field-note span,
+#rooms .room-field-note p,
+#rooms .award-clipping p,
+#rooms .transition-copy p,
+.project-page .project-hero-photo figcaption,
+.project-page .research-figure figcaption,
+.project-page .contribution-list article > span,
+.project-page .three-minute-copy p,
+.project-page .review-receipts,
+.project-page .chapter-takeaway,
+.project-page .chapter-split header span{
+  color: var(--sb-pen) !important;
+}
+#projects .fact-work{ font-size: 1.32rem !important; font-weight: 600 !important; }
+#technical-detours .technical-ledger-side strong{ font-size: 1.25rem !important; }
+.td-cutout-trigger .td-cutout-note{ font-size: 1.35rem !important; }
+
+/* small labels: soft grey small caps */
+#projects .fact-card dt,
+#projects .project-kicker,
+#projects .archive-meta .project-kicker,
+#technical-detours .technical-meta,
+#rooms .room-date,
+#rooms .recognitions-label,
+#academic .school-line,
+.project-page .brief-heading > p,
+.project-page .project-topline > p,
+.project-page .glance-table dt,
+.project-page .project-hero .project-status{
+  color: var(--sb-grey) !important;
+}
+.project-page .project-hero .project-status a{ color: var(--sb-grey) !important; text-decoration-color: rgba(108, 98, 93, .4) !important; }
+
+/* lists of awards: ink, not red */
+#rooms .room-awards span,
+#rooms .room-awards a,
+#rooms .award-clipping strong{ color: var(--sb-ink) !important; }
+
+/* links: ink text, light underline */
+#projects .project-actions a,
+#projects .archive-actions a,
+#technical-detours .technical-links a{
+  color: var(--sb-ink) !important;
+  border-bottom-color: rgba(23, 19, 18, .35) !important;
+}
+#projects .fact-card a,
+#academic .school-line a,
+#academic .education-note a.entity-link,
+#rooms a.entity-link{
+  text-decoration-color: rgba(23, 19, 18, .3) !important;
+}
+#rooms .room-links a,
+#rooms .room-files a{ color: var(--sb-ink) !important; }
+#rooms .room-files span{ color: var(--sb-grey) !important; }
+/* timeline in ink */
+#rooms .rooms-timeline::before{ background: var(--sb-ink) !important; opacity: .55; }
+#rooms .timeline-milestone::before,
+#rooms .room-entry::before,
+#rooms .room-current::before,
+#rooms .timeline-transition::before{
+  display: block !important;
+  background: var(--sb-ink) !important;
+  border-color: var(--sb-ink) !important;
+  box-shadow: none !important;
+}
+#rooms .room-branch::before,
+#rooms .room-compact::before{ background: var(--sb-paper) !important; border: 1.5px solid var(--sb-ink) !important; }
+
+/* masthead name in the newspaper blackletter */
+.site-header .logo{
+  font-family: 'UnifrakturMaguntia', 'Old English Text MT', serif !important;
+  font-weight: 400 !important;
+  font-size: 1.85rem !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  line-height: 1 !important;
+}

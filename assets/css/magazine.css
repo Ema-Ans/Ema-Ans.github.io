@@ -1,0 +1,161 @@
+/* =========================================================
+   Magazine pass — every section below the front page reads
+   like a section front of The Eman Times: one width, one
+   paper, black rules, tighter rhythm.
+   Loaded last on index.html.
+   ========================================================= */
+
+/* ---------- One page: same width, same paper, tighter rhythm ---------- */
+main > section:not(.fp){
+  padding: 26px 0 52px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: var(--paper) !important;
+  background-image: none !important;
+}
+main > section:not(.fp) > .container{
+  width: min(1360px, calc(100% - 80px)) !important;
+  max-width: none !important;
+  margin-inline: auto !important;
+}
+
+/* ---------- Section-front bar (running head) ---------- */
+.mag-bar{
+  display: grid !important;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 18px !important;
+  padding: 7px 0 6px;
+  border-top: 4px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: .74rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.mag-bar-flag{
+  font-family: 'UnifrakturMaguntia', 'Old English Text MT', serif;
+  font-size: 1.1rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.mag-bar-name{ font-weight: 600; }
+.mag-bar-page{
+  justify-self: end;
+  font-weight: 600;
+  color: var(--oxblood);
+}
+
+/* ---------- Section headings: one newspaper style ---------- */
+main > section:not(.fp) h2[id$="-title"]{
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font-family: 'Newsreader', Georgia, serif !important;
+  font-weight: 600 !important;
+  font-size: clamp(2.1rem, 3.8vw, 3.1rem) !important;
+  line-height: 1.04 !important;
+  letter-spacing: -.015em !important;
+  color: var(--ink) !important;
+}
+/* the bar replaces the little eyebrow labels above section headings */
+main > section:not(.fp) .section-label:has(+ h2[id$="-title"]){ display: none !important; }
+
+/* heading blocks: a single black rule underneath, less air */
+main > section:not(.fp) .issue-heading,
+main > section:not(.fp) .education-only-layout > header,
+main > section:not(.fp) .margins-header{
+  margin-bottom: 22px !important;
+  padding-bottom: 14px !important;
+}
+main > section:not(.fp) .issue-heading{
+  border-bottom: 1px solid var(--ink) !important;
+  border-top: 0 !important;
+}
+main > section:not(.fp) .issue-heading::before,
+main > section:not(.fp) .issue-heading::after{ display: none !important; }
+
+/* ---------- Black rules instead of grey hairlines ---------- */
+#projects .editorial-project-lead{ border-bottom-color: var(--ink) !important; padding-top: 8px !important; }
+#projects .editorial-project-lead .editorial-project-copy{ align-self: start !important; }
+#projects .current-dispatches .editorial-project + .editorial-project,
+#projects .earlier-grid article + article{ border-left-color: var(--ink) !important; }
+#projects .earlier-investigations{ margin-top: 8px !important; padding-top: 0 !important; border-top: 0 !important; }
+#projects .earlier-investigations > header{
+  margin-bottom: 0 !important;
+  padding: 18px 0 14px !important;
+  border-top: 4px solid var(--ink) !important;
+  border-bottom: 1px solid var(--ink) !important;
+}
+#projects .earlier-grid{ border-top: 0 !important; }
+
+#technical-detours .technical-ledger{ margin-top: 0 !important; border-top: 0 !important; }
+#technical-detours .technical-ledger-entry,
+#technical-detours .technical-ledger-entry:nth-child(even){
+  padding: 24px 0 26px !important;
+  border-bottom-color: var(--ink) !important;
+}
+#technical-detours .technical-ledger-entry:last-child{ border-bottom: 0 !important; }
+#technical-detours .technical-ledger-side,
+#technical-detours .technical-ledger-entry:nth-child(even) .technical-ledger-side{ border-left-color: var(--ink) !important; }
+#technical-detours .td-cutout-breaking{ top: -60px; }
+
+/* Education: a boxed grid, like the front-page index */
+#academic .education-column{ border: 1px solid var(--ink) !important; border-top-width: 3px !important; }
+#academic .education-note,
+#academic .education-note:nth-child(even){
+  padding: 20px 22px 22px !important;
+  border-bottom: 1px solid var(--ink) !important;
+}
+#academic .education-note:nth-child(even){ border-left: 1px solid var(--ink) !important; }
+#academic .education-note:nth-last-child(-n+2){ border-bottom: 0 !important; }
+#academic .education-note:nth-child(odd) .edu-cutout,
+#academic .edu-cutout{ right: 22px; top: 20px; }
+#academic .td-cutout-edu{ margin-top: 22px; }
+
+/* Research Rooms: black rules between rooms and beside the side notes */
+#rooms .room-entry,
+#rooms .room-compact,
+#rooms .room-branch,
+#rooms .room-current{ padding: 20px 0 22px !important; border-bottom-color: var(--ink) !important; }
+#rooms .room-side{ border-left-color: var(--ink) !important; }
+#rooms .timeline-transition{ border-bottom-color: var(--ink) !important; }
+#rooms .timeline-year{ margin-top: 14px !important; }
+
+@media (max-width: 900px){
+  main > section:not(.fp) > .container{ width: calc(100% - 28px) !important; }
+  .mag-bar{ grid-template-columns: 1fr auto; }
+  .mag-bar-flag{ display: none; }
+  #academic .education-note,
+  #academic .education-note:nth-child(even){ border-left: 0 !important; border-bottom: 1px solid var(--ink) !important; }
+  #academic .education-note:last-child{ border-bottom: 0 !important; }
+}
+
+/* ---------- fixes ---------- */
+.mag-bar .mag-bar-flag{ font-family: 'UnifrakturMaguntia', 'Old English Text MT', serif !important; }
+#rooms .timeline-year span{ background: var(--paper) !important; }
+
+/* Education: campus photos float so text wraps around them */
+#academic .edu-cutout,
+#academic .education-note:nth-child(odd) .edu-cutout{
+  position: relative !important;
+  top: auto !important; right: auto !important;
+  float: right;
+  margin: 2px 0 10px 14px;
+}
+#academic .education-note .education-institution,
+#academic .education-note .degree{ max-width: none !important; }
+
+/* butterfly: smaller and clear of the archive titles */
+.td-cutout-butterfly{ top: -34px !important; }
+.td-cutout-butterfly .td-photo{ width: 128px !important; }
+.td-cutout-butterfly .td-photo img{ height: 92px !important; }
+
+/* Teaching: use the full width, black rules */
+#teaching .teaching-ledger{ width: 100% !important; margin-left: 0 !important; }
+#teaching .teaching-entry{ border-bottom-color: var(--ink) !important; }
+#teaching .teaching-entry-side{ border-left-color: var(--ink) !important; }
+#technical-detours .td-cutout-breaking{ right: 250px !important; top: -18px !important; }
+@media (max-width: 1200px){ #technical-detours .td-cutout-breaking{ right: 0 !important; top: -60px !important; } }
