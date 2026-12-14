@@ -2132,3 +2132,4 @@ html body .w4-chart figcaption{ font-size: .86rem !important; }
 html body .fp .fp-wire.fp-icons a{ background: var(--ink) !important; color: var(--paper) !important; border-color: var(--ink) !important; }
 html body .fp .fp-wire.fp-icons a svg{ color: var(--paper) !important; }
 html body .fp .fp-wire.fp-icons a:hover, html body .fp .fp-wire.fp-icons a:focus-visible{ background: var(--oxblood, #9E1B1B) !important; border-color: var(--oxblood, #9E1B1B) !important; color: #fff !important; }
+.p5-cover img{ aspect-ratio: 4 / 3.5 !important; }

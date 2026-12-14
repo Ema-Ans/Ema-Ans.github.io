@@ -607,7 +607,7 @@ window.addEventListener('resize', hideScandalPreview);
   }
 
   // Fit: if a page is taller than the sheet, shrink it a little (never below FIT_MIN)
-  const FIT_MIN = 0.4;
+  const FIT_MIN = 0.35;
   const FIT_MAX = 2.2;
   function fit(page) {
     const kids = Array.from(page.children);
