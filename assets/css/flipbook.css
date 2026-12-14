@@ -1977,3 +1977,72 @@ html body .edu4-3mt-photo img{ height: 210px !important; object-position: center
   html.is-flipbook .masthead-lockup > span{ display: none !important; }
   html.is-flipbook [data-page]{ top: 6px !important; }
 }
+
+/* =========================================================
+   Phones & small tablets (no flipbook): every spread stacks
+   ========================================================= */
+@media (max-width: 900px){
+  html, body{ overflow-x: hidden; }
+  /* cover spread */
+  .fp-spread .fp-book{ grid-template-columns: 1fr !important; }
+  .fp-spread .fp-cover, .fp-spread .fp-inside{ padding: 0 !important; }
+  .fp-spread .fp-inside{ margin-top: 26px; padding-top: 18px !important; border-top: 3px solid var(--ink); }
+  .fp-spread .fp-cover-grid{ grid-template-columns: 1fr !important; gap: 20px !important; }
+  html body .fp-spread .fp-cover .fp-photo-frame{ min-height: 0 !important; aspect-ratio: 1 / 1 !important; }
+  html body .fp-spread .fp-cover .fp-photo-frame img{ position: absolute; }
+  html body .fp-spread .fp-cover .fp-ix li{ flex: none; }
+  .fp-spread .fp-cover-foot{ grid-template-columns: 1fr !important; gap: 14px; }
+  .fp-spread .fp-cover-deck{ white-space: normal !important; }
+  html body .fp-spread .fp-cover .fp-banner{ font-size: 2rem !important; }
+  html body .fp-spread .fp-body{ columns: 1 !important; }
+  html body .fp-spread .fp-lead .fp-body p.fp-lede{ font-size: 1.25rem !important; }
+  .fp-spread .fp-inside-row{ grid-template-columns: 1fr !important; gap: 14px; }
+  html body .fp-spread .fp-inside-row .fp-icons{ justify-content: center !important; }
+  html body .fp .fp-scandal-lead{ display: grid !important; grid-template-columns: 90px minmax(0, 1fr) !important; gap: 12px; }
+  html body .fp .fp-sc-strip{ display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 12px 10px; }
+  html body .fp .fp-scandal-head{ flex-wrap: wrap; gap: 6px; }
+
+  /* all spreads */
+  .edu-rooms .spread{ grid-template-columns: 1fr !important; }
+  .edu-rooms .spread-left, .edu-rooms .spread-right{ padding: 0 !important; }
+  .edu-rooms .spread-right{ margin-top: 30px; }
+  .edu-rooms .spread-right .spread-folio{ text-align: left; }
+
+  /* cards: photo on top when narrow */
+  html body .r4-grid{ grid-template-columns: 1fr !important; }
+  html body .work-spread .spread-left .r4-lab,
+  html body .talks-spread .x4 .r4-lab,
+  html body .talks-spread .x4 .r4-lab.x4-motm,
+  html body .talks-spread .x4 .r4-lab.x4-letters{ grid-template-columns: 110px minmax(0, 1fr) !important; }
+  html body .talks-spread .x4 .r4-lab.x4-motm{ grid-template-columns: 1fr !important; }
+  html body .x4-letters .r4-copy{ grid-template-columns: 1fr !important; }
+  html body .x4-letters .r4-copy > *{ grid-column: 1 !important; grid-row: auto !important; }
+  html body .talks-spread .x4 .r4-lab.x4-letters .x4-crab img{ height: 150px !important; }
+
+  /* teaching */
+  html body .teach4 .t4-foot{ grid-template-columns: 1fr !important; }
+  html body .teach4 .t4-books ul{ grid-template-columns: 1fr !important; }
+  html body .teach4 .td-cutout-breaking{ justify-self: center; }
+
+  /* why I teach */
+  .w4-lead, .w4-right{ grid-template-columns: 1fr !important; }
+  .w4-body{ columns: 1 !important; }
+  .w4-refs{ padding-left: 0 !important; border-left: 0 !important; margin-top: 18px; }
+  .w4-photo img{ height: auto !important; aspect-ratio: 4 / 3; }
+
+  /* papers + substack */
+  .x4-substack .x4-desks{ grid-template-columns: 1fr !important; }
+  html body .x4-substack .x4-desks .x4-clip{ grid-column: 1 !important; grid-row: auto !important; justify-self: center; width: 200px !important; }
+  .x4-substack .x4-lit{ grid-template-columns: 1fr !important; grid-row: auto !important; }
+  .x4-substack .x4-desks .x4-lit .x4-lit-col:nth-child(2){ grid-column: 1 !important; grid-row: auto !important; }
+  .x4-substack .x4-print{ grid-template-columns: 1fr !important; row-gap: 10px; }
+  .x4-substack .x4-print .edu4-awards{ grid-template-columns: 1fr !important; }
+
+  /* education grid */
+  html body .edu4-grid{ grid-template-columns: 1fr !important; }
+  html body .edu4-3mt{ grid-column: 1 !important; grid-row: auto !important; margin: 18px 0 0 !important; }
+}
+@media (max-width: 900px){
+  html body .x4-substack .x4-print-img img{ aspect-ratio: 1760 / 1260 !important; height: auto !important; object-fit: contain !important; }
+  html body .x4-substack .x4-print-img{ max-width: 320px; }
+}
