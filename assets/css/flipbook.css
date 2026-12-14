@@ -2128,3 +2128,7 @@ html body .w4-photo figcaption{ font-size: 1.05rem !important; }
 html body .why-spread .w4-refs li{ font-size: .84rem !important; }
 html body .why-spread .w4-refs strong{ font-size: .9rem !important; }
 html body .w4-chart figcaption{ font-size: .86rem !important; }
+/* link buttons: solid black so they stand out */
+html body .fp .fp-wire.fp-icons a{ background: var(--ink) !important; color: var(--paper) !important; border-color: var(--ink) !important; }
+html body .fp .fp-wire.fp-icons a svg{ color: var(--paper) !important; }
+html body .fp .fp-wire.fp-icons a:hover, html body .fp .fp-wire.fp-icons a:focus-visible{ background: var(--oxblood, #9E1B1B) !important; border-color: var(--oxblood, #9E1B1B) !important; color: #fff !important; }
