@@ -1970,3 +1970,10 @@ html body .fp-cover-cta b{ font-size: 1.12rem !important; }
 html body .fp-spread .fp-cover-deck{ font-size: 1.22rem !important; }
 /* Education: bigger 3MT photo */
 html body .edu4-3mt-photo img{ height: 210px !important; object-position: center 25% !important; }
+/* short browser windows (Chrome with toolbars, zoomed-in pages): give the magazine every pixel */
+@media (max-height: 780px){
+  html.is-flipbook .home-page .header-inner{ padding-top: 3px !important; padding-bottom: 3px !important; }
+  html.is-flipbook .site-header .logo{ font-size: 1.3rem !important; }
+  html.is-flipbook .masthead-lockup > span{ display: none !important; }
+  html.is-flipbook [data-page]{ top: 6px !important; }
+}
