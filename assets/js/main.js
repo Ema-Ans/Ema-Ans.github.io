@@ -808,24 +808,3 @@ window.addEventListener('resize', hideScandalPreview);
   }, true);
 })();
 
-// Diagnostics: visit the page with ?debug to see what the browser measures
-(() => {
-  if (!/[?&]debug\b/.test(location.search)) return;
-  const box = document.createElement('pre');
-  box.style.cssText = 'position:fixed;z-index:9999;right:8px;bottom:56px;margin:0;padding:8px 10px;background:#111;color:#0f0;font:11px/1.4 monospace;max-width:420px;white-space:pre-wrap;pointer-events:none';
-  document.body.appendChild(box);
-  const show = () => {
-    const main = document.querySelector('main');
-    const hdr = document.querySelector('.site-header');
-    const pages = [...document.querySelectorAll('[data-page]')];
-    box.textContent = [
-      'viewport ' + innerWidth + 'x' + innerHeight + ' dpr ' + devicePixelRatio,
-      'flipbook ' + document.documentElement.classList.contains('is-flipbook'),
-      'main h ' + (main && main.clientHeight) + '  header h ' + (hdr && hdr.offsetHeight),
-      ...pages.map(p => (p.dataset.title || '?') + ': fit ' + p.dataset.fit + '  ' + p.scrollHeight + '/' + p.clientHeight),
-      navigator.userAgent.replace(/.*(Chrome\/[\d.]+).*/, '$1')
-    ].join('\n');
-  };
-  show();
-  setInterval(show, 1000);
-})();
