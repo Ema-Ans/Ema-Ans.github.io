@@ -2109,3 +2109,14 @@ html body .w4-bamboo-wrap .w4-bamboo img{ height: 150px !important; }
 html body .w4-bamboo-wrap{ grid-template-columns: 84px minmax(0, 1fr) !important; gap: 12px !important; }
 html body .w4-bamboo-wrap .w4-bamboo img{ height: 112px !important; }
 html body .w4-bamboo-wrap .x4-crab-note, html body .w4-bamboo-wrap figcaption{ font-size: .85rem !important; }
+/* top poems as cards with their Substack covers */
+.p5-grid{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 18px; padding-top: 12px; border-top: 3px solid var(--ink); }
+.rooms4-section a.p5-card{ display: flex; flex-direction: column; gap: 3px; color: var(--ink) !important; text-decoration: none !important; }
+.p5-cover{ display: block; margin-bottom: 6px; transform: rotate(-.6deg); transition: transform .2s ease; }
+.p5-card:nth-child(even) .p5-cover{ transform: rotate(.6deg); }
+.p5-card:hover .p5-cover{ transform: rotate(0) scale(1.03); }
+.p5-cover img{ display: block; width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; box-shadow: 0 1px 2px rgba(23,19,18,.22), 0 4px 10px rgba(23,19,18,.14); }
+.p5-card .p5-title{ font-family: 'Newsreader', Georgia, serif; font-weight: 700; font-size: .98rem; line-height: 1.22; }
+.p5-card .p5-sub{ font-family: 'Newsreader', Georgia, serif; font-size: .8rem; line-height: 1.3; color: var(--sb-grey, #6C625D); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.p5-card .p5-likes{ margin-top: 2px; }
+@media (max-width: 900px){ .p5-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
