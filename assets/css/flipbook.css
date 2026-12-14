@@ -2120,3 +2120,11 @@ html body .w4-bamboo-wrap .x4-crab-note, html body .w4-bamboo-wrap figcaption{ f
 .p5-card .p5-sub{ font-family: 'Newsreader', Georgia, serif; font-size: .8rem; line-height: 1.3; color: var(--sb-grey, #6C625D); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .p5-card .p5-likes{ margin-top: 2px; }
 @media (max-width: 900px){ .p5-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Why I Teach: read like the cover */
+html body .w4-body{ font-size: 1.12rem !important; line-height: 1.48 !important; }
+html body .w4-em{ font-size: 1.15rem !important; }
+html body .w4-pull{ font-size: 1.7rem !important; }
+html body .w4-photo figcaption{ font-size: 1.05rem !important; }
+html body .why-spread .w4-refs li{ font-size: .84rem !important; }
+html body .why-spread .w4-refs strong{ font-size: .9rem !important; }
+html body .w4-chart figcaption{ font-size: .86rem !important; }
