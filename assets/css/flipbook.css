@@ -2049,3 +2049,63 @@ html body .edu4-3mt-photo img{ height: 210px !important; object-position: center
 @media (max-width: 900px){
   html body .talks-spread .x4.x4-substack .x4-print .x4-print-img img{ height: auto !important; aspect-ratio: 1760 / 1260 !important; object-fit: cover !important; }
 }
+html body .r4-co-mety img{ object-fit: cover !important; object-position: 8% 50% !important; background: #0c1220; }
+
+/* =========================================================
+   Pages 10–11: Poems & Substack
+   ========================================================= */
+html body .poems-spread .x4 h2[id]{ margin: 0 !important; padding: 0 !important; border: 0 !important; font-family: 'Newsreader', Georgia, serif !important; font-weight: 600 !important; font-size: clamp(1.8rem, 2.5vw, 2.3rem) !important; line-height: 1.04 !important; color: var(--ink) !important; }
+.p5-dek{ margin: 6px 0 10px !important; font-family: 'Newsreader', Georgia, serif; font-size: .95rem !important; color: var(--sb-grey, #6C625D); }
+.p5-list{ margin: 0 !important; padding: 0 !important; list-style: none; counter-reset: p5; border-top: 3px solid var(--ink); }
+.p5-list li{ counter-increment: p5; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; align-items: baseline; margin: 0 !important; padding: 7px 0 7px 32px !important; border-bottom: 1px solid rgba(23,19,18,.18); }
+.rooms4-section .p5-list li::before{ content: counter(p5, decimal-leading-zero) !important; display: block !important; position: absolute; left: 0; top: 7px; font-family: 'Newsreader', Georgia, serif; font-weight: 600; font-size: .95rem; color: var(--oxblood, #9E1B1B); background: none !important; width: auto !important; height: auto !important; }
+.p5-list a{ display: block; font-family: 'Newsreader', Georgia, serif; color: var(--ink) !important; }
+.p5-title{ font-weight: 700; font-size: 1.02rem; line-height: 1.25; }
+.p5-ver{ margin-left: 6px; font-size: .72rem; letter-spacing: .06em; color: var(--sb-grey, #6C625D); }
+.p5-sub{ display: block; margin-top: 2px; font-size: .84rem; line-height: 1.3; color: var(--sb-grey, #6C625D); }
+.p5-likes{ font-family: 'Newsreader', Georgia, serif; font-weight: 700; font-size: .9rem; color: var(--oxblood, #9E1B1B); white-space: nowrap; }
+.p5-likes small{ font-weight: 400; font-size: .76rem; color: var(--sb-grey, #6C625D); }
+.p5-more{ margin-top: 10px !important; }
+
+.p5-print{ display: grid; grid-template-columns: 1.45fr 1fr 1fr; gap: 18px; align-items: start; padding: 14px 0 14px; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.p5-print figure{ margin: 0; }
+html body .poems-spread .p5-print .r4-photo img{ height: auto !important; object-fit: contain !important; background: none !important; }
+.p5-print figure:nth-child(1) img{ aspect-ratio: 1760 / 1260; }
+.p5-print figure:nth-child(2) img, .p5-print figure:nth-child(3) img{ aspect-ratio: 910 / 1287; }
+.p5-print figcaption{ margin-top: 8px; font-family: 'Newsreader', Georgia, serif; }
+.p5-print figcaption b{ display: block; font-size: 1rem; line-height: 1.25; color: var(--ink); }
+.p5-print figcaption b a{ color: var(--ink) !important; }
+.p5-print figcaption small{ display: block; margin-top: 2px; font-size: .8rem; line-height: 1.3; color: var(--sb-grey, #6C625D); }
+.p5-sub.x4-desks{ grid-template-columns: minmax(0, 1fr) 170px !important; border-top: 0 !important; }
+.p5-sub .x4-sub{ padding: 12px 0 !important; border-bottom: 0 !important; }
+html body .p5-sub .x4-clip{ grid-column: 2 !important; grid-row: 1 !important; width: 170px !important; margin-top: 10px !important; }
+.p5-note-label{ margin-top: 12px !important; }
+.p5-note{ font-family: 'Newsreader', Georgia, serif; font-size: .95rem; }
+.p5-note a{ color: var(--ink) !important; font-weight: 600; border-bottom: 1px solid rgba(23,19,18,.3) !important; }
+
+/* letters strip now sits under Papers */
+.x4-letters-wrap{ margin-top: 14px; border-top: 0 !important; }
+html body .talks-spread .x4-letters-wrap .x4-letters{ grid-column: 1 / -1 !important; }
+
+@media (max-width: 900px){
+  .p5-print{ grid-template-columns: 1fr 1fr; }
+  .p5-print figure:nth-child(1){ grid-column: 1 / -1; }
+  .p5-sub.x4-desks{ grid-template-columns: 1fr !important; }
+  html body .p5-sub .x4-clip{ grid-column: 1 !important; grid-row: auto !important; justify-self: center; }
+  .p5-list li{ grid-template-columns: 1fr; }
+}
+/* bigger headline type where it matters */
+html body .why-spread h2#why-title{ font-size: clamp(2.6rem, 4vw, 3.6rem) !important; line-height: 1.02 !important; }
+html body .fp .fp-lead .fp-body p.fp-lede{ font-size: 1.8rem !important; line-height: 1.32 !important; }
+html body .fp-spread .fp-body p:not(.fp-lede){ font-size: 1.12rem !important; }
+
+/* bamboo story: its own box, upright type */
+html body .w4-bamboo-wrap{ grid-template-columns: 120px minmax(0, 1fr) !important; gap: 16px !important; padding: 12px !important; background: rgba(158,27,27,.06); border: 1px solid var(--ink) !important; border-left: 4px solid var(--oxblood, #9E1B1B) !important; }
+html body .w4-story{ margin: 0 !important; font-style: normal !important; }
+html body .w4-story p{ margin: 0 0 6px !important; font-family: 'Newsreader', Georgia, serif; font-style: normal !important; font-size: .95rem !important; line-height: 1.42; color: var(--ink); }
+html body .w4-story p:last-child{ margin-bottom: 0 !important; }
+html body .w4-story .w4-story-kicker{ margin-bottom: 4px !important; font-size: .7rem !important; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--oxblood, #9E1B1B); }
+html body .w4-bamboo-wrap .w4-bamboo img{ height: 150px !important; }
+html body .w4-bamboo-wrap{ grid-template-columns: 84px minmax(0, 1fr) !important; gap: 12px !important; }
+html body .w4-bamboo-wrap .w4-bamboo img{ height: 112px !important; }
+html body .w4-bamboo-wrap .x4-crab-note, html body .w4-bamboo-wrap figcaption{ font-size: .85rem !important; }

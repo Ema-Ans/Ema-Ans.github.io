@@ -618,8 +618,7 @@ window.addEventListener('resize', hideScandalPreview);
     setZoom(1);
     if (!enabled) return;
     const avail = page.clientHeight;
-    const availW = page.clientWidth;
-    const fits = () => page.scrollHeight <= avail + 2 && page.scrollWidth <= availW + 2;
+    const fits = () => page.scrollHeight <= avail + 2 && page.scrollWidth <= page.clientWidth + 2;
     let z = 1;
     if (fits()) {
       // big or zoomed-out screens: scale the page up to use the space (never past FIT_MAX)
