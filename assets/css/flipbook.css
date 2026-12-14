@@ -2046,3 +2046,6 @@ html body .edu4-3mt-photo img{ height: 210px !important; object-position: center
   html body .x4-substack .x4-print-img img{ aspect-ratio: 1760 / 1260 !important; height: auto !important; object-fit: contain !important; }
   html body .x4-substack .x4-print-img{ max-width: 320px; }
 }
+@media (max-width: 900px){
+  html body .talks-spread .x4.x4-substack .x4-print .x4-print-img img{ height: auto !important; aspect-ratio: 1760 / 1260 !important; object-fit: cover !important; }
+}
