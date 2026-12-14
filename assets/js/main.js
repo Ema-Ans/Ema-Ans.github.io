@@ -608,6 +608,7 @@ window.addEventListener('resize', hideScandalPreview);
 
   // Fit: if a page is taller than the sheet, shrink it a little (never below FIT_MIN)
   const FIT_MIN = 0.4;
+  const FIT_MAX = 2.2;
   function fit(page) {
     const kids = Array.from(page.children);
     const setZoom = z => {
@@ -617,9 +618,26 @@ window.addEventListener('resize', hideScandalPreview);
     setZoom(1);
     if (!enabled) return;
     const avail = page.clientHeight;
-    const fits = () => page.scrollHeight <= avail + 2;
+    const availW = page.clientWidth;
+    const fits = () => page.scrollHeight <= avail + 2 && page.scrollWidth <= availW + 2;
     let z = 1;
-    if (!fits()) {
+    if (fits()) {
+      // big or zoomed-out screens: scale the page up to use the space (never past FIT_MAX)
+      let lo = 1;
+      let hi = FIT_MAX;
+      setZoom(hi);
+      if (fits()) lo = hi;
+      else {
+        for (let i = 0; i < 7; i += 1) {
+          const mid = (lo + hi) / 2;
+          setZoom(mid);
+          if (fits()) lo = mid; else hi = mid;
+        }
+      }
+      z = Math.floor(lo * 1000) / 1000;
+      setZoom(z);
+      while (!fits() && z > 1) { z = Math.max(1, Math.round((z - 0.01) * 1000) / 1000); setZoom(z); }
+    } else {
       // largest zoom in [FIT_MIN, 1] that still fits (text reflows, so search)
       let lo = FIT_MIN;
       let hi = 1;
